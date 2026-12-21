@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+.DS_Store
+var/
+dist/
+archive/
+# 고객 결과와 비밀
+*.ova
+*.vmdk
+*.key
+*.crt
+*.pem
+*-answers.json
+*-history.json
+audit.log
+auth.json
+envs.json

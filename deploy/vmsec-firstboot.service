@@ -1,0 +1,11 @@
+[Unit]
+Description=VMware virtualization security assessment: first boot
+After=open-vm-tools.service systemd-networkd.service
+Wants=open-vm-tools.service
+Before=ssh.service
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/vmsec-firstboot
+[Install]
+WantedBy=multi-user.target

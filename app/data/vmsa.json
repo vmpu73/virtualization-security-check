@@ -1,0 +1,8841 @@
+{
+"made": "2026-12-21",
+"n": 141,
+"vc": {
+"801": {
+"ver": "8.0.1.00000",
+"build": 21560480,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-801-release-notes.html"
+},
+"802": {
+"ver": "8.0.2.00000",
+"build": 22385739,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-802-release-notes.html"
+},
+"803": {
+"ver": "8.0.3.00000",
+"build": 24022515,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-803-release-notes.html"
+},
+"80a": {
+"ver": "8.0.0.10100",
+"build": 20920323,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80a-release-notes.html"
+},
+"80b": {
+"ver": "8.0.0.10200",
+"build": 21216066,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80b-release-notes.html"
+},
+"80c": {
+"ver": "8.0.0.10300",
+"build": 21457384,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80c-release-notes.html"
+},
+"80u1a": {
+"ver": "8.0.1.00100",
+"build": 21815093,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u1a-release-notes.html"
+},
+"80u1b": {
+"ver": "8.0.1.00200",
+"build": 21860503,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u1b-release-notes.html"
+},
+"80u1c": {
+"ver": "8.0.1.00300",
+"build": 22088981,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u1c-release-notes.html"
+},
+"80u1d": {
+"ver": "8.0.1.00400",
+"build": 22368047,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u1d-release-notes.html"
+},
+"80u1e": {
+"ver": "8.0.1.00500",
+"build": 24005165,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u1e-release-notes.html"
+},
+"80u2a": {
+"ver": "8.0.2.00100",
+"build": 22617221,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u2a-release-notes.html"
+},
+"80u2b": {
+"ver": "8.0.2.00200",
+"build": 23319993,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u2b-release-notes.html"
+},
+"80u2c": {
+"ver": "8.0.2.00300",
+"build": 23504390,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u2c-release-notes.html"
+},
+"80u2d": {
+"ver": "8.0.2.00400",
+"build": 23929136,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u2d-release-notes.html"
+},
+"80u2e": {
+"ver": "8.0.2.00500",
+"build": 24321653,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u2e-release-notes.html"
+},
+"80u2f": {
+"ver": "8.0.2.00700",
+"build": 25955089,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u2f-release-notes.html"
+},
+"80u3a": {
+"ver": "8.0.3.00100",
+"build": 24091160,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u3a-release-notes.html"
+},
+"80u3b": {
+"ver": "8.0.3.00200",
+"build": 24262322,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u3b-release-notes.html"
+},
+"80u3c": {
+"ver": "8.0.3.00300",
+"build": 24305161,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u3c-release-notes.html"
+},
+"80u3d": {
+"ver": "8.0.3.00400",
+"build": 24322831,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u3d-release-notes.html"
+},
+"80u3e": {
+"ver": "8.0.3.00500",
+"build": 24674346,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u3e-release-notes.html"
+},
+"80u3g": {
+"ver": "8.0.3.00600",
+"build": 24853646,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u3g-release-notes.html"
+},
+"80u3h": {
+"ver": "8.0.3.00700",
+"build": 25092719,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u3h-release-notes.html"
+},
+"80u3i": {
+"ver": "8.0.3.00800",
+"build": 25197330,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u3i-release-notes.html"
+},
+"80u3j": {
+"ver": "8.0.3.00900",
+"build": 25413364,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u3j-release-notes.html"
+},
+"80u3k": {
+"ver": "8.0.3.01000",
+"build": 25600417,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u3k-release-notes.html"
+},
+"80u3m": {
+"ver": "8.0.3.01200",
+"build": 25934264,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u3m-release-notes.html"
+},
+"80u3n": {
+"ver": "8.0.3.01300",
+"build": 26005925,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-80u3n-release-notes.html"
+},
+"70u3u": {
+"ver": "7.0.3.02300",
+"build": 24614210,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-70u3u-release-notes.html"
+},
+"70u3v": {
+"ver": "7.0.3.02400",
+"build": 24730281,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/release-notes/vcenter-server-update-and-patch-release-notes/vsphere-vcenter-server-70u3v-release-notes.html"
+},
+"70u3l": {
+"ver": "7.0.3.01400",
+"build": 21477706,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/release-notes/vcenter-server-update-and-patch-releases/vsphere-vcenter-server-70u3l-release-notes.html"
+},
+"70u3m": {
+"ver": "7.0.3.01500",
+"build": 21784236,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/release-notes/vcenter-server-update-and-patch-releases/vsphere-vcenter-server-70u3m-release-notes.html"
+},
+"70u3n": {
+"ver": "7.0.3.01600",
+"build": 21958406,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/release-notes/vcenter-server-update-and-patch-releases/vsphere-vcenter-server-70u3n-release-notes.html"
+},
+"70u3o": {
+"ver": "7.0.3.01700",
+"build": 22357613,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/release-notes/vcenter-server-update-and-patch-releases/vsphere-vcenter-server-70u3o-release-notes.html"
+},
+"70u3p": {
+"ver": "7.0.3.01800",
+"build": 22837322,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/release-notes/vcenter-server-update-and-patch-releases/vsphere-vcenter-server-70u3p-release-notes.html"
+},
+"70u3q": {
+"ver": "7.0.3.01900",
+"build": 23788036,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/release-notes/vcenter-server-update-and-patch-releases/vsphere-vcenter-server-70u3q-release-notes.html"
+},
+"70u3r": {
+"ver": "7.0.3.02000",
+"build": 24026615,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/release-notes/vcenter-server-update-and-patch-releases/vsphere-vcenter-server-70u3r-release-notes.html"
+},
+"70u3s": {
+"ver": "7.0.3.02100",
+"build": 24201990,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/release-notes/vcenter-server-update-and-patch-releases/vsphere-vcenter-server-70u3s-release-notes.html"
+},
+"70u3t": {
+"ver": "7.0.3.02200",
+"build": 24322018,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/release-notes/vcenter-server-update-and-patch-releases/vsphere-vcenter-server-70u3t-release-notes.html"
+},
+"70u3w": {
+"ver": "7.0.3.02500",
+"build": 24927011,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/release-notes/vcenter-server-update-and-patch-releases/vsphere-vcenter-server-70u3w-release-notes.html"
+},
+"70": {
+"ver": "",
+"build": 15843807,
+"url": "https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/7-0/release-notes/vsphere-esxi-vcenter-server-70-release-notes.html"
+}
+},
+"adv": [
+{
+"id": "VMSA-2026-0012",
+"nid": 39937,
+"date": "2026-12-17",
+"what": "백업 저장소 권한으로 vCenter 명령 실행, 3D 그래픽 VM에서 호스트 탈출 등",
+"prods": [
+"ESX",
+"vCenter",
+"범위 밖: VMware Fusion",
+"범위 밖: VMware Remote Console",
+"범위 밖: VMware Workstation"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "9.1.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-149556"
+],
+"cvss": 9.3,
+"fix": "ESXi-9.1.2.0-25946735"
+},
+{
+"f": "ESX",
+"ver": "9.0.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-149556"
+],
+"cvss": 9.3,
+"fix": "ESXi-9.0.2.0200-25953133"
+},
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2026-149556"
+],
+"cvss": 9.3,
+"fix": "ESXi80U3m-25926933"
+},
+{
+"f": "ESX",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2026-149556"
+],
+"cvss": 9.3,
+"fix": "5.2.5"
+},
+{
+"f": "ESX",
+"ver": "5.0.x, 5.1.x",
+"on": "Any",
+"cves": [
+"CVE-2026-149556"
+],
+"cvss": 9.3,
+"fix": "KB467817"
+},
+{
+"f": "vCenter",
+"ver": "9.1.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-149565",
+"CVE-2026-149566",
+"CVE-2026-149567"
+],
+"cvss": 8.8,
+"fix": "9.1.2.0100"
+},
+{
+"f": "vCenter",
+"ver": "9.0.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-149565",
+"CVE-2026-149566",
+"CVE-2026-149567"
+],
+"cvss": 8.8,
+"fix": "9.0.2.0400"
+},
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2026-149565",
+"CVE-2026-149566",
+"CVE-2026-149567"
+],
+"cvss": 8.8,
+"fix": "8.0 U3n"
+},
+{
+"f": "vCenter",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2026-149565",
+"CVE-2026-149566",
+"CVE-2026-149567"
+],
+"cvss": 8.8,
+"fix": "Async patch to 8.0 U3n"
+},
+{
+"f": "vCenter",
+"ver": "3.0, 4.x, 5.0.x, 5.1.x, 5.2",
+"on": "Any",
+"cves": [
+"CVE-2026-149565",
+"CVE-2026-149566",
+"CVE-2026-149567"
+],
+"cvss": 8.8,
+"fix": "KB467817"
+},
+{
+"f": "vCenter",
+"ver": "3.0",
+"on": "Any",
+"cves": [
+"CVE-2026-149565",
+"CVE-2026-149566",
+"CVE-2026-149567"
+],
+"cvss": 8.8,
+"fix": "KB467817"
+}
+]
+},
+{
+"id": "VMSA-2026-0013",
+"nid": 40167,
+"date": "2026-12-17",
+"what": "Kubernetes 구성 요소를 통한 우회 접근(SSRF)",
+"prods": [
+"Supervisor",
+"범위 밖: TKGm",
+"범위 밖: VMware Data Services Manager",
+"범위 밖: vSphere Kubernetes release"
+],
+"rows": [
+{
+"f": "Supervisor",
+"ver": "9.1.x",
+"on": "Any",
+"cves": [
+"CVE-2026-126533"
+],
+"cvss": 9.9,
+"fix": "Patch peding"
+},
+{
+"f": "Supervisor",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2026-126533"
+],
+"cvss": 9.9,
+"fix": "Patch pending"
+},
+{
+"f": "Supervisor",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2026-126533"
+],
+"cvss": 9.9,
+"fix": "Patch pending"
+}
+]
+},
+{
+"id": "VMSA-2026-0011",
+"nid": 39626,
+"date": "2026-11-24",
+"what": "암호 없이 네트워크 접근만으로 인증 우회 · 코드 실행",
+"prods": [
+"Avi",
+"ESX",
+"VMware Tools",
+"vCenter",
+"범위 밖: VMware Fusion",
+"범위 밖: VMware Workstation"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "9.1.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123903",
+"CVE-2026-123904",
+"CVE-2026-123905",
+"CVE-2026-123906",
+"CVE-2026-123907",
+"CVE-2026-123908",
+"CVE-2026-123909"
+],
+"cvss": 9.8,
+"fix": "9.1.2"
+},
+{
+"f": "vCenter",
+"ver": "9.0.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123903",
+"CVE-2026-123904",
+"CVE-2026-123905",
+"CVE-2026-123906",
+"CVE-2026-123907",
+"CVE-2026-123908",
+"CVE-2026-123909"
+],
+"cvss": 9.8,
+"fix": "9.0.2.0300"
+},
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2026-123903",
+"CVE-2026-123904",
+"CVE-2026-123905",
+"CVE-2026-123906",
+"CVE-2026-123907",
+"CVE-2026-123908",
+"CVE-2026-123909"
+],
+"cvss": 9.8,
+"fix": "8.0 U3m"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2026-123903",
+"CVE-2026-123904",
+"CVE-2026-123905",
+"CVE-2026-123906",
+"CVE-2026-123907",
+"CVE-2026-123908",
+"CVE-2026-123909"
+],
+"cvss": 9.8,
+"fix": "Contact Broadcom Support if you have extended support contract."
+},
+{
+"f": "vCenter",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123903",
+"CVE-2026-123904",
+"CVE-2026-123905",
+"CVE-2026-123906",
+"CVE-2026-123907",
+"CVE-2026-123908",
+"CVE-2026-123909"
+],
+"cvss": 9.8,
+"fix": "5.2.5"
+},
+{
+"f": "vCenter",
+"ver": "3.0, 4.x, 5.0.x, 5.1.x, 5.2",
+"on": "Any",
+"cves": [
+"CVE-2026-123903",
+"CVE-2026-123904",
+"CVE-2026-123905",
+"CVE-2026-123906",
+"CVE-2026-123907",
+"CVE-2026-123908",
+"CVE-2026-123909"
+],
+"cvss": 9.8,
+"fix": "KB463501"
+},
+{
+"f": "vCenter",
+"ver": "3.0",
+"on": "Any",
+"cves": [
+"CVE-2026-123903",
+"CVE-2026-123904",
+"CVE-2026-123905",
+"CVE-2026-123906",
+"CVE-2026-123907",
+"CVE-2026-123908",
+"CVE-2026-123909"
+],
+"cvss": 9.8,
+"fix": "KB463501"
+},
+{
+"f": "ESX",
+"ver": "9.1.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123910",
+"CVE-2026-123911",
+"CVE-2026-123912",
+"CVE-2026-123913",
+"CVE-2026-123914",
+"CVE-2026-123915",
+"CVE-2026-123916"
+],
+"cvss": 9.8,
+"fix": "ESXi-9.1.2.0-25946735"
+},
+{
+"f": "ESX",
+"ver": "9.0.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123910",
+"CVE-2026-123911",
+"CVE-2026-123912",
+"CVE-2026-123913",
+"CVE-2026-123916"
+],
+"cvss": 9.8,
+"fix": "ESXi-9.0.2.0200-25953133"
+},
+{
+"f": "ESX",
+"ver": "9.0.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123914",
+"CVE-2026-123915"
+],
+"cvss": 6.7,
+"fix": "Patch Pending"
+},
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2026-123910",
+"CVE-2026-123911"
+],
+"cvss": 9.8,
+"fix": "ESXi80U3m-25926933"
+},
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2026-123912",
+"CVE-2026-123913",
+"CVE-2026-123914",
+"CVE-2026-123915",
+"CVE-2026-123916"
+],
+"cvss": 8.4,
+"fix": "ESXi80U3m-25926933"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2026-123910",
+"CVE-2026-123911",
+"CVE-2026-123912",
+"CVE-2026-123913",
+"CVE-2026-123914",
+"CVE-2026-123915",
+"CVE-2026-123916"
+],
+"cvss": 9.8,
+"fix": "Contact Broadcom Support if you have extended support contract."
+},
+{
+"f": "ESX",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123910",
+"CVE-2026-123911",
+"CVE-2026-123912",
+"CVE-2026-123913",
+"CVE-2026-123914",
+"CVE-2026-123915",
+"CVE-2026-123916"
+],
+"cvss": 9.8,
+"fix": "5.2.5"
+},
+{
+"f": "ESX",
+"ver": "5.0.x, 5.1.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123910",
+"CVE-2026-123911",
+"CVE-2026-123912",
+"CVE-2026-123913",
+"CVE-2026-123914",
+"CVE-2026-123915",
+"CVE-2026-123916"
+],
+"cvss": 9.8,
+"fix": "KB463501"
+},
+{
+"f": "Avi",
+"ver": "32.1.1-32.1.3",
+"on": "Any",
+"cves": [
+"CVE-2026-123919",
+"CVE-2026-123920",
+"CVE-2026-123921",
+"CVE-2026-123922",
+"CVE-2026-123923",
+"CVE-2026-123924",
+"CVE-2026-123925"
+],
+"cvss": 6.7,
+"fix": "32.1.4"
+},
+{
+"f": "Avi",
+"ver": "31.1.1–31.2.2",
+"on": "Any",
+"cves": [
+"CVE-2026-123919",
+"CVE-2026-123921"
+],
+"cvss": 6.7,
+"fix": "31.2.3"
+},
+{
+"f": "Avi",
+"ver": "31.1.1–31.2.3",
+"on": "Any",
+"cves": [
+"CVE-2026-123920",
+"CVE-2026-123922",
+"CVE-2026-123923",
+"CVE-2026-123924",
+"CVE-2026-123925"
+],
+"cvss": 6.7,
+"fix": "32.1.4"
+},
+{
+"f": "Avi",
+"ver": "30.1.1–30.2.6",
+"on": "Any",
+"cves": [
+"CVE-2026-123920"
+],
+"cvss": 6.7,
+"fix": "30.2.7"
+},
+{
+"f": "Avi",
+"ver": "30.1.1–30.2.7",
+"on": "Any",
+"cves": [
+"CVE-2026-123919",
+"CVE-2026-123921"
+],
+"cvss": 6.7,
+"fix": "31.2.3"
+},
+{
+"f": "Avi",
+"ver": "30.1.1–30.2.7",
+"on": "Any",
+"cves": [
+"CVE-2026-123922",
+"CVE-2026-123923",
+"CVE-2026-123924",
+"CVE-2026-123925"
+],
+"cvss": 4.9,
+"fix": "32.1.4"
+},
+{
+"f": "Avi",
+"ver": "22.1.1–22.1.7",
+"on": "Any",
+"cves": [
+"CVE-2026-123919",
+"CVE-2026-123921"
+],
+"cvss": 6.7,
+"fix": "31.2.3"
+},
+{
+"f": "Avi",
+"ver": "22.1.1–22.1.7",
+"on": "Any",
+"cves": [
+"CVE-2026-123920",
+"CVE-2026-123922",
+"CVE-2026-123923",
+"CVE-2026-123924",
+"CVE-2026-123925"
+],
+"cvss": 6.7,
+"fix": "32.1.4"
+},
+{
+"f": "Avi",
+"ver": "32.1.3",
+"on": "Any",
+"cves": [
+"CVE-2026-123926"
+],
+"cvss": 6.5,
+"fix": "32.1.3-2p1"
+},
+{
+"f": "Avi",
+"ver": "32.1.1–32.1.2",
+"on": "Any",
+"cves": [
+"CVE-2026-123926"
+],
+"cvss": 6.5,
+"fix": "32.1.2-2p3"
+},
+{
+"f": "Avi",
+"ver": "30.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123926"
+],
+"cvss": 6.5,
+"fix": "Not Impacted"
+},
+{
+"f": "Avi",
+"ver": "22.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123926"
+],
+"cvss": 6.5,
+"fix": "Not Impacted"
+},
+{
+"f": "VMware Tools",
+"ver": "13.x.x.x",
+"on": "Windows, Linux",
+"cves": [
+"CVE-2026-123918"
+],
+"cvss": 5.5,
+"fix": "13.1.10.0"
+},
+{
+"f": "VMware Tools",
+"ver": "13.x.x.x",
+"on": "Windows, Linux",
+"cves": [
+"CVE-2026-123918"
+],
+"cvss": 5.5,
+"fix": "13.1.10.0"
+},
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x",
+"on": "Windows, Linux",
+"cves": [
+"CVE-2026-123918"
+],
+"cvss": 5.5,
+"fix": "12.5.6.0"
+}
+]
+},
+{
+"id": "VMSA-2026-0009",
+"nid": 39495,
+"date": "2026-11-19",
+"what": "암호 없이 네트워크 접근만으로 vCenter 인증 우회",
+"prods": [
+"SDDC Manager",
+"VMware Tools",
+"vCenter"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "9.1.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123890"
+],
+"cvss": 9.8,
+"fix": "9.1.1.0200"
+},
+{
+"f": "vCenter",
+"ver": "9.0.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123890"
+],
+"cvss": 9.8,
+"fix": "9.0.2.0200"
+},
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2026-123890"
+],
+"cvss": 9.8,
+"fix": "8.0 U3m"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2026-123890"
+],
+"cvss": 9.8,
+"fix": "Contact Broadcom Support if you have extended support contract."
+},
+{
+"f": "vCenter",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123890"
+],
+"cvss": 9.8,
+"fix": "5.2.5"
+},
+{
+"f": "vCenter",
+"ver": "3.0, 4.x, 5.0.x, 5.1.x, 5.2",
+"on": "Any",
+"cves": [
+"CVE-2026-123890"
+],
+"cvss": 9.8,
+"fix": "KB463116"
+},
+{
+"f": "vCenter",
+"ver": "3.0",
+"on": "Any",
+"cves": [
+"CVE-2026-123890"
+],
+"cvss": 9.8,
+"fix": "KB463116"
+},
+{
+"f": "SDDC Manager",
+"ver": "9.1.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123891",
+"CVE-2026-123892"
+],
+"cvss": 8.1,
+"fix": "9.1.1.0200"
+},
+{
+"f": "SDDC Manager",
+"ver": "9.1.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123893"
+],
+"cvss": 6.7,
+"fix": "9.1.1.0200"
+},
+{
+"f": "SDDC Manager",
+"ver": "9.0.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123891",
+"CVE-2026-123892"
+],
+"cvss": 8.1,
+"fix": "9.0.2.0100"
+},
+{
+"f": "SDDC Manager",
+"ver": "9.0.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123893"
+],
+"cvss": 6.7,
+"fix": "9.0.2.0100"
+},
+{
+"f": "SDDC Manager",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2026-123891",
+"CVE-2026-123892",
+"CVE-2026-123893"
+],
+"cvss": 8.1,
+"fix": "5.2.5"
+},
+{
+"f": "VMware Tools",
+"ver": "13.x.x.x",
+"on": "Windows",
+"cves": [
+"CVE-2026-123894"
+],
+"cvss": 6.7,
+"fix": "13.1.5.0"
+},
+{
+"f": "VMware Tools",
+"ver": "13.x.x.x",
+"on": "Windows",
+"cves": [
+"CVE-2026-123894"
+],
+"cvss": 6.7,
+"fix": "13.1.5.0"
+},
+{
+"f": "VMware Tools",
+"ver": "12.3.x, 12.4.x, 12.5.x",
+"on": "Windows",
+"cves": [
+"CVE-2026-123894"
+],
+"cvss": 6.7,
+"fix": "12.5.5"
+}
+]
+},
+{
+"id": "VMSA-2026-0010",
+"nid": 39625,
+"date": "2026-11-19",
+"what": "Apache 웹 서버 구성 요소의 원격 코드 실행",
+"prods": [
+"HCX",
+"VCF Operations"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "9.x.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-119618"
+],
+"cvss": 9.8,
+"fix": "Patch pending"
+},
+{
+"f": "VCF Operations",
+"ver": "8.18.x",
+"on": "Any",
+"cves": [
+"CVE-2026-119618"
+],
+"cvss": 9.8,
+"fix": "Patch pending"
+},
+{
+"f": "VCF Operations",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2026-119618"
+],
+"cvss": 9.8,
+"fix": "Patch pending"
+},
+{
+"f": "HCX",
+"ver": "9.1.x",
+"on": "Any",
+"cves": [
+"CVE-2026-119618"
+],
+"cvss": 9.8,
+"fix": "Patch pending"
+}
+]
+},
+{
+"id": "VMSA-2026-0008",
+"nid": 39445,
+"date": "2026-10-28",
+"what": "Node.js 구성 요소의 원격 코드 실행",
+"prods": [
+"SDDC Manager"
+],
+"rows": [
+{
+"f": "SDDC Manager",
+"ver": "9.1.1",
+"on": "Any",
+"cves": [
+"CVE-2026-111497"
+],
+"cvss": 9.8,
+"fix": "9.1.2"
+},
+{
+"f": "SDDC Manager",
+"ver": "9.0.x, 9.1.0",
+"on": "Any",
+"cves": [
+"CVE-2026-111497"
+],
+"cvss": 7.5,
+"fix": "Patch pending"
+},
+{
+"f": "SDDC Manager",
+"ver": "5.2.x",
+"on": "Any",
+"cves": [
+"CVE-2026-111497"
+],
+"cvss": 7.5,
+"fix": "5.2.5"
+}
+]
+},
+{
+"id": "VMSA-2026-0007",
+"nid": 38288,
+"date": "2026-09-03",
+"what": "메모리 넘침 · 정수 넘침",
+"prods": [
+"범위 밖: VMware Fusion",
+"범위 밖: VMware Workstation"
+],
+"rows": []
+},
+{
+"id": "VMSA-2026-0006",
+"nid": 38017,
+"date": "2026-07-29",
+"what": "네트워크 접근만으로 vCenter 코드 실행, VM에서 호스트 탈출, 기록 없이 작업",
+"prods": [
+"ESX",
+"vCenter",
+"범위 밖: VMware Fusion",
+"범위 밖: VMware Workstation"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "9.1.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-59309",
+"CVE-2026-59310"
+],
+"cvss": 9.8,
+"fix": "9.1.0.0300"
+},
+{
+"f": "vCenter",
+"ver": "9.0.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-59309",
+"CVE-2026-59310"
+],
+"cvss": 9.8,
+"fix": "9.0.2.0100"
+},
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2026-59309",
+"CVE-2026-59310"
+],
+"cvss": 9.8,
+"fix": "8.0 U3k"
+},
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2026-59309",
+"CVE-2026-59310"
+],
+"cvss": 9.8,
+"fix": "8.0 U2f"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2026-59309",
+"CVE-2026-59310"
+],
+"cvss": 9.8,
+"fix": "Contact Broadcom Support if you have extended support contract."
+},
+{
+"f": "vCenter",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2026-59309",
+"CVE-2026-59310"
+],
+"cvss": 9.8,
+"fix": "Async patch to 8.0 U3k"
+},
+{
+"f": "vCenter",
+"ver": "3.0, 4.x, 5.0.x, 5.1.x",
+"on": "Any",
+"cves": [
+"CVE-2026-59309",
+"CVE-2026-59310"
+],
+"cvss": 9.8,
+"fix": "KB449886"
+},
+{
+"f": "vCenter",
+"ver": "3.0",
+"on": "Any",
+"cves": [
+"CVE-2026-59309",
+"CVE-2026-59310"
+],
+"cvss": 9.8,
+"fix": "KB449886"
+},
+{
+"f": "ESX",
+"ver": "9.1.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-47876"
+],
+"cvss": 9.3,
+"fix": "ESXi-9.1.0.0200-25557999"
+},
+{
+"f": "ESX",
+"ver": "9.0.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-47876"
+],
+"cvss": 9.3,
+"fix": "ESXi-9.0.2.0100-25595025"
+},
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2026-47876"
+],
+"cvss": 9.3,
+"fix": "ESXi80U3k-25595708"
+},
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2026-47876"
+],
+"cvss": 9.3,
+"fix": "ESXi80U2f-25626445"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2026-47876"
+],
+"cvss": 9.3,
+"fix": "Contact Broadcom Support if you have extended support contract."
+},
+{
+"f": "ESX",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2026-47876"
+],
+"cvss": 9.3,
+"fix": "Async Patching Guide: KB88287"
+},
+{
+"f": "ESX",
+"ver": "5.0.x, 5.1.x",
+"on": "Any",
+"cves": [
+"CVE-2026-47876"
+],
+"cvss": 9.3,
+"fix": "KB449886"
+},
+{
+"f": "ESX",
+"ver": "9.1.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-41703"
+],
+"cvss": 7.6,
+"fix": "ESXi-9.1.0.0-25370933"
+},
+{
+"f": "ESX",
+"ver": "9.0.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-41703"
+],
+"cvss": 7.6,
+"fix": "ESXi-9.0.2.0100-25595025"
+},
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2026-41703"
+],
+"cvss": 7.6,
+"fix": "ESXi80U3i-25205845"
+},
+{
+"f": "ESX",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2026-41703"
+],
+"cvss": 7.6,
+"fix": "5.2.3"
+},
+{
+"f": "ESX",
+"ver": "5.0.x, 5.1.x",
+"on": "Any",
+"cves": [
+"CVE-2026-41703"
+],
+"cvss": 7.6,
+"fix": "KB449886"
+},
+{
+"f": "ESX",
+"ver": "9.1.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-41709"
+],
+"cvss": 2.7,
+"fix": "ESXi-9.1.0.0-25370933"
+},
+{
+"f": "ESX",
+"ver": "9.0.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-41709"
+],
+"cvss": 2.7,
+"fix": "ESXi-9.0.2.0100-25595025"
+},
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2026-41709"
+],
+"cvss": 2.7,
+"fix": "ESXi80U3j-25429389"
+},
+{
+"f": "ESX",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2026-41709"
+],
+"cvss": 2.7,
+"fix": "5.2.4"
+},
+{
+"f": "ESX",
+"ver": "5.0.x, 5.1.x",
+"on": "Any",
+"cves": [
+"CVE-2026-41709"
+],
+"cvss": 2.7,
+"fix": "KB449886"
+}
+]
+},
+{
+"id": "VMSA-2026-0005",
+"nid": 37926,
+"date": "2026-07-14",
+"what": "인증 우회 · 권한 검사 우회 · 원격 코드 실행 등",
+"prods": [
+"Avi"
+],
+"rows": [
+{
+"f": "Avi",
+"ver": "32.1.1",
+"on": "Any",
+"cves": [
+"CVE-2026-47866",
+"CVE-2026-47867",
+"CVE-2026-47868",
+"CVE-2026-47869",
+"CVE-2026-47870",
+"CVE-2026-47871"
+],
+"cvss": 8.8,
+"fix": "32.1.2"
+},
+{
+"f": "Avi",
+"ver": "31.1.1 - 31.2.2",
+"on": "Any",
+"cves": [
+"CVE-2026-47865",
+"CVE-2026-47866",
+"CVE-2026-47867",
+"CVE-2026-47868",
+"CVE-2026-47869",
+"CVE-2026-47870",
+"CVE-2026-47871"
+],
+"cvss": 9.8,
+"fix": "31.2.2-2p3"
+},
+{
+"f": "Avi",
+"ver": "30.1.1- 30.2.6",
+"on": "Any",
+"cves": [
+"CVE-2026-47865",
+"CVE-2026-47866",
+"CVE-2026-47867",
+"CVE-2026-47868",
+"CVE-2026-47869",
+"CVE-2026-47870",
+"CVE-2026-47871"
+],
+"cvss": 9.8,
+"fix": "30.2.7"
+},
+{
+"f": "Avi",
+"ver": "22.1.1- 22.1.7",
+"on": "Any",
+"cves": [
+"CVE-2026-47865"
+],
+"cvss": 9.8,
+"fix": "22.1.7-2p12"
+},
+{
+"f": "Avi",
+"ver": "22.1.1- 22.1.7",
+"on": "Any",
+"cves": [
+"CVE-2026-47866",
+"CVE-2026-47867",
+"CVE-2026-47868",
+"CVE-2026-47869",
+"CVE-2026-47870",
+"CVE-2026-47871"
+],
+"cvss": 8.8,
+"fix": "30.2.7"
+}
+]
+},
+{
+"id": "VMSA-2026-0004",
+"nid": 37513,
+"date": "2026-06-08",
+"what": "화면에 악성 스크립트 삽입",
+"prods": [
+"VCF Operations"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "9.1.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-41722",
+"CVE-2026-41723"
+],
+"cvss": 8.0,
+"fix": "9.1.0.0"
+},
+{
+"f": "VCF Operations",
+"ver": "9.0.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-41722",
+"CVE-2026-41723"
+],
+"cvss": 8.0,
+"fix": "9.0.2.0 EP2"
+},
+{
+"f": "VCF Operations",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2026-41722",
+"CVE-2026-41723"
+],
+"cvss": 8.0,
+"fix": "8.18.6"
+},
+{
+"f": "VCF Operations",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2026-41722",
+"CVE-2026-41723",
+"CVE-2026-41724"
+],
+"cvss": 8.0,
+"fix": "8.18.7"
+},
+{
+"f": "VCF Operations",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2026-41722",
+"CVE-2026-41723",
+"CVE-2026-41724"
+],
+"cvss": 8.0,
+"fix": "8.18.7"
+},
+{
+"f": "VCF Operations",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2026-41722",
+"CVE-2026-41723",
+"CVE-2026-41724"
+],
+"cvss": 8.0,
+"fix": "KB443138"
+}
+]
+},
+{
+"id": "VMSA-2026-0003",
+"nid": 37454,
+"date": "2026-05-14",
+"what": "권한 상승",
+"prods": [
+"범위 밖: VMware Fusion"
+],
+"rows": []
+},
+{
+"id": "VMSA-2026-0002",
+"nid": 36986,
+"date": "2026-02-26",
+"what": "가상 장치를 통한 메모리 공격 · 서비스 멈춤",
+"prods": [
+"범위 밖: VMware Fusion",
+"범위 밖: VMware Workstation"
+],
+"rows": []
+},
+{
+"id": "VMSA-2026-0001",
+"nid": 36947,
+"date": "2026-02-24",
+"what": "명령 실행 · 권한 상승 · 화면에 악성 스크립트 삽입",
+"prods": [
+"VCF Operations"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "9.x.x.x",
+"on": "Any",
+"cves": [
+"CVE-2026-22719",
+"CVE-2026-22720",
+"CVE-2026-22721"
+],
+"cvss": 8.1,
+"fix": "9.0.2.0"
+},
+{
+"f": "VCF Operations",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2026-22719",
+"CVE-2026-22720",
+"CVE-2026-22721"
+],
+"cvss": 8.1,
+"fix": "8.18.6"
+},
+{
+"f": "VCF Operations",
+"ver": "5.x, 4.x",
+"on": "Any",
+"cves": [
+"CVE-2026-22719",
+"CVE-2026-22720",
+"CVE-2026-22721"
+],
+"cvss": 8.1,
+"fix": "8.18.6"
+},
+{
+"f": "VCF Operations",
+"ver": "5.x, 4.x",
+"on": "Any",
+"cves": [
+"CVE-2026-22719",
+"CVE-2026-22720",
+"CVE-2026-22721"
+],
+"cvss": 8.1,
+"fix": "KB428241"
+},
+{
+"f": "VCF Operations",
+"ver": "3.x, 2.x",
+"on": "Any",
+"cves": [
+"CVE-2026-22719",
+"CVE-2026-22720",
+"CVE-2026-22721"
+],
+"cvss": 8.1,
+"fix": "KB428241"
+}
+]
+},
+{
+"id": "VMSA-2025-0015",
+"nid": 36149,
+"date": "2025-09-29",
+"what": "VM 안의 일반 사용자가 관리자 권한을 얻는 문제 등",
+"prods": [
+"VCF Operations",
+"VMware Tools"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "9.x.x.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41244"
+],
+"cvss": 7.8,
+"fix": "9.0.1.0"
+},
+{
+"f": "VMware Tools",
+"ver": "13.x.x.x",
+"on": "Windows, Linux",
+"cves": [
+"CVE-2025-41244"
+],
+"cvss": 7.8,
+"fix": "13.0.5.0"
+},
+{
+"f": "VCF Operations",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41244",
+"CVE-2025-41245"
+],
+"cvss": 7.8,
+"fix": "8.18.5"
+},
+{
+"f": "VMware Tools",
+"ver": "13.x.x",
+"on": "Windows, Linux",
+"cves": [
+"CVE-2025-41244"
+],
+"cvss": 7.8,
+"fix": "13.0.5"
+},
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x",
+"on": "Windows, Linux",
+"cves": [
+"CVE-2025-41244"
+],
+"cvss": 7.8,
+"fix": "12.5.4"
+},
+{
+"f": "VCF Operations",
+"ver": "5.x, 4.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41244",
+"CVE-2025-41245"
+],
+"cvss": 7.8,
+"fix": "KB92148"
+},
+{
+"f": "VCF Operations",
+"ver": "5.x, 4.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41244",
+"CVE-2025-41245"
+],
+"cvss": 7.8,
+"fix": "8.18.5"
+},
+{
+"f": "VCF Operations",
+"ver": "3.x, 2.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41244",
+"CVE-2025-41245"
+],
+"cvss": 7.8,
+"fix": "8.18.5"
+},
+{
+"f": "VMware Tools",
+"ver": "13.x.x.x",
+"on": "Windows",
+"cves": [
+"CVE-2025-41246"
+],
+"cvss": 7.6,
+"fix": "13.0.5.0"
+},
+{
+"f": "VMware Tools",
+"ver": "13.x.x",
+"on": "Windows",
+"cves": [
+"CVE-2025-41246"
+],
+"cvss": 7.6,
+"fix": "13.0.5"
+},
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x",
+"on": "Windows",
+"cves": [
+"CVE-2025-41246"
+],
+"cvss": 7.6,
+"fix": "12.5.4"
+},
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x",
+"on": "Linux",
+"cves": [
+"CVE-2025-41246"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x",
+"on": "macOS",
+"cves": [
+"CVE-2025-41246"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2025-0016",
+"nid": 36150,
+"date": "2025-09-29",
+"what": "메일 내용 조작 · 계정 이름 추측",
+"prods": [
+"NSX",
+"vCenter"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "9.x.x.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41250"
+],
+"cvss": 8.5,
+"fix": "9.0.1.0"
+},
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2025-41250"
+],
+"cvss": 8.5,
+"fix": "8.0 U3g"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2025-41250"
+],
+"cvss": 8.5,
+"fix": "7.0 U3w"
+},
+{
+"f": "vCenter",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41250"
+],
+"cvss": 8.5,
+"fix": "5.2.2"
+},
+{
+"f": "vCenter",
+"ver": "4.5.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41250"
+],
+"cvss": 8.5,
+"fix": "Async patch to 7.0 U3w"
+},
+{
+"f": "vCenter",
+"ver": "5.x, 4.x, 3.x, 2.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41250"
+],
+"cvss": 8.5,
+"fix": "KB411508"
+},
+{
+"f": "vCenter",
+"ver": "3.x, 2.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41250"
+],
+"cvss": 8.5,
+"fix": "KB411508"
+},
+{
+"f": "NSX",
+"ver": "9.x.x.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41251",
+"CVE-2025-41252"
+],
+"cvss": 8.1,
+"fix": "9.0.1.0"
+},
+{
+"f": "NSX",
+"ver": "4.2.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41251",
+"CVE-2025-41252"
+],
+"cvss": 8.1,
+"fix": "4.2.2.2, 4.2.3.1"
+},
+{
+"f": "NSX",
+"ver": "4.1.x, 4.0.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41251",
+"CVE-2025-41252"
+],
+"cvss": 8.1,
+"fix": "4.1.2.7"
+},
+{
+"f": "NSX",
+"ver": "3.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41251",
+"CVE-2025-41252"
+],
+"cvss": 8.1,
+"fix": "3.2.4.3"
+},
+{
+"f": "NSX",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41251",
+"CVE-2025-41252"
+],
+"cvss": 8.1,
+"fix": "KB88287"
+},
+{
+"f": "NSX",
+"ver": "4.5.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41251",
+"CVE-2025-41252"
+],
+"cvss": 8.1,
+"fix": "KB88287"
+},
+{
+"f": "NSX",
+"ver": "3.x, 2.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41251",
+"CVE-2025-41252"
+],
+"cvss": 8.1,
+"fix": "KB411518"
+},
+{
+"f": "NSX",
+"ver": "5.x, 4.x, 3.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41251",
+"CVE-2025-41252"
+],
+"cvss": 8.1,
+"fix": "KB411518"
+}
+]
+},
+{
+"id": "VMSA-2025-0014",
+"nid": 35964,
+"date": "2025-07-29",
+"what": "서비스 거부",
+"prods": [
+"vCenter",
+"범위 밖: VMware Cloud Foundation"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "9.0.0.0",
+"on": "Any",
+"cves": [
+"CVE-2025-41241"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2025-41241"
+],
+"cvss": 4.4,
+"fix": "8.0 U3g"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2025-41241"
+],
+"cvss": 4.4,
+"fix": "7.0 U3v"
+},
+{
+"f": "vCenter",
+"ver": "5.x, 2.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41241"
+],
+"cvss": 4.4,
+"fix": "KB405542"
+},
+{
+"f": "vCenter",
+"ver": "2.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41241"
+],
+"cvss": 4.4,
+"fix": "KB405542"
+}
+]
+},
+{
+"id": "VMSA-2025-0013",
+"nid": 35877,
+"date": "2025-07-15",
+"what": "가상 장치를 통한 메모리 공격 · 정보 노출",
+"prods": [
+"ESX",
+"VMware Tools",
+"범위 밖: VMware Cloud Foundation",
+"범위 밖: VMware Fusion",
+"범위 밖: VMware Telco Cloud Infrastructure",
+"범위 밖: VMware Telco Cloud Platform",
+"범위 밖: VMware Workstation"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "9.0.0.0",
+"on": "Any",
+"cves": [
+"CVE-2025-41236",
+"CVE-2025-41238",
+"CVE-2025-41239"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "ESX",
+"ver": "9.0.0.0",
+"on": "Any",
+"cves": [
+"CVE-2025-41237"
+],
+"cvss": 8.4,
+"fix": "ESXi-9.0.0.0100-24813472"
+},
+{
+"f": "VMware Tools",
+"ver": "13.0.0.0",
+"on": "Windows",
+"cves": [
+"CVE-2025-41239"
+],
+"cvss": 6.2,
+"fix": "13.0.1.0"
+},
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2025-41236",
+"CVE-2025-41237",
+"CVE-2025-41238",
+"CVE-2025-41239"
+],
+"cvss": 9.3,
+"fix": "ESXi80U3f-24784735"
+},
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2025-41236",
+"CVE-2025-41237",
+"CVE-2025-41238",
+"CVE-2025-41239"
+],
+"cvss": 9.3,
+"fix": "ESXi80U2e-24789317"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2025-41236",
+"CVE-2025-41237",
+"CVE-2025-41238",
+"CVE-2025-41239"
+],
+"cvss": 9.3,
+"fix": "ESXi70U3w-24784741"
+},
+{
+"f": "VMware Tools",
+"ver": "13.x.x",
+"on": "Windows",
+"cves": [
+"CVE-2025-41239"
+],
+"cvss": 6.2,
+"fix": "13.0.1.0"
+},
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x",
+"on": "Windows",
+"cves": [
+"CVE-2025-41239"
+],
+"cvss": 6.2,
+"fix": "12.5.3"
+},
+{
+"f": "VMware Tools",
+"ver": "13.x.x, 12.x.x, 11.x.x",
+"on": "Linux",
+"cves": [
+"CVE-2025-41239"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "VMware Tools",
+"ver": "13.x.x, 12.x.x, 11.x.x",
+"on": "macOS",
+"cves": [
+"CVE-2025-41239"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2025-0012",
+"nid": 25738,
+"date": "2025-06-04",
+"what": "화면에 악성 스크립트 삽입",
+"prods": [
+"NSX",
+"범위 밖: VMware Cloud Foundation",
+"범위 밖: VMware Telco Cloud Infrastructure",
+"범위 밖: VMware Telco Cloud Platform"
+],
+"rows": [
+{
+"f": "NSX",
+"ver": "4.2.x",
+"on": "Any",
+"cves": [
+"CVE-2025-22243",
+"CVE-2025-22244",
+"CVE-2025-22245"
+],
+"cvss": 7.5,
+"fix": "4.2.2.1"
+},
+{
+"f": "NSX",
+"ver": "4.2.1.x",
+"on": "Any",
+"cves": [
+"CVE-2025-22243",
+"CVE-2025-22244",
+"CVE-2025-22245"
+],
+"cvss": 7.5,
+"fix": "4.2.1.4"
+},
+{
+"f": "NSX",
+"ver": "4.1.x, 4.0.x",
+"on": "Any",
+"cves": [
+"CVE-2025-22243",
+"CVE-2025-22244",
+"CVE-2025-22245"
+],
+"cvss": 7.5,
+"fix": "4.1.2.6"
+},
+{
+"f": "NSX",
+"ver": "3.2.x",
+"on": "Any",
+"cves": [
+"CVE-2025-22243",
+"CVE-2025-22244",
+"CVE-2025-22245"
+],
+"cvss": 7.5,
+"fix": "3.2.4.2"
+}
+]
+},
+{
+"id": "VMSA-2025-0011",
+"nid": 25707,
+"date": "2025-05-22",
+"what": "SQL 삽입",
+"prods": [
+"Avi"
+],
+"rows": [
+{
+"f": "Avi",
+"ver": "30.1.1",
+"on": "Any",
+"cves": [
+"CVE-2025-41233"
+],
+"cvss": 6.8,
+"fix": "30.1.2-2p3"
+},
+{
+"f": "Avi",
+"ver": "30.1.2",
+"on": "Any",
+"cves": [
+"CVE-2025-41233"
+],
+"cvss": 6.8,
+"fix": "30.1.2-2p3"
+},
+{
+"f": "Avi",
+"ver": "30.2.1",
+"on": "Any",
+"cves": [
+"CVE-2025-41233"
+],
+"cvss": 6.8,
+"fix": "30.2.1-2p6"
+},
+{
+"f": "Avi",
+"ver": "30.2.2",
+"on": "Any",
+"cves": [
+"CVE-2025-41233"
+],
+"cvss": 6.8,
+"fix": "30.2.2-2p5"
+},
+{
+"f": "Avi",
+"ver": "30.2.3",
+"on": "Any",
+"cves": [
+"CVE-2025-41233"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Avi",
+"ver": "31.1.1",
+"on": "Any",
+"cves": [
+"CVE-2025-41233"
+],
+"cvss": 6.8,
+"fix": "31.1.1-2p2"
+}
+]
+},
+{
+"id": "VMSA-2025-0010",
+"nid": 25717,
+"date": "2025-05-20",
+"what": "명령 실행 · 서비스 멈춤",
+"prods": [
+"ESX",
+"vCenter",
+"범위 밖: VMware Cloud Foundation (ESXi)",
+"범위 밖: VMware Cloud Foundation (vCenter)",
+"범위 밖: VMware Fusion",
+"범위 밖: VMware Telco Cloud Infrastructure (ESXi)",
+"범위 밖: VMware Telco Cloud Infrastructure (vCent",
+"범위 밖: VMware Telco Cloud Platform (ESXi)",
+"범위 밖: VMware Telco Cloud Platform (vCenter)",
+"범위 밖: VMware Workstation"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2025-41225",
+"CVE-2025-41228"
+],
+"cvss": 8.8,
+"fix": "8.0 U3e"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2025-41225"
+],
+"cvss": 8.8,
+"fix": "7.0 U3v"
+},
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2025-41226",
+"CVE-2025-41227",
+"CVE-2025-41228"
+],
+"cvss": 6.8,
+"fix": "ESXi80U3se-24659227"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2025-41226",
+"CVE-2025-41227",
+"CVE-2025-41228"
+],
+"cvss": 6.8,
+"fix": "ESXi70U3sv-24723868"
+}
+]
+},
+{
+"id": "VMSA-2025-0009",
+"nid": 25733,
+"date": "2025-05-20",
+"what": "권한 검사 우회 · 파일 조작 · 정보 노출",
+"prods": [
+"SDDC Manager"
+],
+"rows": [
+{
+"f": "SDDC Manager",
+"ver": "5.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41229",
+"CVE-2025-41230",
+"CVE-2025-41231"
+],
+"cvss": 8.2,
+"fix": "5.2.1.2"
+},
+{
+"f": "SDDC Manager",
+"ver": "4.5.x",
+"on": "Any",
+"cves": [
+"CVE-2025-41229",
+"CVE-2025-41230",
+"CVE-2025-41231"
+],
+"cvss": 8.2,
+"fix": "KB398008"
+}
+]
+},
+{
+"id": "VMSA-2025-0008",
+"nid": 25711,
+"date": "2025-05-12",
+"what": "웹 스크립트 삽입(XSS)",
+"prods": [
+"Automation",
+"범위 밖: VMware Cloud Foundation",
+"범위 밖: VMware Telco Cloud Platform"
+],
+"rows": [
+{
+"f": "Automation",
+"ver": "8.18.x",
+"on": "Any",
+"cves": [
+"CVE-2025-22249"
+],
+"cvss": 8.2,
+"fix": "8.18.1 patch 2"
+}
+]
+},
+{
+"id": "VMSA-2025-0007",
+"nid": 25683,
+"date": "2025-05-12",
+"what": "파일 처리 문제",
+"prods": [
+"VMware Tools"
+],
+"rows": [
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x",
+"on": "Windows",
+"cves": [
+"CVE-2025-22247"
+],
+"cvss": 6.1,
+"fix": "12.5.2"
+},
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x",
+"on": "Linux",
+"cves": [
+"CVE-2025-22247"
+],
+"cvss": 6.1,
+"fix": "12.5.2"
+},
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x",
+"on": "macOS",
+"cves": [
+"CVE-2025-22247"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2025-0006",
+"nid": 25541,
+"date": "2025-04-01",
+"what": "권한 상승",
+"prods": [
+"VCF Operations",
+"범위 밖: VMware Cloud Foundation",
+"범위 밖: VMware Telco Cloud Infrastructure",
+"범위 밖: VMware Telco Cloud Platform"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2025-22231"
+],
+"cvss": 7.8,
+"fix": "8.18 HF 5"
+}
+]
+},
+{
+"id": "VMSA-2025-0005",
+"nid": 25518,
+"date": "2025-03-25",
+"what": "인증 우회",
+"prods": [
+"VMware Tools"
+],
+"rows": [
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x",
+"on": "Windows",
+"cves": [
+"CVE-2025-22230"
+],
+"cvss": 7.8,
+"fix": "12.5.1"
+},
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x",
+"on": "Linux",
+"cves": [
+"CVE-2025-22230"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x",
+"on": "macOS",
+"cves": [
+"CVE-2025-22230"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2025-0004",
+"nid": 25390,
+"date": "2025-03-04",
+"what": "VM 관리자가 호스트로 탈출하는 연쇄 공격",
+"prods": [
+"ESX",
+"범위 밖: VMware Cloud Foundation",
+"범위 밖: VMware Fusion",
+"범위 밖: VMware Telco Cloud Infrastructure",
+"범위 밖: VMware Telco Cloud Platform",
+"범위 밖: VMware Workstation"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2025-22224",
+"CVE-2025-22225",
+"CVE-2025-22226"
+],
+"cvss": 9.3,
+"fix": "ESXi80U3d-24585383"
+},
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2025-22224",
+"CVE-2025-22225",
+"CVE-2025-22226"
+],
+"cvss": 9.3,
+"fix": "ESXi80U2d-24585300"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2025-22224",
+"CVE-2025-22225",
+"CVE-2025-22226"
+],
+"cvss": 9.3,
+"fix": "ESXi70U3s-24585291"
+}
+]
+},
+{
+"id": "VMSA-2025-0003",
+"nid": 25329,
+"date": "2025-01-30",
+"what": "권한 검사 우회 · 화면에 악성 스크립트 삽입 · 정보 노출",
+"prods": [
+"Operations for Logs",
+"VCF Operations",
+"범위 밖: VMware Cloud Foundation"
+],
+"rows": [
+{
+"f": "Operations for Logs",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2025-22218",
+"CVE-2025-22219",
+"CVE-2025-22220",
+"CVE-2025-22221"
+],
+"cvss": 8.5,
+"fix": "8.18.3"
+},
+{
+"f": "VCF Operations",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2025-22222"
+],
+"cvss": 7.7,
+"fix": "8.18.3"
+}
+]
+},
+{
+"id": "VMSA-2025-0002",
+"nid": 25346,
+"date": "2025-01-28",
+"what": "SQL 삽입",
+"prods": [
+"Avi"
+],
+"rows": [
+{
+"f": "Avi",
+"ver": "30.1.1",
+"on": "Any",
+"cves": [
+"CVE-2025-22217"
+],
+"cvss": 8.6,
+"fix": "30.1.2-2p2"
+},
+{
+"f": "Avi",
+"ver": "30.1.2",
+"on": "Any",
+"cves": [
+"CVE-2025-22217"
+],
+"cvss": 8.6,
+"fix": "30.1.2-2p2"
+},
+{
+"f": "Avi",
+"ver": "30.2.1",
+"on": "Any",
+"cves": [
+"CVE-2025-22217"
+],
+"cvss": 8.6,
+"fix": "30.2.1-2p5"
+},
+{
+"f": "Avi",
+"ver": "30.2.2",
+"on": "Any",
+"cves": [
+"CVE-2025-22217"
+],
+"cvss": 8.6,
+"fix": "30.2.2-2p2"
+}
+]
+},
+{
+"id": "VMSA-2025-0001",
+"nid": 25312,
+"date": "2025-01-07",
+"what": "서버를 통한 우회 접근(SSRF)",
+"prods": [
+"Automation",
+"범위 밖: VMware Cloud Foundation"
+],
+"rows": [
+{
+"f": "Automation",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2025-22215"
+],
+"cvss": 4.3,
+"fix": "8.18.1 patch 1"
+}
+]
+},
+{
+"id": "VMSA-2024-0022",
+"nid": 25199,
+"date": "2024-11-26",
+"what": "권한 상승 · 화면에 악성 스크립트 삽입",
+"prods": [
+"VCF Operations",
+"범위 밖: VMware Cloud Foundation (VMware Aria Ope"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2024-38830",
+"CVE-2024-38831",
+"CVE-2024-38832",
+"CVE-2024-38833",
+"CVE-2024-38834"
+],
+"cvss": 7.8,
+"fix": "8.18.2"
+}
+]
+},
+{
+"id": "VMSA-2024-0021",
+"nid": 25019,
+"date": "2024-10-16",
+"what": "SQL 삽입",
+"prods": [
+"HCX"
+],
+"rows": [
+{
+"f": "HCX",
+"ver": "4.10.x",
+"on": "Any",
+"cves": [
+"CVE-2024-38814"
+],
+"cvss": 8.8,
+"fix": "4.10.1"
+},
+{
+"f": "HCX",
+"ver": "4.9.x",
+"on": "Any",
+"cves": [
+"CVE-2024-38814"
+],
+"cvss": 8.8,
+"fix": "4.9.2"
+},
+{
+"f": "HCX",
+"ver": "4.8.x",
+"on": "Any",
+"cves": [
+"CVE-2024-38814"
+],
+"cvss": 8.8,
+"fix": "4.8.3"
+}
+]
+},
+{
+"id": "VMSA-2024-0020",
+"nid": 25047,
+"date": "2024-10-09",
+"what": "명령 실행 · 권한 상승 · 통신 · 화면 위조",
+"prods": [
+"NSX",
+"범위 밖: Cloud Foundation (NSX)",
+"범위 밖: Cloud Foundation (NSX-T)"
+],
+"rows": [
+{
+"f": "NSX",
+"ver": "4.x",
+"on": "Any",
+"cves": [
+"CVE-2024-38817"
+],
+"cvss": 6.7,
+"fix": "4.2.1"
+},
+{
+"f": "NSX",
+"ver": "3.x",
+"on": "Any",
+"cves": [
+"CVE-2024-38817"
+],
+"cvss": 6.7,
+"fix": "3.2.4.1"
+},
+{
+"f": "NSX",
+"ver": "4.x",
+"on": "Any",
+"cves": [
+"CVE-2024-38815",
+"CVE-2024-38818"
+],
+"cvss": 6.7,
+"fix": "4.2.1"
+},
+{
+"f": "NSX",
+"ver": "3.x",
+"on": "Any",
+"cves": [
+"CVE-2024-38815",
+"CVE-2024-38818"
+],
+"cvss": 6.7,
+"fix": "Not Impacted"
+}
+]
+},
+{
+"id": "VMSA-2024-0019",
+"nid": 24968,
+"date": "2024-09-17",
+"what": "네트워크 접근만으로 vCenter 코드 실행",
+"prods": [
+"vCenter",
+"범위 밖: VMware Cloud Foundation"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2024-38812",
+"CVE-2024-38813"
+],
+"cvss": 9.8,
+"fix": "8.0 U3d"
+},
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2024-38812",
+"CVE-2024-38813"
+],
+"cvss": 9.8,
+"fix": "8.0 U2e"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2024-38812",
+"CVE-2024-38813"
+],
+"cvss": 9.8,
+"fix": "7.0 U3t"
+}
+]
+},
+{
+"id": "VMSA-2024-0018",
+"nid": 24939,
+"date": "2024-09-03",
+"what": "코드 실행",
+"prods": [
+"범위 밖: VMware Fusion"
+],
+"rows": []
+},
+{
+"id": "VMSA-2024-0017",
+"nid": 24598,
+"date": "2024-07-10",
+"what": "SQL 삽입",
+"prods": [
+"Automation",
+"범위 밖: VMware Cloud Foundation"
+],
+"rows": [
+{
+"f": "Automation",
+"ver": "8.17.0",
+"on": "Any",
+"cves": [],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Automation",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2024-22280"
+],
+"cvss": 8.5,
+"fix": "KB325790"
+}
+]
+},
+{
+"id": "VMSA-2024-0016",
+"nid": 24557,
+"date": "2024-07-04",
+"what": "HTML 삽입",
+"prods": [
+"Cloud Director"
+],
+"rows": [
+{
+"f": "Cloud Director",
+"ver": "4.7.2",
+"on": "Any",
+"cves": [
+"CVE-2024-22277"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Cloud Director",
+"ver": "4.x",
+"on": "Any",
+"cves": [
+"CVE-2024-22277"
+],
+"cvss": 6.4,
+"fix": "4.7.2"
+}
+]
+},
+{
+"id": "VMSA-2024-0015",
+"nid": 24372,
+"date": "2024-06-27",
+"what": "정보 노출",
+"prods": [
+"Cloud Director"
+],
+"rows": [
+{
+"f": "Cloud Director",
+"ver": "3.1",
+"on": "Any",
+"cves": [
+"CVE-2024-22276"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Cloud Director",
+"ver": "3.0",
+"on": "Any",
+"cves": [
+"CVE-2024-22276"
+],
+"cvss": 5.3,
+"fix": "3.1"
+},
+{
+"f": "Cloud Director",
+"ver": "2.x",
+"on": "Any",
+"cves": [
+"CVE-2024-22276"
+],
+"cvss": 5.3,
+"fix": "2.2.3.1"
+}
+]
+},
+{
+"id": "VMSA-2024-0014",
+"nid": 24371,
+"date": "2024-06-27",
+"what": "권한 상승",
+"prods": [
+"Cloud Director"
+],
+"rows": [
+{
+"f": "Cloud Director",
+"ver": "10.6",
+"on": "Any",
+"cves": [
+"CVE-2024-22272"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Cloud Director",
+"ver": "10.5.x/10.4.x",
+"on": "Any",
+"cves": [
+"CVE-2024-22272"
+],
+"cvss": 4.9,
+"fix": "10.6"
+}
+]
+},
+{
+"id": "VMSA-2024-0013",
+"nid": 24505,
+"date": "2024-06-25",
+"what": "AD 그룹을 만들어 ESX 관리자 권한을 얻는 인증 우회",
+"prods": [
+"ESX",
+"vCenter",
+"범위 밖: VMware Cloud Foundation"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2024-37085"
+],
+"cvss": 6.8,
+"fix": "ESXi80U3-24022510"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2024-37085"
+],
+"cvss": 6.8,
+"fix": "No Patch Planned"
+},
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2024-37086"
+],
+"cvss": 6.8,
+"fix": "ESXi80U3-24022510"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2024-37086"
+],
+"cvss": 6.8,
+"fix": "ESXi70U3sq-23794019"
+},
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2024-37087"
+],
+"cvss": 5.3,
+"fix": "8.0 U3"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2024-37087"
+],
+"cvss": 5.3,
+"fix": "7.0 U3q"
+}
+]
+},
+{
+"id": "VMSA-2024-0012",
+"nid": 24453,
+"date": "2024-06-18",
+"what": "메모리 넘침 · 권한 상승",
+"prods": [
+"vCenter",
+"범위 밖: Cloud Foundation (vCenter Server)"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2024-37079",
+"CVE-2024-37080",
+"CVE-2024-37081"
+],
+"cvss": 9.8,
+"fix": "8.0 U2d"
+},
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2024-37079",
+"CVE-2024-37080"
+],
+"cvss": 9.8,
+"fix": "8.0 U1e"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2024-37079",
+"CVE-2024-37080",
+"CVE-2024-37081"
+],
+"cvss": 9.8,
+"fix": "7.0 U3r"
+}
+]
+},
+{
+"id": "VMSA-2024-0011",
+"nid": 24308,
+"date": "2024-05-21",
+"what": "원격 코드 실행 · 가상 장치를 통한 메모리 공격 · 정보 노출",
+"prods": [
+"ESX",
+"vCenter",
+"범위 밖: Cloud Foundation (ESXi)",
+"범위 밖: Cloud Foundation (vCenter Server)",
+"범위 밖: Fusion",
+"범위 밖: Workstation"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2024-22273"
+],
+"cvss": 7.4,
+"fix": "ESXi80U2sb-23305545"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2024-22273"
+],
+"cvss": 7.4,
+"fix": "ESXi70U3sq-23794019"
+},
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2024-22274",
+"CVE-2024-22275"
+],
+"cvss": 7.2,
+"fix": "8.0 U2b"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2024-22274",
+"CVE-2024-22275"
+],
+"cvss": 7.2,
+"fix": "7.0 U3q"
+}
+]
+},
+{
+"id": "VMSA-2024-0010",
+"nid": 24280,
+"date": "2024-05-14",
+"what": "가상 장치를 통한 메모리 공격",
+"prods": [
+"범위 밖: Fusion",
+"범위 밖: Workstation"
+],
+"rows": []
+},
+{
+"id": "VMSA-2024-0007",
+"nid": 24267,
+"date": "2024-05-08",
+"what": "정보 노출",
+"prods": [
+"Cloud Director"
+],
+"rows": [
+{
+"f": "Cloud Director",
+"ver": "10.5.1.1",
+"on": "Any",
+"cves": [
+"CVE-2024-22256"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Cloud Director",
+"ver": "10.5.x",
+"on": "Any",
+"cves": [
+"CVE-2024-22256"
+],
+"cvss": 4.3,
+"fix": "10.5.1.1"
+},
+{
+"f": "Cloud Director",
+"ver": "10.4.x",
+"on": "Any",
+"cves": [
+"CVE-2024-22256"
+],
+"cvss": 4.3,
+"fix": "10.5.1.1"
+}
+]
+},
+{
+"id": "VMSA-2024-0004",
+"nid": 24264,
+"date": "2024-05-08",
+"what": "권한 상승",
+"prods": [
+"VCF Operations",
+"범위 밖: VMware Cloud Foundation (VMware Aria Ope"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "8.16",
+"on": "Any",
+"cves": [
+"CVE-2024-22235"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "VCF Operations",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2024-22235"
+],
+"cvss": 6.7,
+"fix": "8.16"
+}
+]
+},
+{
+"id": "VMSA-2024-0005",
+"nid": 24265,
+"date": "2024-05-08",
+"what": "메모리 범위 밖 읽기",
+"prods": [
+"범위 밖: Fusion",
+"범위 밖: Workstation"
+],
+"rows": []
+},
+{
+"id": "VMSA-2024-0006",
+"nid": 24266,
+"date": "2024-05-08",
+"what": "가상 장치를 통한 메모리 공격 · 정보 노출",
+"prods": [
+"ESX",
+"범위 밖: Cloud Foundation (ESXi)",
+"범위 밖: Fusion",
+"범위 밖: Workstation"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2024-22252",
+"CVE-2024-22253",
+"CVE-2024-22254",
+"CVE-2024-22255"
+],
+"cvss": 8.4,
+"fix": "ESXi80U2sb-23305545"
+},
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2024-22252",
+"CVE-2024-22253",
+"CVE-2024-22254",
+"CVE-2024-22255"
+],
+"cvss": 8.4,
+"fix": "ESXi80U1d-23299997"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2024-22252",
+"CVE-2024-22253",
+"CVE-2024-22254",
+"CVE-2024-22255"
+],
+"cvss": 8.4,
+"fix": "ESXi70U3p-23307199"
+}
+]
+},
+{
+"id": "VMSA-2024-0009",
+"nid": 24219,
+"date": "2024-05-08",
+"what": "권한 상승 · 정보 노출",
+"prods": [
+"Avi"
+],
+"rows": [
+{
+"f": "Avi",
+"ver": "30.x.x",
+"on": "Any",
+"cves": [
+"CVE-2024-22264",
+"CVE-2024-22266"
+],
+"cvss": 7.2,
+"fix": "30.2.1"
+},
+{
+"f": "Avi",
+"ver": "22.1.x",
+"on": "Any",
+"cves": [
+"CVE-2024-22264"
+],
+"cvss": 7.2,
+"fix": "22.1.6"
+}
+]
+},
+{
+"id": "VMSA-2024-0003",
+"nid": 24257,
+"date": "2024-05-07",
+"what": "인증 문제",
+"prods": [
+"범위 밖: VMware Enhanced Authentication Plug-in ("
+],
+"rows": []
+},
+{
+"id": "VMSA-2024-0002",
+"nid": 23681,
+"date": "2024-02-04",
+"what": "권한 상승 · 화면에 악성 스크립트 삽입 · 정보 노출",
+"prods": [
+"Operations for Networks"
+],
+"rows": [
+{
+"f": "Operations for Networks",
+"ver": "6.12",
+"on": "Any",
+"cves": [
+"CVE-2024-22237",
+"CVE-2024-22238",
+"CVE-2024-22239",
+"CVE-2024-22240",
+"CVE-2024-22241"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Operations for Networks",
+"ver": "6.x",
+"on": "Any",
+"cves": [
+"CVE-2024-22237",
+"CVE-2024-22238",
+"CVE-2024-22239",
+"CVE-2024-22240",
+"CVE-2024-22241"
+],
+"cvss": 7.8,
+"fix": "KB96450"
+}
+]
+},
+{
+"id": "VMSA-2024-0001",
+"nid": 23680,
+"date": "2024-01-14",
+"what": "접근 통제 누락",
+"prods": [
+"Automation",
+"범위 밖: VMware Cloud Foundation (Aria Automation"
+],
+"rows": [
+{
+"f": "Automation",
+"ver": "8.16",
+"on": "Any",
+"cves": [
+"CVE-2023-34063"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Automation",
+"ver": "8.14.x",
+"on": "Any",
+"cves": [
+"CVE-2023-34063"
+],
+"cvss": 9.9,
+"fix": "8.14.1 + Patch"
+},
+{
+"f": "Automation",
+"ver": "8.13.x",
+"on": "Any",
+"cves": [
+"CVE-2023-34063"
+],
+"cvss": 9.9,
+"fix": "8.13.1 + Patch"
+},
+{
+"f": "Automation",
+"ver": "8.12.x",
+"on": "Any",
+"cves": [
+"CVE-2023-34063"
+],
+"cvss": 9.9,
+"fix": "8.12.2 + Patch"
+},
+{
+"f": "Automation",
+"ver": "8.11.x",
+"on": "Any",
+"cves": [
+"CVE-2023-34063"
+],
+"cvss": 9.9,
+"fix": "8.11.2 + Patch"
+}
+]
+},
+{
+"id": "VMSA-2023-0026",
+"nid": 23679,
+"date": "2023-11-13",
+"what": "인증 우회",
+"prods": [
+"Cloud Director"
+],
+"rows": [
+{
+"f": "Cloud Director",
+"ver": "10.5.1 if upgraded from 10.5 or below.",
+"on": "Photon OS",
+"cves": [
+"CVE-2023-34060"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Cloud Director",
+"ver": "10.5 if upgraded from 10.4.x or below.",
+"on": "Photon OS",
+"cves": [
+"CVE-2023-34060"
+],
+"cvss": 9.8,
+"fix": "Upgrade 10.5 to 10.5.1 or follow KB95534"
+},
+{
+"f": "Cloud Director",
+"ver": "10.5.x new install",
+"on": "Photon OS",
+"cves": [
+"CVE-2023-34060"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Cloud Director",
+"ver": "10.4.x and Below",
+"on": "Photon OS",
+"cves": [
+"CVE-2023-34060"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2023-0024",
+"nid": 23678,
+"date": "2023-10-24",
+"what": "권한 상승 · 인증 토큰 서명 우회",
+"prods": [
+"VMware Tools"
+],
+"rows": [
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x, 10.3.x",
+"on": "macOS",
+"cves": [
+"CVE-2023-34057"
+],
+"cvss": 7.8,
+"fix": "12.1.1"
+},
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x, 10.3.x",
+"on": "Windows",
+"cves": [
+"CVE-2023-34057"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x, 10.3.x",
+"on": "macOS",
+"cves": [
+"CVE-2023-34058"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x, 10.3.x",
+"on": "Windows",
+"cves": [
+"CVE-2023-34058"
+],
+"cvss": 7.1,
+"fix": "12.3.5"
+}
+]
+},
+{
+"id": "VMSA-2023-0023",
+"nid": 23677,
+"date": "2023-10-23",
+"what": "메모리 범위 밖 쓰기 · 정보 노출",
+"prods": [
+"vCenter",
+"범위 밖: VMware Cloud Foundation (VMware vCenter "
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2023-34048",
+"CVE-2023-34056"
+],
+"cvss": 9.8,
+"fix": "8.0U2"
+},
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2023-34048"
+],
+"cvss": 9.8,
+"fix": "8.0U1d"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2023-34048",
+"CVE-2023-34056"
+],
+"cvss": 9.8,
+"fix": "7.0U3o"
+}
+]
+},
+{
+"id": "VMSA-2023-0022",
+"nid": 23676,
+"date": "2023-10-18",
+"what": "권한 상승 · 정보 노출",
+"prods": [
+"범위 밖: Fusion",
+"범위 밖: Workstation"
+],
+"rows": []
+},
+{
+"id": "VMSA-2023-0021",
+"nid": 23666,
+"date": "2023-10-17",
+"what": "인증 우회 · 원격 코드 실행",
+"prods": [
+"Operations for Logs",
+"범위 밖: VMware Cloud Foundation (VMware Aria Ope"
+],
+"rows": [
+{
+"f": "Operations for Logs",
+"ver": "8.14",
+"on": "Any",
+"cves": [
+"CVE-2023-34051",
+"CVE-2023-34052"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.12",
+"on": "Any",
+"cves": [
+"CVE-2023-34051"
+],
+"cvss": 8.1,
+"fix": "8.14"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.12",
+"on": "Any",
+"cves": [
+"CVE-2023-34052"
+],
+"cvss": 8.1,
+"fix": "8.14"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.10.2",
+"on": "Any",
+"cves": [
+"CVE-2023-34051"
+],
+"cvss": 8.1,
+"fix": "8.14"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.10.2",
+"on": "Any",
+"cves": [
+"CVE-2023-34052"
+],
+"cvss": 8.1,
+"fix": "8.14"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.10",
+"on": "Any",
+"cves": [
+"CVE-2023-34051"
+],
+"cvss": 8.1,
+"fix": "8.14"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.10",
+"on": "Any",
+"cves": [
+"CVE-2023-34052"
+],
+"cvss": 0,
+"fix": "Unaffacted"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.8.x",
+"on": "Any",
+"cves": [
+"CVE-2023-34051"
+],
+"cvss": 8.1,
+"fix": "8.14"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.8.x",
+"on": "Any",
+"cves": [
+"CVE-2023-34052"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.6.x",
+"on": "Any",
+"cves": [
+"CVE-2023-34051"
+],
+"cvss": 8.1,
+"fix": "8.14"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.6.x",
+"on": "Any",
+"cves": [
+"CVE-2023-34052"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2023-0020",
+"nid": 23665,
+"date": "2023-09-24",
+"what": "권한 상승",
+"prods": [
+"VCF Operations",
+"범위 밖: VMware Cloud Foundation (VMware Aria Ope"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "8.12.x",
+"on": "Any",
+"cves": [
+"CVE-2023-34043"
+],
+"cvss": 6.7,
+"fix": "8.12 Hot Fix 5"
+},
+{
+"f": "VCF Operations",
+"ver": "8.10.x",
+"on": "Any",
+"cves": [
+"CVE-2023-34043"
+],
+"cvss": 6.7,
+"fix": "8.10 Hot Fix 9"
+},
+{
+"f": "VCF Operations",
+"ver": "8.6.x",
+"on": "Any",
+"cves": [
+"CVE-2023-34043"
+],
+"cvss": 6.7,
+"fix": "8.6 Hot Fix 11"
+}
+]
+},
+{
+"id": "VMSA-2023-0019",
+"nid": 23664,
+"date": "2023-08-29",
+"what": "인증 토큰 서명 우회",
+"prods": [
+"VMware Tools"
+],
+"rows": [
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x, 10.3.x",
+"on": "Windows",
+"cves": [
+"CVE-2023-20900"
+],
+"cvss": 7.1,
+"fix": "12.3.0"
+},
+{
+"f": "VMware Tools",
+"ver": "10.3.x",
+"on": "Linux",
+"cves": [
+"CVE-2023-20900"
+],
+"cvss": 7.1,
+"fix": "10.3.26"
+},
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x, 10.3.x",
+"on": "Linux",
+"cves": [
+"CVE-2023-20900"
+],
+"cvss": 7.1,
+"fix": "12.3.0"
+}
+]
+},
+{
+"id": "VMSA-2023-0018",
+"nid": 23663,
+"date": "2023-08-28",
+"what": "인증 우회 · 파일 조작",
+"prods": [
+"Operations for Networks"
+],
+"rows": [
+{
+"f": "Operations for Networks",
+"ver": "6.11",
+"on": "Any",
+"cves": [
+"CVE-2023-20890",
+"CVE-2023-34039"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Operations for Networks",
+"ver": "6.x",
+"on": "Any",
+"cves": [
+"CVE-2023-20890",
+"CVE-2023-34039"
+],
+"cvss": 9.8,
+"fix": "KB94152"
+}
+]
+},
+{
+"id": "VMSA-2023-0014",
+"nid": 23660,
+"date": "2023-06-20",
+"what": "메모리 손상",
+"prods": [
+"vCenter",
+"범위 밖: Cloud Foundation (vCenter Server)"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2023-20892",
+"CVE-2023-20893",
+"CVE-2023-20894",
+"CVE-2023-20895"
+],
+"cvss": 8.1,
+"fix": "8.0 U1b"
+},
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2023-20896"
+],
+"cvss": 5.9,
+"fix": "8.0 U1b"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2023-20892",
+"CVE-2023-20893",
+"CVE-2023-20894",
+"CVE-2023-20895"
+],
+"cvss": 8.1,
+"fix": "7.0 U3m"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2023-20896"
+],
+"cvss": 5.9,
+"fix": "7.0 U3m"
+}
+]
+},
+{
+"id": "VMSA-2023-0013",
+"nid": 23675,
+"date": "2023-06-11",
+"what": "인증 우회",
+"prods": [
+"VMware Tools"
+],
+"rows": [
+{
+"f": "VMware Tools",
+"ver": "12.x.x, 11.x.x, 10.3.x",
+"on": "Any",
+"cves": [
+"CVE-2023-20867"
+],
+"cvss": 3.9,
+"fix": "12.2.5"
+},
+{
+"f": "VMware Tools",
+"ver": "10.3.x",
+"on": "Linux",
+"cves": [
+"CVE-2023-20867"
+],
+"cvss": 3.9,
+"fix": "10.3.26"
+}
+]
+},
+{
+"id": "VMSA-2023-0012",
+"nid": 23674,
+"date": "2023-06-04",
+"what": "원격 코드 실행 · 명령 실행 · 정보 노출",
+"prods": [
+"Operations for Networks"
+],
+"rows": [
+{
+"f": "Operations for Networks",
+"ver": "6.x",
+"on": "Any",
+"cves": [
+"CVE-2023-20887",
+"CVE-2023-20888",
+"CVE-2023-20889"
+],
+"cvss": 9.8,
+"fix": "KB92684"
+}
+]
+},
+{
+"id": "VMSA-2023-0011",
+"nid": 23673,
+"date": "2023-05-28",
+"what": "주소 바꿔치기",
+"prods": [
+"Identity Manager",
+"범위 밖: VMware Cloud Foundation (vIDM)",
+"범위 밖: VMware Identity Manager (vIDM) Connector",
+"범위 밖: Workspace ONE Access Connector"
+],
+"rows": [
+{
+"f": "Identity Manager",
+"ver": "22.09.1.0",
+"on": "Linux",
+"cves": [
+"CVE-2023-20884"
+],
+"cvss": 6.1,
+"fix": "KB92512"
+},
+{
+"f": "Identity Manager",
+"ver": "22.09.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2023-20884"
+],
+"cvss": 6.1,
+"fix": "22.09.1.0"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.x",
+"on": "Linux",
+"cves": [
+"CVE-2023-20884"
+],
+"cvss": 6.1,
+"fix": "22.09.1.0"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.7",
+"on": "Linux",
+"cves": [
+"CVE-2023-20884"
+],
+"cvss": 6.1,
+"fix": "KB92512"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6",
+"on": "Linux",
+"cves": [
+"CVE-2023-20884"
+],
+"cvss": 6.1,
+"fix": "3.3.7"
+}
+]
+},
+{
+"id": "VMSA-2023-0010",
+"nid": 23672,
+"date": "2023-05-21",
+"what": "웹 스크립트 삽입(XSS)",
+"prods": [
+"NSX",
+"범위 밖: Cloud Foundation (NSX-T)"
+],
+"rows": [
+{
+"f": "NSX",
+"ver": "4.x",
+"on": "Any",
+"cves": [
+"CVE-2023-20868"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "NSX",
+"ver": "3.2.x",
+"on": "Any",
+"cves": [
+"CVE-2023-20868"
+],
+"cvss": 4.3,
+"fix": "3.2.3"
+},
+{
+"f": "NSX",
+"ver": "3.1.x, 3.0.x",
+"on": "Any",
+"cves": [
+"CVE-2023-20868"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2023-0009",
+"nid": 23671,
+"date": "2023-05-09",
+"what": "권한 상승",
+"prods": [
+"VCF Operations",
+"범위 밖: VMware Cloud Foundation (VMware Aria Ope"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "8.12",
+"on": "Any",
+"cves": [
+"CVE-2023-20877",
+"CVE-2023-20878",
+"CVE-2023-20879",
+"CVE-2023-20880"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "VCF Operations",
+"ver": "8.10.x",
+"on": "Any",
+"cves": [
+"CVE-2023-20877",
+"CVE-2023-20878",
+"CVE-2023-20879",
+"CVE-2023-20880"
+],
+"cvss": 8.8,
+"fix": "8.10 Hot Fix 4"
+},
+{
+"f": "VCF Operations",
+"ver": "8.6.x",
+"on": "Any",
+"cves": [
+"CVE-2023-20877",
+"CVE-2023-20878",
+"CVE-2023-20879",
+"CVE-2023-20880"
+],
+"cvss": 8.8,
+"fix": "8.6 Hot Fix 10"
+}
+]
+},
+{
+"id": "VMSA-2023-0008",
+"nid": 23670,
+"date": "2023-04-23",
+"what": "권한 상승 · 가상 장치를 통한 메모리 공격 · 정보 노출",
+"prods": [
+"범위 밖: Fusion",
+"범위 밖: Workstation"
+],
+"rows": []
+},
+{
+"id": "VMSA-2023-0007",
+"nid": 23669,
+"date": "2023-04-18",
+"what": "원격 코드 실행 · 명령 실행",
+"prods": [
+"Operations for Logs",
+"범위 밖: VMware Cloud Foundation (VMware Aria Ope"
+],
+"rows": [
+{
+"f": "Operations for Logs",
+"ver": "8.12",
+"on": "Any",
+"cves": [
+"CVE-2023-20864",
+"CVE-2023-20865"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.10.2",
+"on": "Any",
+"cves": [
+"CVE-2023-20864",
+"CVE-2023-20865"
+],
+"cvss": 9.8,
+"fix": "8.12"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.10",
+"on": "Any",
+"cves": [
+"CVE-2023-20864"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.10",
+"on": "Any",
+"cves": [
+"CVE-2023-20865"
+],
+"cvss": 7.2,
+"fix": "8.12"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.8.x",
+"on": "Any",
+"cves": [
+"CVE-2023-20864"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.8.x",
+"on": "Any",
+"cves": [
+"CVE-2023-20865"
+],
+"cvss": 7.2,
+"fix": "8.12"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.6.x",
+"on": "Any",
+"cves": [
+"CVE-2023-20864"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.6.x",
+"on": "Any",
+"cves": [
+"CVE-2023-20865"
+],
+"cvss": 7.2,
+"fix": "8.12"
+}
+]
+},
+{
+"id": "VMSA-2023-0005",
+"nid": 23668,
+"date": "2023-02-19",
+"what": "XML 처리 문제",
+"prods": [
+"Automation",
+"범위 밖: VMware Cloud Foundation (vRealize Automa"
+],
+"rows": [
+{
+"f": "Automation",
+"ver": "8.x",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2023-20855"
+],
+"cvss": 8.8,
+"fix": "8.11.1"
+},
+{
+"f": "Automation",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2023-20855"
+],
+"cvss": 8.8,
+"fix": "8.11.1"
+}
+]
+},
+{
+"id": "VMSA-2023-0003",
+"nid": 23659,
+"date": "2023-01-31",
+"what": "파일 조작",
+"prods": [
+"범위 밖: VMware Workstation"
+],
+"rows": []
+},
+{
+"id": "VMSA-2023-0002",
+"nid": 23658,
+"date": "2023-01-29",
+"what": "요청 위조",
+"prods": [
+"VCF Operations"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "8.10",
+"on": "Any",
+"cves": [
+"CVE-2023-20856"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "VCF Operations",
+"ver": "8.6.x",
+"on": "Any",
+"cves": [
+"CVE-2023-20856"
+],
+"cvss": 6.5,
+"fix": "KB90672"
+}
+]
+},
+{
+"id": "VMSA-2023-0001",
+"nid": 23657,
+"date": "2023-01-22",
+"what": "권한 검사 우회 · 원격 코드 실행 · 파일 조작 등",
+"prods": [
+"Operations for Logs",
+"범위 밖: VMware Cloud Foundation (VMware vRealize"
+],
+"rows": [
+{
+"f": "Operations for Logs",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2022-31704",
+"CVE-2022-31706",
+"CVE-2022-31710",
+"CVE-2022-31711"
+],
+"cvss": 9.8,
+"fix": "8.10.2"
+}
+]
+},
+{
+"id": "VMSA-2022-0034",
+"nid": 23656,
+"date": "2022-12-13",
+"what": "권한 상승",
+"prods": [
+"VCF Operations"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "8.10",
+"on": "Any",
+"cves": [
+"CVE-2022-31707",
+"CVE-2022-31708"
+],
+"cvss": 7.2,
+"fix": "8.10.1"
+},
+{
+"f": "VCF Operations",
+"ver": "8.6.x",
+"on": "Any",
+"cves": [
+"CVE-2022-31707",
+"CVE-2022-31708"
+],
+"cvss": 7.2,
+"fix": "KB90232"
+}
+]
+},
+{
+"id": "VMSA-2022-0033",
+"nid": 23653,
+"date": "2022-12-11",
+"what": "메모리 범위 밖 쓰기 · 메모리 넘침",
+"prods": [
+"ESX",
+"범위 밖: Cloud Foundation (ESXi)",
+"범위 밖: Fusion",
+"범위 밖: Workstation"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2022-31705"
+],
+"cvss": 5.9,
+"fix": "ESXi80a-20842819"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2022-31705"
+],
+"cvss": 5.9,
+"fix": "ESXi70U3si-20841705"
+}
+]
+},
+{
+"id": "VMSA-2022-0032",
+"nid": 23652,
+"date": "2022-12-11",
+"what": "인증 우회 · 원격 코드 실행",
+"prods": [
+"Identity Manager",
+"범위 밖: Access Connector",
+"범위 밖: VMware Cloud Foundation (vIDM)",
+"범위 밖: vIDM Connector"
+],
+"rows": [
+{
+"f": "Identity Manager",
+"ver": "22.09.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-31700"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Identity Manager",
+"ver": "22.09.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-31701"
+],
+"cvss": 5.3,
+"fix": "22.09.1.0"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-31700"
+],
+"cvss": 7.2,
+"fix": "KB90399"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-31701"
+],
+"cvss": 5.3,
+"fix": "KB90399"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6",
+"on": "Linux",
+"cves": [
+"CVE-2022-31700"
+],
+"cvss": 7.2,
+"fix": "KB90399"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6",
+"on": "Linux",
+"cves": [
+"CVE-2022-31701"
+],
+"cvss": 5.3,
+"fix": "KB90399"
+}
+]
+},
+{
+"id": "VMSA-2022-0031",
+"nid": 23649,
+"date": "2022-12-11",
+"what": "명령 삽입 · 경로 우회",
+"prods": [
+"Operations for Networks"
+],
+"rows": [
+{
+"f": "Operations for Networks",
+"ver": "6.8.0",
+"on": "Any",
+"cves": [
+"CVE-2022-31702",
+"CVE-2022-31703"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Operations for Networks",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2022-31702",
+"CVE-2022-31703"
+],
+"cvss": 9.8,
+"fix": "6.7 HF"
+},
+{
+"f": "Operations for Networks",
+"ver": "6.6",
+"on": "Any",
+"cves": [
+"CVE-2022-31702",
+"CVE-2022-31703"
+],
+"cvss": 9.8,
+"fix": "6.6 HF"
+},
+{
+"f": "Operations for Networks",
+"ver": "6.5.x",
+"on": "Any",
+"cves": [
+"CVE-2022-31702",
+"CVE-2022-31703"
+],
+"cvss": 9.8,
+"fix": "6.5.x HF"
+},
+{
+"f": "Operations for Networks",
+"ver": "6.4",
+"on": "Any",
+"cves": [
+"CVE-2022-31702",
+"CVE-2022-31703"
+],
+"cvss": 9.8,
+"fix": "6.4 HF"
+},
+{
+"f": "Operations for Networks",
+"ver": "6.3",
+"on": "Any",
+"cves": [
+"CVE-2022-31702",
+"CVE-2022-31703"
+],
+"cvss": 9.8,
+"fix": "6.3 HF"
+},
+{
+"f": "Operations for Networks",
+"ver": "6.2",
+"on": "Any",
+"cves": [
+"CVE-2022-31702",
+"CVE-2022-31703"
+],
+"cvss": 9.8,
+"fix": "6.2 HF"
+}
+]
+},
+{
+"id": "VMSA-2022-0030",
+"nid": 23648,
+"date": "2022-12-06",
+"what": "ESX OpenSLP 원격 공격 · 가상 장치를 통한 메모리 공격 · 정보 노출 등",
+"prods": [
+"ESX",
+"vCenter",
+"범위 밖: Cloud Foundation (ESXi)",
+"범위 밖: Cloud Foundation (vCenter Server)"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2022-31696"
+],
+"cvss": 0,
+"fix": "Not impacted"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2022-31696"
+],
+"cvss": 7.5,
+"fix": "ESXi70U3si-20841705"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2022-31696"
+],
+"cvss": 7.5,
+"fix": "ESXi670-202210101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2022-31696"
+],
+"cvss": 7.5,
+"fix": "ESXi650-202210101-SG"
+},
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2022-31697"
+],
+"cvss": 0,
+"fix": "Not impacted"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2022-31697"
+],
+"cvss": 6.2,
+"fix": "7.0 U3i"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2022-31697"
+],
+"cvss": 6.2,
+"fix": "6.7.0 U3s"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2022-31697"
+],
+"cvss": 6.2,
+"fix": "6.5 U3u"
+},
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2022-31698"
+],
+"cvss": 0,
+"fix": "Not impacted"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2022-31698"
+],
+"cvss": 5.8,
+"fix": "7.0 U3i"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2022-31698"
+],
+"cvss": 5.8,
+"fix": "6.7.0 U3s"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2022-31698"
+],
+"cvss": 5.8,
+"fix": "6.5 U3u"
+},
+{
+"f": "ESX",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2022-31699"
+],
+"cvss": 0,
+"fix": "Not impacted"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2022-31699"
+],
+"cvss": 4.2,
+"fix": "ESXi70U3si-20841705"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2022-31699"
+],
+"cvss": 4.2,
+"fix": "ESXi670-202210101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2022-31699"
+],
+"cvss": 4.2,
+"fix": "ESXi650-202210101-SG"
+}
+]
+},
+{
+"id": "VMSA-2022-0029",
+"nid": 23647,
+"date": "2022-11-27",
+"what": "서비스 거부",
+"prods": [
+"VMware Tools"
+],
+"rows": [
+{
+"f": "VMware Tools",
+"ver": "12.x.y, 11.x.y and 10.x.y",
+"on": "Windows",
+"cves": [
+"CVE-2022-31693"
+],
+"cvss": 3.3,
+"fix": "12.1.5"
+}
+]
+},
+{
+"id": "VMSA-2022-0027",
+"nid": 23646,
+"date": "2022-10-18",
+"what": "원격 코드 실행",
+"prods": [
+"SDDC Manager",
+"범위 밖: VMware Cloud Foundation (NSX-V)"
+],
+"rows": [
+{
+"f": "SDDC Manager",
+"ver": "4.x",
+"on": "Any",
+"cves": [
+"CVE-2021-39144"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "SDDC Manager",
+"ver": "4.x",
+"on": "Any",
+"cves": [
+"CVE-2022-31678"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2022-0026",
+"nid": 23645,
+"date": "2022-10-09",
+"what": "임의 파일 읽기",
+"prods": [
+"VCF Operations"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2022-31682"
+],
+"cvss": 4.9,
+"fix": "8.10"
+}
+]
+},
+{
+"id": "VMSA-2022-0025",
+"nid": 23644,
+"date": "2022-10-04",
+"what": "원격 코드 실행 · 서비스 멈춤",
+"prods": [
+"ESX",
+"vCenter",
+"범위 밖: Cloud Foundation (ESXi)"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2022-31680"
+],
+"cvss": 0,
+"fix": "Not impacted"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2022-31680"
+],
+"cvss": 0,
+"fix": "Not impacted"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2022-31680"
+],
+"cvss": 7.2,
+"fix": "6.5 U3u"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2022-31681"
+],
+"cvss": 3.8,
+"fix": "ESXi70U3sf-20036586"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2022-31681"
+],
+"cvss": 3.8,
+"fix": "ESXi670-202210101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2022-31681"
+],
+"cvss": 3.8,
+"fix": "ESXi650-202210101-SG"
+}
+]
+},
+{
+"id": "VMSA-2022-0024",
+"nid": 23642,
+"date": "2022-08-21",
+"what": "권한 상승",
+"prods": [
+"VMware Tools"
+],
+"rows": [
+{
+"f": "VMware Tools",
+"ver": "12.x.y, 11.x.y and 10.x.y",
+"on": "Windows",
+"cves": [
+"CVE-2022-31676"
+],
+"cvss": 7.0,
+"fix": "12.1.0"
+},
+{
+"f": "VMware Tools",
+"ver": "12.x.y, 11.x.y and 10.x.y",
+"on": "Linux",
+"cves": [
+"CVE-2022-31676"
+],
+"cvss": 7.0,
+"fix": "12.1.0"
+},
+{
+"f": "VMware Tools",
+"ver": "10.x.y",
+"on": "Linux",
+"cves": [
+"CVE-2022-31676"
+],
+"cvss": 7.0,
+"fix": "10.3.25"
+}
+]
+},
+{
+"id": "VMSA-2022-0023",
+"nid": 23651,
+"date": "2022-08-07",
+"what": "암호 노출",
+"prods": [
+"범위 밖: VMware Workstation"
+],
+"rows": []
+},
+{
+"id": "VMSA-2022-0022",
+"nid": 23650,
+"date": "2022-08-07",
+"what": "인증 우회 · 권한 상승 · 정보 노출",
+"prods": [
+"VCF Operations"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2022-31672",
+"CVE-2022-31673",
+"CVE-2022-31674",
+"CVE-2022-31675"
+],
+"cvss": 7.2,
+"fix": "8.6.4"
+}
+]
+},
+{
+"id": "VMSA-2022-0021",
+"nid": 23637,
+"date": "2022-07-31",
+"what": "인증 우회 · 원격 코드 실행 · 파일 조작 등",
+"prods": [
+"Automation",
+"Identity Manager",
+"범위 밖: Access Connector",
+"범위 밖: VMware Cloud Foundation (vIDM)",
+"범위 밖: VMware Cloud Foundation (vRA)",
+"범위 밖: vIDM Connector",
+"범위 밖: vRealize Automation (vIDM)",
+"범위 밖: vRealize Suite Lifecycle Manager (vIDM)"
+],
+"rows": [
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-31656"
+],
+"cvss": 9.8,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-31658"
+],
+"cvss": 8.0,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-31659"
+],
+"cvss": 8.0,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-31660",
+"CVE-2022-31661"
+],
+"cvss": 7.8,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-31664"
+],
+"cvss": 7.8,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-31665"
+],
+"cvss": 7.6,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-31657"
+],
+"cvss": 5.9,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-31662"
+],
+"cvss": 5.3,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-31663"
+],
+"cvss": 4.7,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4",
+"on": "Linux",
+"cves": [
+"CVE-2022-31656"
+],
+"cvss": 9.8,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4",
+"on": "Linux",
+"cves": [
+"CVE-2022-31658"
+],
+"cvss": 8.0,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4",
+"on": "Linux",
+"cves": [
+"CVE-2022-31659"
+],
+"cvss": 8.0,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4",
+"on": "Linux",
+"cves": [
+"CVE-2022-31660",
+"CVE-2022-31661"
+],
+"cvss": 7.8,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4",
+"on": "Linux",
+"cves": [
+"CVE-2022-31664"
+],
+"cvss": 7.8,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4",
+"on": "Linux",
+"cves": [
+"CVE-2022-31665"
+],
+"cvss": 7.6,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4",
+"on": "Linux",
+"cves": [
+"CVE-2022-31657"
+],
+"cvss": 5.9,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4",
+"on": "Linux",
+"cves": [
+"CVE-2022-31662"
+],
+"cvss": 5.3,
+"fix": "KB89096"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4",
+"on": "Linux",
+"cves": [
+"CVE-2022-31663"
+],
+"cvss": 4.7,
+"fix": "KB89096"
+},
+{
+"f": "Automation",
+"ver": "8.x",
+"on": "Linux",
+"cves": [
+"CVE-2022-31656",
+"CVE-2022-31657",
+"CVE-2022-31658",
+"CVE-2022-31659",
+"CVE-2022-31660",
+"CVE-2022-31661",
+"CVE-2022-31662",
+"CVE-2022-31663",
+"CVE-2022-31664",
+"CVE-2022-31665"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2022-0020",
+"nid": 23636,
+"date": "2022-07-10",
+"what": "CPU 추측 실행 문제",
+"prods": [
+"ESX",
+"범위 밖: Cloud Foundation (ESXi)"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2022-23816",
+"CVE-2022-23825",
+"CVE-2022-26373",
+"CVE-2022-28693",
+"CVE-2022-29901"
+],
+"cvss": 5.6,
+"fix": "ESXi70U3sf-20036586"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2022-23816",
+"CVE-2022-23825",
+"CVE-2022-26373",
+"CVE-2022-28693",
+"CVE-2022-29901"
+],
+"cvss": 5.6,
+"fix": "ESXi670-202207401-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2022-23816",
+"CVE-2022-23825",
+"CVE-2022-26373",
+"CVE-2022-28693",
+"CVE-2022-29901"
+],
+"cvss": 5.6,
+"fix": "ESXi650-202207401-SG"
+}
+]
+},
+{
+"id": "VMSA-2022-0018",
+"nid": 23634,
+"date": "2022-07-10",
+"what": "서버를 통한 우회 접근(SSRF)",
+"prods": [
+"vCenter",
+"범위 밖: Cloud Foundation (vCenter Server)"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2022-22982"
+],
+"cvss": 5.3,
+"fix": "7.0 U3f"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2022-22982"
+],
+"cvss": 5.3,
+"fix": "6.7 U3r"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2022-22982"
+],
+"cvss": 5.3,
+"fix": "6.5 U3t"
+}
+]
+},
+{
+"id": "VMSA-2022-0019",
+"nid": 23635,
+"date": "2022-07-10",
+"what": "웹 스크립트 삽입(XSS)",
+"prods": [
+"Operations for Logs"
+],
+"rows": [
+{
+"f": "Operations for Logs",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2022-31654",
+"CVE-2022-31655"
+],
+"cvss": 3.9,
+"fix": "8.8.2"
+}
+]
+},
+{
+"id": "VMSA-2022-0017",
+"nid": 23633,
+"date": "2022-06-13",
+"what": "정보 노출",
+"prods": [
+"HCX"
+],
+"rows": [
+{
+"f": "HCX",
+"ver": "4.3.1 and 4.3.2",
+"on": "Any",
+"cves": [
+"CVE-2022-22953"
+],
+"cvss": 2.7,
+"fix": "4.3.3"
+}
+]
+},
+{
+"id": "VMSA-2022-0016",
+"nid": 23632,
+"date": "2022-06-12",
+"what": "정보 노출",
+"prods": [
+"ESX",
+"범위 밖: Cloud Foundation (ESXi)"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2022-21123",
+"CVE-2022-21125",
+"CVE-2022-21166"
+],
+"cvss": 3.8,
+"fix": "ESXi70U3e-19898904 + KB88632"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2022-21123",
+"CVE-2022-21125",
+"CVE-2022-21166"
+],
+"cvss": 3.8,
+"fix": "ESXi670-202206101-SG + KB88632"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2022-21123",
+"CVE-2022-21125",
+"CVE-2022-21166"
+],
+"cvss": 3.8,
+"fix": "KB88632"
+}
+]
+},
+{
+"id": "VMSA-2022-0015",
+"nid": 23631,
+"date": "2022-05-22",
+"what": "XML 처리 문제",
+"prods": [
+"VMware Tools"
+],
+"rows": [
+{
+"f": "VMware Tools",
+"ver": "12.0.0, 11.x.y and 10.x.y",
+"on": "Windows",
+"cves": [
+"CVE-2022-22977"
+],
+"cvss": 5.8,
+"fix": "12.0.5"
+}
+]
+},
+{
+"id": "VMSA-2022-0014",
+"nid": 23630,
+"date": "2022-05-16",
+"what": "인증 우회 · 권한 상승",
+"prods": [
+"Automation",
+"Identity Manager",
+"범위 밖: VMware Cloud Foundation (vIDM)",
+"범위 밖: VMware Cloud Foundation (vRA)",
+"범위 밖: vRealize Automation (vIDM)",
+"범위 밖: vRealize Suite Lifecycle Manager (vIDM)"
+],
+"rows": [
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22972"
+],
+"cvss": 9.8,
+"fix": "KB88438"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22973"
+],
+"cvss": 7.8,
+"fix": "KB88438"
+},
+{
+"f": "Identity Manager",
+"ver": "20.10.0.1, 20.10.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22972"
+],
+"cvss": 9.8,
+"fix": "KB88438"
+},
+{
+"f": "Identity Manager",
+"ver": "20.10.0.1, 20.10.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22973"
+],
+"cvss": 7.8,
+"fix": "KB88438"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4, 3.3.3",
+"on": "Linux",
+"cves": [
+"CVE-2022-22972"
+],
+"cvss": 9.8,
+"fix": "KB88438"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4, 3.3.3",
+"on": "Linux",
+"cves": [
+"CVE-2022-22973"
+],
+"cvss": 7.8,
+"fix": "KB88438"
+},
+{
+"f": "Automation",
+"ver": "8.x",
+"on": "Linux",
+"cves": [
+"CVE-2022-22972",
+"CVE-2022-22973"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2022-0013",
+"nid": 23641,
+"date": "2022-04-12",
+"what": "원격 코드 실행",
+"prods": [
+"Cloud Director"
+],
+"rows": [
+{
+"f": "Cloud Director",
+"ver": "10.3.x",
+"on": "Any",
+"cves": [
+"CVE-2022-22966"
+],
+"cvss": 9.1,
+"fix": "10.3.3"
+},
+{
+"f": "Cloud Director",
+"ver": "10.2.x",
+"on": "Any",
+"cves": [
+"CVE-2022-22966"
+],
+"cvss": 9.1,
+"fix": "10.2.2.3"
+},
+{
+"f": "Cloud Director",
+"ver": "10.1.x",
+"on": "Any",
+"cves": [
+"CVE-2022-22966"
+],
+"cvss": 9.1,
+"fix": "10.1.4.1"
+}
+]
+},
+{
+"id": "VMSA-2022-0011",
+"nid": 23639,
+"date": "2022-04-04",
+"what": "인증 우회 · 원격 코드 실행 · 권한 상승 등",
+"prods": [
+"Automation",
+"Identity Manager",
+"범위 밖: VMware Cloud Foundation (vIDM)",
+"범위 밖: VMware Cloud Foundation (vRA)",
+"범위 밖: vRealize Automation (vIDM)",
+"범위 밖: vRealize Suite Lifecycle Manager (vIDM)"
+],
+"rows": [
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22954"
+],
+"cvss": 9.8,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22955",
+"CVE-2022-22956"
+],
+"cvss": 9.8,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22957",
+"CVE-2022-22958"
+],
+"cvss": 9.1,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22959"
+],
+"cvss": 8.8,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22960"
+],
+"cvss": 7.8,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1, 21.08.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22961"
+],
+"cvss": 5.3,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "20.10.0.1, 20.10.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22954"
+],
+"cvss": 9.8,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "20.10.0.1, 20.10.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22955",
+"CVE-2022-22956"
+],
+"cvss": 9.8,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "20.10.0.1, 20.10.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22957",
+"CVE-2022-22958"
+],
+"cvss": 9.1,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "20.10.0.1, 20.10.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22959"
+],
+"cvss": 8.8,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "20.10.0.1, 20.10.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22960"
+],
+"cvss": 7.8,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "20.10.0.1, 20.10.0.0",
+"on": "Linux",
+"cves": [
+"CVE-2022-22961"
+],
+"cvss": 5.3,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4, 3.3.3",
+"on": "Linux",
+"cves": [
+"CVE-2022-22954"
+],
+"cvss": 9.8,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4, 3.3.3",
+"on": "Linux",
+"cves": [
+"CVE-2022-22955",
+"CVE-2022-22956"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4, 3.3.3",
+"on": "Linux",
+"cves": [
+"CVE-2022-22957",
+"CVE-2022-22958"
+],
+"cvss": 9.1,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4, 3.3.3",
+"on": "Linux",
+"cves": [
+"CVE-2022-22959"
+],
+"cvss": 8.8,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4, 3.3.3",
+"on": "Linux",
+"cves": [
+"CVE-2022-22960"
+],
+"cvss": 7.8,
+"fix": "KB88099"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.6, 3.3.5, 3.3.4, 3.3.3",
+"on": "Linux",
+"cves": [
+"CVE-2022-22961"
+],
+"cvss": 5.3,
+"fix": "KB88099"
+},
+{
+"f": "Automation",
+"ver": "8.x",
+"on": "Linux",
+"cves": [
+"CVE-2022-22954",
+"CVE-2022-22955",
+"CVE-2022-22956",
+"CVE-2022-22957",
+"CVE-2022-22958",
+"CVE-2022-22959",
+"CVE-2022-22960",
+"CVE-2022-22961"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2022-0009",
+"nid": 23623,
+"date": "2022-03-27",
+"what": "정보 노출",
+"prods": [
+"vCenter",
+"범위 밖: Cloud Foundation (vCenter Server)"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2022-22948"
+],
+"cvss": 5.5,
+"fix": "7.0 U3d"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2022-22948"
+],
+"cvss": 5.5,
+"fix": "6.7 U3p"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Windows",
+"cves": [
+"CVE-2022-22948"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2022-22948"
+],
+"cvss": 5.5,
+"fix": "6.5 U3r"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Windows",
+"cves": [
+"CVE-2022-22948"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2022-0007",
+"nid": 23621,
+"date": "2022-02-27",
+"what": "권한 상승",
+"prods": [
+"VMware Tools"
+],
+"rows": [
+{
+"f": "VMware Tools",
+"ver": "11.x.y and 10.x.y",
+"on": "Windows",
+"cves": [
+"CVE-2022-22943"
+],
+"cvss": 5.6,
+"fix": "12.0.0"
+}
+]
+},
+{
+"id": "VMSA-2022-0005",
+"nid": 23620,
+"date": "2022-02-13",
+"what": "명령 실행",
+"prods": [
+"범위 밖: Cloud Foundation (NSX-V)",
+"범위 밖: NSX Data Center for vSphere"
+],
+"rows": []
+},
+{
+"id": "VMSA-2022-0004",
+"nid": 23619,
+"date": "2022-02-13",
+"what": "권한 검사 우회 · 가상 장치를 통한 메모리 공격 · 서비스 멈춤",
+"prods": [
+"ESX",
+"범위 밖: Cloud Foundation (ESXi)",
+"범위 밖: Fusion",
+"범위 밖: Workstation"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "7.0 U3",
+"on": "Any",
+"cves": [
+"CVE-2021-22040",
+"CVE-2021-22041"
+],
+"cvss": 8.4,
+"fix": "ESXi70U3c-19193900"
+},
+{
+"f": "ESX",
+"ver": "7.0 U2",
+"on": "Any",
+"cves": [
+"CVE-2021-22040",
+"CVE-2021-22041"
+],
+"cvss": 8.4,
+"fix": "ESXi70U2e-19290878"
+},
+{
+"f": "ESX",
+"ver": "7.0 U1",
+"on": "Any",
+"cves": [
+"CVE-2021-22040",
+"CVE-2021-22041"
+],
+"cvss": 8.4,
+"fix": "ESXi70U1e-19324898"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-22040",
+"CVE-2021-22041"
+],
+"cvss": 8.4,
+"fix": "ESXi670-202111101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-22040",
+"CVE-2021-22041"
+],
+"cvss": 8.4,
+"fix": "ESXi650-202202401-SG"
+},
+{
+"f": "ESX",
+"ver": "7.0 U3",
+"on": "Any",
+"cves": [
+"CVE-2021-22042",
+"CVE-2021-22043"
+],
+"cvss": 8.2,
+"fix": "ESXi70U3c-19193900"
+},
+{
+"f": "ESX",
+"ver": "7.0 U2",
+"on": "Any",
+"cves": [
+"CVE-2021-22042",
+"CVE-2021-22043"
+],
+"cvss": 8.2,
+"fix": "ESXi70U2e-19290878"
+},
+{
+"f": "ESX",
+"ver": "7.0 U1",
+"on": "Any",
+"cves": [
+"CVE-2021-22042",
+"CVE-2021-22043"
+],
+"cvss": 8.2,
+"fix": "ESXi70U1e-19324898"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-22042",
+"CVE-2021-22043"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-22042",
+"CVE-2021-22043"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-22050"
+],
+"cvss": 5.3,
+"fix": "ESXi70U3c-19193900"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-22050"
+],
+"cvss": 5.3,
+"fix": "ESXi670-202111101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-22050"
+],
+"cvss": 5.3,
+"fix": "ESXi650-202110101-SG"
+}
+]
+},
+{
+"id": "VMSA-2022-0003",
+"nid": 23629,
+"date": "2022-01-29",
+"what": "정보 노출 · 암호 노출",
+"prods": [
+"SDDC Manager"
+],
+"rows": [
+{
+"f": "SDDC Manager",
+"ver": "4.x",
+"on": "Any",
+"cves": [
+"CVE-2022-22939"
+],
+"cvss": 6.0,
+"fix": "4.3.1.1"
+},
+{
+"f": "SDDC Manager",
+"ver": "3.x",
+"on": "Any",
+"cves": [
+"CVE-2022-22939"
+],
+"cvss": 6.0,
+"fix": "3.11"
+}
+]
+},
+{
+"id": "VMSA-2022-0002",
+"nid": 23628,
+"date": "2022-01-16",
+"what": "서비스 거부",
+"prods": [
+"범위 밖: Horizon Client for Windows",
+"범위 밖: Workstation"
+],
+"rows": []
+},
+{
+"id": "VMSA-2022-0001",
+"nid": 23627,
+"date": "2022-01-02",
+"what": "메모리 넘침",
+"prods": [
+"ESX",
+"범위 밖: Fusion",
+"범위 밖: VMware Cloud Foundation (ESXi)",
+"범위 밖: Workstation"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-22045"
+],
+"cvss": 7.7,
+"fix": "ESXi70U3c-19193900"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-22045"
+],
+"cvss": 7.7,
+"fix": "ESXi670-202111101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-22045"
+],
+"cvss": 7.7,
+"fix": "ESXi650-202110101-SG"
+}
+]
+},
+{
+"id": "VMSA-2021-0030",
+"nid": 23626,
+"date": "2021-12-16",
+"what": "인증 우회 · 서버를 통한 내부 접근",
+"prods": [
+"Automation",
+"Identity Manager",
+"범위 밖: VMware Cloud Foundation (vIDM)",
+"범위 밖: VMware Cloud Foundation (vRA)",
+"범위 밖: vRealize Automation (vIDM)",
+"범위 밖: vRealize Suite Lifecycle Manager (vIDM)"
+],
+"rows": [
+{
+"f": "Identity Manager",
+"ver": "21.08.0.1",
+"on": "Linux",
+"cves": [
+"CVE-2021-22056",
+"CVE-2021-22057"
+],
+"cvss": 6.6,
+"fix": "Unaffected"
+},
+{
+"f": "Identity Manager",
+"ver": "21.08",
+"on": "Linux",
+"cves": [
+"CVE-2021-22056",
+"CVE-2021-22057"
+],
+"cvss": 6.6,
+"fix": "KB87183"
+},
+{
+"f": "Identity Manager",
+"ver": "20.10.0.1",
+"on": "Linux",
+"cves": [
+"CVE-2021-22056",
+"CVE-2021-22057"
+],
+"cvss": 6.6,
+"fix": "KB87183"
+},
+{
+"f": "Identity Manager",
+"ver": "20.10",
+"on": "Linux",
+"cves": [
+"CVE-2021-22056",
+"CVE-2021-22057"
+],
+"cvss": 6.6,
+"fix": "KB87183"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.5",
+"on": "Linux",
+"cves": [
+"CVE-2021-22056"
+],
+"cvss": 5.5,
+"fix": "KB87185"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.4",
+"on": "Linux",
+"cves": [
+"CVE-2021-22056"
+],
+"cvss": 5.5,
+"fix": "KB87185"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.3",
+"on": "Linux",
+"cves": [
+"CVE-2021-22056"
+],
+"cvss": 5.5,
+"fix": "KB87185"
+},
+{
+"f": "Automation",
+"ver": "8.x",
+"on": "Linux",
+"cves": [
+"CVE-2021-22056"
+],
+"cvss": 5.5,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2021-0028",
+"nid": 23618,
+"date": "2021-12-08",
+"what": "원격 코드 실행 · Log4j 원격 코드 실행",
+"prods": [
+"Automation",
+"Cloud Director",
+"HCX",
+"Identity Manager",
+"NSX",
+"Operations for Logs",
+"Operations for Networks",
+"SRM · Replication",
+"VCF Operations",
+"vCenter",
+"범위 밖: API Portal for VMware Tanzu",
+"범위 밖: App Metrics",
+"범위 밖: Healthwatch for Tanzu Application Servic",
+"범위 밖: Single Sign-On for VMware Tanzu Applicat",
+"범위 밖: Spring Cloud Gateway for Kubernetes",
+"범위 밖: Spring Cloud Gateway for VMware Tanzu",
+"범위 밖: Spring Cloud Services for VMware Tanzu",
+"범위 밖: VMware AppDefense Appliance",
+"범위 밖: VMware Carbon Black Cloud Workload Appli",
+"범위 밖: VMware Carbon Black EDR Server",
+"범위 밖: VMware Cloud Foundation",
+"범위 밖: VMware Cloud Provider Lifecycle Manager",
+"범위 밖: VMware Greenplum Text",
+"범위 밖: VMware Harbor Container Registry for TKG",
+"범위 밖: VMware Horizon",
+"범위 밖: VMware Horizon Agents Installer",
+"범위 밖: VMware Horizon Cloud Connector",
+"범위 밖: VMware Horizon DaaS",
+"범위 밖: VMware Integrated OpenStack",
+"범위 밖: VMware NSX Data Center for vSphere",
+"범위 밖: VMware NSX Intelligence",
+"범위 밖: VMware SD-WAN VCO",
+"범위 밖: VMware Smart Assurance M&R",
+"범위 밖: VMware Smart Assurance NCM",
+"범위 밖: VMware Smart Assurance SAM [Service Assu",
+"범위 밖: VMware Tanzu Application Service for VMs",
+"범위 밖: VMware Tanzu GemFire",
+"범위 밖: VMware Tanzu GemFire for VMs",
+"범위 밖: VMware Tanzu Greenplum Platform Extensio",
+"범위 밖: VMware Tanzu Kubernetes Grid Integrated ",
+"범위 밖: VMware Tanzu Observability Proxy",
+"범위 밖: VMware Tanzu Observability by Wavefront ",
+"범위 밖: VMware Tanzu Operations Manager",
+"범위 밖: VMware Tanzu Scheduler",
+"범위 밖: VMware Telco Cloud Operations",
+"범위 밖: VMware Unified Access Gateway",
+"범위 밖: VMware Workspace ONE Access Connector (V",
+"범위 밖: VMware vCenter Cloud Gateway",
+"범위 밖: VMware vRealize Business for Cloud",
+"범위 밖: VMware vRealize Lifecycle Manager",
+"범위 밖: VMware vRealize Operations Management Pa",
+"범위 밖: VMware vRealize Operations Tenant App fo",
+"범위 밖: VMware vRealize True Visibility Suite"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "7.x",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "7.0U3c"
+},
+{
+"f": "vCenter",
+"ver": "6.7.x",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "6.7 U3q"
+},
+{
+"f": "vCenter",
+"ver": "6.7.x",
+"on": "Windows",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "6.7 U3q"
+},
+{
+"f": "vCenter",
+"ver": "6.5.x",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "6.5 U3s"
+},
+{
+"f": "vCenter",
+"ver": "6.5.x",
+"on": "Windows",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "6.5 U3s"
+},
+{
+"f": "HCX",
+"ver": "4.3",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 0,
+"fix": "Not Affected"
+},
+{
+"f": "HCX",
+"ver": "4.2.x, 4.0.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "4.2.4"
+},
+{
+"f": "HCX",
+"ver": "4.1.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "4.1.0.3"
+},
+{
+"f": "NSX",
+"ver": "3.1.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "3.1.3.5"
+},
+{
+"f": "NSX",
+"ver": "3.0.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "3.0.3.1"
+},
+{
+"f": "NSX",
+"ver": "2.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "2.5.3.4"
+},
+{
+"f": "Identity Manager",
+"ver": "21.x, 20.10.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "KB87183"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "3.3.6"
+},
+{
+"f": "SRM · Replication",
+"ver": "8.5.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "8.5.0.2"
+},
+{
+"f": "SRM · Replication",
+"ver": "8.4.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "8.4.0.4"
+},
+{
+"f": "SRM · Replication",
+"ver": "8.3.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "8.3.1.5"
+},
+{
+"f": "Cloud Director",
+"ver": "2.1.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "2.1.0.1"
+},
+{
+"f": "Cloud Director",
+"ver": "2.0.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "2.0.0.3"
+},
+{
+"f": "Automation",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "8.6.2"
+},
+{
+"f": "Automation",
+"ver": "7.6",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "KB70911"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "KB87519"
+},
+{
+"f": "Operations for Networks",
+"ver": "6.x, 5.3",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "6.5.1"
+},
+{
+"f": "VCF Operations",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "KB87076"
+},
+{
+"f": "VCF Operations",
+"ver": "Any",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "Q4FY22 Cloud Update"
+},
+{
+"f": "Automation",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "8.6.2"
+},
+{
+"f": "Automation",
+"ver": "7.6",
+"on": "Any",
+"cves": [
+"CVE-2021-44228",
+"CVE-2021-45046"
+],
+"cvss": 10.0,
+"fix": "KB70629"
+}
+]
+},
+{
+"id": "VMSA-2021-0027",
+"nid": 23617,
+"date": "2021-11-21",
+"what": "서버를 통한 우회 접근(SSRF) · 임의 파일 읽기",
+"prods": [
+"vCenter",
+"범위 밖: Cloud Foundation (vCenter Server)"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21980"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-21980"
+],
+"cvss": 7.5,
+"fix": "6.7 U3p"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-21980"
+],
+"cvss": 7.5,
+"fix": "6.5 U3r"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-22049"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-22049"
+],
+"cvss": 6.5,
+"fix": "6.7 U3p"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-22049"
+],
+"cvss": 6.5,
+"fix": "6.5 U3r"
+}
+]
+},
+{
+"id": "VMSA-2021-0025",
+"nid": 23625,
+"date": "2021-11-08",
+"what": "권한 상승",
+"prods": [
+"vCenter",
+"범위 밖: Cloud Foundation (vCenter Server)"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "8.0",
+"on": "Any",
+"cves": [
+"CVE-2021-22048"
+],
+"cvss": 7.1,
+"fix": "8.0a"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-22048"
+],
+"cvss": 7.1,
+"fix": "7.0 U3i"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-22048"
+],
+"cvss": 7.1,
+"fix": "7.0 U3i"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-22048"
+],
+"cvss": 7.1,
+"fix": "7.0 U3i"
+}
+]
+},
+{
+"id": "VMSA-2021-0024",
+"nid": 23624,
+"date": "2021-10-17",
+"what": "정보 노출",
+"prods": [
+"범위 밖: vRealize Operations Manager Tenant App"
+],
+"rows": []
+},
+{
+"id": "VMSA-2021-0021",
+"nid": 23613,
+"date": "2021-10-10",
+"what": "서버를 통한 우회 접근(SSRF)",
+"prods": [
+"VCF Operations",
+"범위 밖: VMware Cloud Foundation (vROps)",
+"범위 밖: vRealize Suite Lifecycle Manager (vROps)"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "8.x, 7.x",
+"on": "Any",
+"cves": [
+"CVE-2021-22033"
+],
+"cvss": 2.7,
+"fix": "8.6.0"
+}
+]
+},
+{
+"id": "VMSA-2021-0023",
+"nid": 23615,
+"date": "2021-10-10",
+"what": "주소 바꿔치기",
+"prods": [
+"Automation",
+"범위 밖: VMware Cloud Foundation (vRealize Automa"
+],
+"rows": [
+{
+"f": "Automation",
+"ver": "8.x",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2021-22036"
+],
+"cvss": 6.5,
+"fix": "8.6"
+},
+{
+"f": "Automation",
+"ver": "8.x",
+"on": "Any",
+"cves": [
+"CVE-2021-22036"
+],
+"cvss": 6.5,
+"fix": "8.6"
+}
+]
+},
+{
+"id": "VMSA-2021-0022",
+"nid": 23614,
+"date": "2021-10-10",
+"what": "CSV 삽입",
+"prods": [
+"Operations for Logs",
+"범위 밖: VMware Cloud Foundation (vRLI)",
+"범위 밖: vRealize Suite Lifecycle Manager (vRLI)"
+],
+"rows": [
+{
+"f": "Operations for Logs",
+"ver": "8.6",
+"on": "Virtual Appliance",
+"cves": [],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.4.1, 8.4.0",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2021-22035"
+],
+"cvss": 6.5,
+"fix": "KB85992"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.3",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2021-22035"
+],
+"cvss": 6.5,
+"fix": "KB85990"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.2",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2021-22035"
+],
+"cvss": 6.5,
+"fix": "KB85989"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.1.1, 8.1.0, 8.0.0 and 4.x",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2021-22035"
+],
+"cvss": 6.5,
+"fix": "KB85985"
+}
+]
+},
+{
+"id": "VMSA-2021-0020",
+"nid": 23611,
+"date": "2021-09-18",
+"what": "권한 검사 우회 · 파일 조작 · 권한 상승 등",
+"prods": [
+"vCenter",
+"범위 밖: Cloud Foundation (vCenter Server)"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-22005"
+],
+"cvss": 9.8,
+"fix": "7.0 U2c"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21991",
+"CVE-2021-21992",
+"CVE-2021-21993",
+"CVE-2021-22006",
+"CVE-2021-22007",
+"CVE-2021-22008",
+"CVE-2021-22009",
+"CVE-2021-22010",
+"CVE-2021-22014",
+"CVE-2021-22015",
+"CVE-2021-22019",
+"CVE-2021-22020"
+],
+"cvss": 8.8,
+"fix": "7.0 U2c"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-22011",
+"CVE-2021-22018"
+],
+"cvss": 8.1,
+"fix": "7.0 U2d"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-22012",
+"CVE-2021-22013",
+"CVE-2021-22016",
+"CVE-2021-22017"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2021-22005"
+],
+"cvss": 9.8,
+"fix": "6.7 U3o"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Windows",
+"cves": [
+"CVE-2021-22005"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-21991",
+"CVE-2021-21992",
+"CVE-2021-21993",
+"CVE-2021-22006",
+"CVE-2021-22008",
+"CVE-2021-22009",
+"CVE-2021-22010",
+"CVE-2021-22011",
+"CVE-2021-22016",
+"CVE-2021-22017"
+],
+"cvss": 8.8,
+"fix": "6.7 U3o"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2021-22007",
+"CVE-2021-22014",
+"CVE-2021-22015",
+"CVE-2021-22019",
+"CVE-2021-22020"
+],
+"cvss": 7.8,
+"fix": "6.7 U3o"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Windows",
+"cves": [
+"CVE-2021-22007",
+"CVE-2021-22014",
+"CVE-2021-22015",
+"CVE-2021-22019",
+"CVE-2021-22020"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-22012",
+"CVE-2021-22013",
+"CVE-2021-22018"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-21991",
+"CVE-2021-21992",
+"CVE-2021-21993",
+"CVE-2021-22008",
+"CVE-2021-22009",
+"CVE-2021-22011",
+"CVE-2021-22017"
+],
+"cvss": 8.8,
+"fix": "6.5 U3q"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2021-22012",
+"CVE-2021-22013",
+"CVE-2021-22014",
+"CVE-2021-22015",
+"CVE-2021-22019"
+],
+"cvss": 7.8,
+"fix": "6.5 U3q"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Windows",
+"cves": [
+"CVE-2021-22012",
+"CVE-2021-22013",
+"CVE-2021-22014",
+"CVE-2021-22015",
+"CVE-2021-22019"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-22005",
+"CVE-2021-22006",
+"CVE-2021-22007",
+"CVE-2021-22010",
+"CVE-2021-22016",
+"CVE-2021-22018",
+"CVE-2021-22020"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2021-0019",
+"nid": 23610,
+"date": "2021-08-22",
+"what": "웹 스크립트 삽입(XSS)",
+"prods": [
+"Operations for Logs",
+"범위 밖: VMware Cloud Foundation (vRLI)"
+],
+"rows": [
+{
+"f": "Operations for Logs",
+"ver": "8.4",
+"on": "Virtual Appliance",
+"cves": [],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.3",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2021-22021"
+],
+"cvss": 6.5,
+"fix": "KB85414"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.2",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2021-22021"
+],
+"cvss": 6.5,
+"fix": "KB85412"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.1.1, 8.1.0, 8.0.0 and 4.x",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2021-22021"
+],
+"cvss": 6.5,
+"fix": "KB85405"
+}
+]
+},
+{
+"id": "VMSA-2021-0018",
+"nid": 23609,
+"date": "2021-08-22",
+"what": "권한 검사 우회 · 정보 노출",
+"prods": [
+"VCF Operations",
+"범위 밖: VMware Cloud Foundation (vROps)",
+"범위 밖: vRealize Suite Lifecycle Manager (vROps)"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "8.5.0",
+"on": "Any",
+"cves": [],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "VCF Operations",
+"ver": "8.4.0",
+"on": "Any",
+"cves": [
+"CVE-2021-22022",
+"CVE-2021-22023",
+"CVE-2021-22024",
+"CVE-2021-22025",
+"CVE-2021-22026",
+"CVE-2021-22027"
+],
+"cvss": 8.6,
+"fix": "KB85383"
+},
+{
+"f": "VCF Operations",
+"ver": "8.3.0",
+"on": "Any",
+"cves": [
+"CVE-2021-22022",
+"CVE-2021-22023",
+"CVE-2021-22024",
+"CVE-2021-22025",
+"CVE-2021-22026",
+"CVE-2021-22027"
+],
+"cvss": 8.6,
+"fix": "KB85382"
+},
+{
+"f": "VCF Operations",
+"ver": "8.2.0",
+"on": "Any",
+"cves": [
+"CVE-2021-22022",
+"CVE-2021-22023",
+"CVE-2021-22024",
+"CVE-2021-22025",
+"CVE-2021-22026",
+"CVE-2021-22027"
+],
+"cvss": 8.6,
+"fix": "KB85381"
+},
+{
+"f": "VCF Operations",
+"ver": "8.1.1, 8.1.0",
+"on": "Any",
+"cves": [
+"CVE-2021-22022",
+"CVE-2021-22023",
+"CVE-2021-22024",
+"CVE-2021-22025",
+"CVE-2021-22026",
+"CVE-2021-22027"
+],
+"cvss": 8.6,
+"fix": "KB85380"
+},
+{
+"f": "VCF Operations",
+"ver": "8.0.1, 8.0.0",
+"on": "Any",
+"cves": [
+"CVE-2021-22022",
+"CVE-2021-22023",
+"CVE-2021-22024",
+"CVE-2021-22025",
+"CVE-2021-22026",
+"CVE-2021-22027"
+],
+"cvss": 8.6,
+"fix": "KB85379"
+},
+{
+"f": "VCF Operations",
+"ver": "7.5.0",
+"on": "Any",
+"cves": [
+"CVE-2021-22022",
+"CVE-2021-22023",
+"CVE-2021-22024",
+"CVE-2021-22025",
+"CVE-2021-22026",
+"CVE-2021-22027"
+],
+"cvss": 8.6,
+"fix": "KB85378"
+}
+]
+},
+{
+"id": "VMSA-2021-0016",
+"nid": 23608,
+"date": "2021-08-03",
+"what": "정보 노출",
+"prods": [
+"Automation",
+"Identity Manager",
+"범위 밖: VMware Cloud Foundation (vIDM)",
+"범위 밖: vRealize Automation (vIDM)",
+"범위 밖: vRealize Suite Lifecycle Manager (vIDM)"
+],
+"rows": [
+{
+"f": "Identity Manager",
+"ver": "20.10.01",
+"on": "Linux",
+"cves": [
+"CVE-2021-22002",
+"CVE-2021-22003"
+],
+"cvss": 8.6,
+"fix": "KB85254"
+},
+{
+"f": "Identity Manager",
+"ver": "20.10",
+"on": "Linux",
+"cves": [
+"CVE-2021-22002",
+"CVE-2021-22003"
+],
+"cvss": 8.6,
+"fix": "KB85254"
+},
+{
+"f": "Identity Manager",
+"ver": "20.01",
+"on": "Linux",
+"cves": [
+"CVE-2021-22002",
+"CVE-2021-22003"
+],
+"cvss": 8.6,
+"fix": "KB85254"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.5",
+"on": "Linux",
+"cves": [
+"CVE-2021-22002",
+"CVE-2021-22003"
+],
+"cvss": 8.6,
+"fix": "KB85254"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.4",
+"on": "Linux",
+"cves": [
+"CVE-2021-22002",
+"CVE-2021-22003"
+],
+"cvss": 8.6,
+"fix": "KB85254"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.3",
+"on": "Linux",
+"cves": [
+"CVE-2021-22002",
+"CVE-2021-22003"
+],
+"cvss": 8.6,
+"fix": "KB85254"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.2",
+"on": "Linux",
+"cves": [
+"CVE-2021-22002",
+"CVE-2021-22003"
+],
+"cvss": 8.6,
+"fix": "KB85254"
+},
+{
+"f": "Automation",
+"ver": "8.x",
+"on": "Linux",
+"cves": [
+"CVE-2021-22002",
+"CVE-2021-22003"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2021-0014",
+"nid": 23606,
+"date": "2021-07-11",
+"what": "인증 문제 · 서비스 거부",
+"prods": [
+"ESX",
+"범위 밖: Cloud Foundation (ESXi)"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21994"
+],
+"cvss": 7.0,
+"fix": "ESXi70U2-17630552"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-21994"
+],
+"cvss": 7.0,
+"fix": "ESXi670-202103101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-21994"
+],
+"cvss": 7.0,
+"fix": "ESXi650-202107401-SG"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21995"
+],
+"cvss": 5.3,
+"fix": "ESXi70U2-17630552"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-21995"
+],
+"cvss": 5.3,
+"fix": "ESXi670-202103101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-21995"
+],
+"cvss": 5.3,
+"fix": "ESXi650-202107401-SG"
+}
+]
+},
+{
+"id": "VMSA-2021-0013",
+"nid": 23605,
+"date": "2021-06-20",
+"what": "권한 상승",
+"prods": [
+"VMware Tools",
+"범위 밖: App Volumes",
+"범위 밖: VMRC for Windows"
+],
+"rows": [
+{
+"f": "VMware Tools",
+"ver": "11.3.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21999"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "VMware Tools",
+"ver": "11.x.y",
+"on": "Windows",
+"cves": [
+"CVE-2021-21999"
+],
+"cvss": 7.8,
+"fix": "11.2.6"
+},
+{
+"f": "VMware Tools",
+"ver": "10.x.y",
+"on": "Any",
+"cves": [
+"CVE-2021-21999"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2021-0011",
+"nid": 23603,
+"date": "2021-06-15",
+"what": "서비스 거부",
+"prods": [
+"VMware Tools"
+],
+"rows": [
+{
+"f": "VMware Tools",
+"ver": "11.x.y and prior",
+"on": "Windows",
+"cves": [
+"CVE-2021-21997"
+],
+"cvss": 3.3,
+"fix": "11.3.0"
+}
+]
+},
+{
+"id": "VMSA-2021-0010",
+"nid": 23602,
+"date": "2021-05-23",
+"what": "인증 문제 · 원격 코드 실행",
+"prods": [
+"vCenter",
+"범위 밖: Cloud Foundation (vCenter Server)"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21985"
+],
+"cvss": 9.8,
+"fix": "7.0 U2b"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-21985"
+],
+"cvss": 9.8,
+"fix": "6.7 U3n"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-21985"
+],
+"cvss": 9.8,
+"fix": "6.5 U3p"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21986"
+],
+"cvss": 6.5,
+"fix": "7.0 U2b"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-21986"
+],
+"cvss": 6.5,
+"fix": "6.7 U3n"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-21986"
+],
+"cvss": 6.5,
+"fix": "6.5 U3p"
+}
+]
+},
+{
+"id": "VMSA-2021-0009",
+"nid": 23601,
+"date": "2021-05-18",
+"what": "가상 장치를 통한 메모리 공격",
+"prods": [
+"범위 밖: Horizon Client for Windows",
+"범위 밖: Workstation"
+],
+"rows": []
+},
+{
+"id": "VMSA-2021-0007",
+"nid": 23593,
+"date": "2021-05-03",
+"what": "원격 코드 실행",
+"prods": [
+"범위 밖: VMware vRealize Business for Cloud"
+],
+"rows": []
+},
+{
+"id": "VMSA-2021-0006",
+"nid": 23592,
+"date": "2021-04-17",
+"what": "권한 상승",
+"prods": [
+"NSX"
+],
+"rows": [
+{
+"f": "NSX",
+"ver": "3.1.1",
+"on": "Any",
+"cves": [
+"CVE-2021-21981"
+],
+"cvss": 7.5,
+"fix": "3.1.2"
+}
+]
+},
+{
+"id": "VMSA-2021-0004",
+"nid": 23600,
+"date": "2021-03-28",
+"what": "서버를 통한 우회 접근(SSRF)",
+"prods": [
+"VCF Operations",
+"범위 밖: VMware Cloud Foundation (vROps)",
+"범위 밖: vRealize Suite Lifecycle Manager (vROps)"
+],
+"rows": [
+{
+"f": "VCF Operations",
+"ver": "8.5.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21975",
+"CVE-2021-21983"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "VCF Operations",
+"ver": "8.4.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21975"
+],
+"cvss": 4.3,
+"fix": "KB85383"
+},
+{
+"f": "VCF Operations",
+"ver": "8.4.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21983"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "VCF Operations",
+"ver": "8.3.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21975",
+"CVE-2021-21983"
+],
+"cvss": 8.6,
+"fix": "KB85382"
+},
+{
+"f": "VCF Operations",
+"ver": "8.2.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21975",
+"CVE-2021-21983"
+],
+"cvss": 8.6,
+"fix": "KB85381"
+},
+{
+"f": "VCF Operations",
+"ver": "8.1.1, 8.1.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21975",
+"CVE-2021-21983"
+],
+"cvss": 8.6,
+"fix": "KB85380"
+},
+{
+"f": "VCF Operations",
+"ver": "8.0.1, 8.0.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21975",
+"CVE-2021-21983"
+],
+"cvss": 8.6,
+"fix": "KB85379"
+},
+{
+"f": "VCF Operations",
+"ver": "7.5.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21975",
+"CVE-2021-21983"
+],
+"cvss": 8.6,
+"fix": "KB85378"
+},
+{
+"f": "VCF Operations",
+"ver": "7.0.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21975",
+"CVE-2021-21983"
+],
+"cvss": 8.6,
+"fix": "No patch planned"
+},
+{
+"f": "VCF Operations",
+"ver": "6.7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21975",
+"CVE-2021-21983"
+],
+"cvss": 8.6,
+"fix": "No patch planned"
+},
+{
+"f": "VCF Operations",
+"ver": "6.6.1, 6.6.0",
+"on": "Any",
+"cves": [],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2021-0002",
+"nid": 23599,
+"date": "2021-02-21",
+"what": "원격 코드 실행 · ESX OpenSLP 원격 공격 · 가상 장치를 통한 메모리 공격 등",
+"prods": [
+"ESX",
+"vCenter",
+"범위 밖: Cloud Foundation (ESXi)",
+"범위 밖: Cloud Foundation (vCenter Server)"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21972"
+],
+"cvss": 9.8,
+"fix": "7.0 U1c"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-21972"
+],
+"cvss": 9.8,
+"fix": "6.7 U3l"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-21972"
+],
+"cvss": 9.8,
+"fix": "6.5 U3n"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21974"
+],
+"cvss": 8.8,
+"fix": "ESXi70U1c-17325551"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-21974"
+],
+"cvss": 8.8,
+"fix": "ESXi670-202102401-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-21974"
+],
+"cvss": 8.8,
+"fix": "ESXi650-202102101-SG"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2021-21973"
+],
+"cvss": 5.3,
+"fix": "7.0 U1c"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2021-21973"
+],
+"cvss": 5.3,
+"fix": "6.7 U3l"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2021-21973"
+],
+"cvss": 5.3,
+"fix": "6.5 U3n"
+}
+]
+},
+{
+"id": "VMSA-2021-0001",
+"nid": 23598,
+"date": "2021-02-09",
+"what": "명령 삽입",
+"prods": [
+"SRM · Replication"
+],
+"rows": [
+{
+"f": "SRM · Replication",
+"ver": "8.3.x",
+"on": "Any",
+"cves": [
+"CVE-2021-21976"
+],
+"cvss": 7.2,
+"fix": "8.3.1.2"
+},
+{
+"f": "SRM · Replication",
+"ver": "8.2.x",
+"on": "Any",
+"cves": [
+"CVE-2021-21976"
+],
+"cvss": 7.2,
+"fix": "8.2.1.1"
+},
+{
+"f": "SRM · Replication",
+"ver": "8.1.x",
+"on": "Any",
+"cves": [
+"CVE-2021-21976"
+],
+"cvss": 7.2,
+"fix": "8.1.2.3"
+},
+{
+"f": "SRM · Replication",
+"ver": "6.5.x",
+"on": "Any",
+"cves": [
+"CVE-2021-21976"
+],
+"cvss": 7.2,
+"fix": "6.5.1.5"
+}
+]
+},
+{
+"id": "VMSA-2020-0029",
+"nid": 23597,
+"date": "2020-12-15",
+"what": "서비스 거부",
+"prods": [
+"ESX",
+"범위 밖: Cloud Foundation (ESXi)",
+"범위 밖: Fusion",
+"범위 밖: Workstation"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3999"
+],
+"cvss": 3.3,
+"fix": "ESXi70U1c-17325551"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3999"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3999"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2020-0027",
+"nid": 23594,
+"date": "2020-11-21",
+"what": "명령 삽입",
+"prods": [
+"Identity Manager",
+"범위 밖: Access Connector",
+"범위 밖: VMware Cloud Foundation (vIDM)",
+"범위 밖: vIDM Connector",
+"범위 밖: vRealize Suite Lifecycle Manager (vIDM)"
+],
+"rows": [
+{
+"f": "Identity Manager",
+"ver": "20.10",
+"on": "Linux",
+"cves": [
+"CVE-2020-4006"
+],
+"cvss": 7.2,
+"fix": "KB81754"
+},
+{
+"f": "Identity Manager",
+"ver": "20.01",
+"on": "Linux",
+"cves": [
+"CVE-2020-4006"
+],
+"cvss": 7.2,
+"fix": "KB81754"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.3",
+"on": "Linux",
+"cves": [
+"CVE-2020-4006"
+],
+"cvss": 7.2,
+"fix": "KB81754"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.2",
+"on": "Linux",
+"cves": [
+"CVE-2020-4006"
+],
+"cvss": 7.2,
+"fix": "KB81754"
+},
+{
+"f": "Identity Manager",
+"ver": "3.3.1",
+"on": "Linux",
+"cves": [
+"CVE-2020-4006"
+],
+"cvss": 7.2,
+"fix": "KB81754"
+}
+]
+},
+{
+"id": "VMSA-2020-0026",
+"nid": 23583,
+"date": "2020-11-17",
+"what": "해제된 메모리 사용 · 권한 상승",
+"prods": [
+"ESX",
+"범위 밖: Fusion",
+"범위 밖: VMware Cloud Foundation (ESXi)",
+"범위 밖: Workstation"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-4004"
+],
+"cvss": 9.3,
+"fix": "ESXi70U1b-17168206"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-4004"
+],
+"cvss": 9.3,
+"fix": "ESXi670-202011101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-4004"
+],
+"cvss": 9.3,
+"fix": "ESXi650-202011301-SG"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-4005"
+],
+"cvss": 8.8,
+"fix": "ESXi70U1b-17168206"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-4005"
+],
+"cvss": 8.8,
+"fix": "ESXi670-202011101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-4005"
+],
+"cvss": 8.8,
+"fix": "ESXi650-202011301-SG"
+}
+]
+},
+{
+"id": "VMSA-2020-0023",
+"nid": 23590,
+"date": "2020-10-18",
+"what": "원격 코드 실행 · ESX OpenSLP 원격 공격 · 가상 장치를 통한 메모리 공격 등",
+"prods": [
+"ESX",
+"NSX",
+"vCenter",
+"범위 밖: Fusion",
+"범위 밖: VMware Cloud Foundation (ESXi)",
+"범위 밖: VMware Cloud Foundation (NSX-T)",
+"범위 밖: VMware Cloud Foundation (vCenter Server)",
+"범위 밖: Workstation"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3992"
+],
+"cvss": 9.8,
+"fix": "ESXi70U1a-17119627"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3992"
+],
+"cvss": 9.8,
+"fix": "ESXi670-202011301-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3992"
+],
+"cvss": 9.8,
+"fix": "ESXi650-202011401-SG"
+},
+{
+"f": "NSX",
+"ver": "3.x",
+"on": "Any",
+"cves": [
+"CVE-2020-3993"
+],
+"cvss": 7.5,
+"fix": "3.0.2"
+},
+{
+"f": "NSX",
+"ver": "2.5.x",
+"on": "Any",
+"cves": [
+"CVE-2020-3993"
+],
+"cvss": 7.5,
+"fix": "2.5.2.2.0"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3981"
+],
+"cvss": 7.1,
+"fix": "ESXi_7.0.1-0.0.16850804"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3981"
+],
+"cvss": 7.1,
+"fix": "ESXi670-202008101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3981"
+],
+"cvss": 7.1,
+"fix": "ESXi650-202007101-SG"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3982"
+],
+"cvss": 5.9,
+"fix": "ESXi_7.0.1-0.0.16850804"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3982"
+],
+"cvss": 5.9,
+"fix": "ESXi670-202008101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3982"
+],
+"cvss": 5.9,
+"fix": "ESXi650-202007101-SG"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3994"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2020-3994"
+],
+"cvss": 7.5,
+"fix": "6.7 U3"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Windows",
+"cves": [
+"CVE-2020-3994"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2020-3994"
+],
+"cvss": 7.5,
+"fix": "6.5 U3K"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Windows",
+"cves": [
+"CVE-2020-3994"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3995"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3995"
+],
+"cvss": 7.1,
+"fix": "ESXi670-201908101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3995"
+],
+"cvss": 7.1,
+"fix": "ESXi650-201907101-SG"
+}
+]
+},
+{
+"id": "VMSA-2020-0020",
+"nid": 23589,
+"date": "2020-09-12",
+"what": "권한 상승 · 가상 장치를 통한 메모리 공격 · 정보 노출 등",
+"prods": [
+"범위 밖: Fusion",
+"범위 밖: Horizon Client for Windows",
+"범위 밖: Workstation"
+],
+"rows": []
+},
+{
+"id": "VMSA-2020-0018",
+"nid": 23588,
+"date": "2020-08-18",
+"what": "서비스 거부",
+"prods": [
+"ESX",
+"vCenter",
+"범위 밖: Cloud Foundation (ESXi)",
+"범위 밖: Cloud Foundation (vCenter)"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3976"
+],
+"cvss": 5.3,
+"fix": "ESXi_7.0.0-1.25.16324942"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3976"
+],
+"cvss": 5.3,
+"fix": "ESXi670-202008101-SG ESXi670-202008401-BG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3976"
+],
+"cvss": 5.3,
+"fix": "ESXi650-202007401-BG ESXi650-202007101-SG"
+},
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3976"
+],
+"cvss": 5.3,
+"fix": "7.0.0b"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3976"
+],
+"cvss": 5.3,
+"fix": "6.7u3j"
+},
+{
+"f": "vCenter",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3976"
+],
+"cvss": 5.3,
+"fix": "6.5u3k"
+}
+]
+},
+{
+"id": "VMSA-2020-0017",
+"nid": 23585,
+"date": "2020-07-07",
+"what": "권한 상승",
+"prods": [
+"범위 밖: Fusion",
+"범위 밖: Horizon Client for Mac",
+"범위 밖: VMRC for Mac"
+],
+"rows": []
+},
+{
+"id": "VMSA-2020-0015",
+"nid": 23581,
+"date": "2020-06-22",
+"what": "가상 장치를 통한 메모리 공격",
+"prods": [
+"ESX",
+"범위 밖: Fusion",
+"범위 밖: VMware Cloud Foundation",
+"범위 밖: Workstation"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3962",
+"CVE-2020-3969",
+"CVE-2020-3970"
+],
+"cvss": 9.3,
+"fix": "ESXi_7.0.0-1.20.16321839"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3962",
+"CVE-2020-3969",
+"CVE-2020-3970"
+],
+"cvss": 9.3,
+"fix": "ESXi670-202004101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3962",
+"CVE-2020-3969",
+"CVE-2020-3970"
+],
+"cvss": 9.3,
+"fix": "ESXi650-202005401-SG"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3967",
+"CVE-2020-3968"
+],
+"cvss": 8.1,
+"fix": "ESXi_7.0.0-1.20.16321839"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3967",
+"CVE-2020-3968"
+],
+"cvss": 8.1,
+"fix": "ESXi670-202004101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3967",
+"CVE-2020-3968"
+],
+"cvss": 8.1,
+"fix": "ESXi650-202005401-SG"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3966"
+],
+"cvss": 8.1,
+"fix": "ESXi_7.0.0-1.20.16321839"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3966"
+],
+"cvss": 8.1,
+"fix": "ESXi670-202004101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3966"
+],
+"cvss": 8.1,
+"fix": "ESXi650-202005401-SG"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3963",
+"CVE-2020-3964",
+"CVE-2020-3965"
+],
+"cvss": 7.1,
+"fix": "ESXi_7.0.0-1.20.16321839"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3963",
+"CVE-2020-3964",
+"CVE-2020-3965"
+],
+"cvss": 7.1,
+"fix": "ESXi670-202006401-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3963",
+"CVE-2020-3964",
+"CVE-2020-3965"
+],
+"cvss": 7.1,
+"fix": "ESXi650-202005401-SG"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3971"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3971"
+],
+"cvss": 5.9,
+"fix": "ESXi670-201904101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3971"
+],
+"cvss": 5.9,
+"fix": "ESXi650-201907101-SG"
+}
+]
+},
+{
+"id": "VMSA-2020-0014",
+"nid": 23580,
+"date": "2020-06-16",
+"what": "서비스 거부",
+"prods": [
+"VMware Tools"
+],
+"rows": [
+{
+"f": "VMware Tools",
+"ver": "11.x.x and prior",
+"on": "macOS",
+"cves": [
+"CVE-2020-3972"
+],
+"cvss": 3.3,
+"fix": "11.1.1"
+}
+]
+},
+{
+"id": "VMSA-2020-0012",
+"nid": 23579,
+"date": "2020-05-26",
+"what": "메모리 범위 밖 읽기",
+"prods": [
+"ESX",
+"범위 밖: Fusion",
+"범위 밖: Workstation"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3960"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3960"
+],
+"cvss": 7.1,
+"fix": "ESXi670-202006401-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3960"
+],
+"cvss": 7.1,
+"fix": "ESXi650-202005401-SG"
+}
+]
+},
+{
+"id": "VMSA-2020-0011",
+"nid": 23578,
+"date": "2020-05-17",
+"what": "가상 장치를 통한 메모리 공격 · 정보 노출 · 서비스 멈춤",
+"prods": [
+"ESX",
+"범위 밖: Fusion",
+"범위 밖: Horizon Client for Mac",
+"범위 밖: VMRC for Mac",
+"범위 밖: Workstation"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3958"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3958"
+],
+"cvss": 4.0,
+"fix": "ESXi670-202004101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3958"
+],
+"cvss": 4.0,
+"fix": "ESXi650-202005401-SG"
+},
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3959"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3959"
+],
+"cvss": 3.3,
+"fix": "ESXi670-202004101-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3959"
+],
+"cvss": 3.3,
+"fix": "ESXi650-202005401-SG"
+}
+]
+},
+{
+"id": "VMSA-2020-0010",
+"nid": 23577,
+"date": "2020-05-06",
+"what": "명령 실행",
+"prods": [
+"Cloud Director"
+],
+"rows": [
+{
+"f": "Cloud Director",
+"ver": "10.1.0",
+"on": "Linux, PhotonOS appliance",
+"cves": [
+"CVE-2020-3956"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Cloud Director",
+"ver": "10.0.x",
+"on": "Linux, PhotonOS appliance",
+"cves": [
+"CVE-2020-3956"
+],
+"cvss": 8.8,
+"fix": "10.0.0.2"
+},
+{
+"f": "Cloud Director",
+"ver": "9.7.x",
+"on": "Linux, PhotonOS appliance",
+"cves": [
+"CVE-2020-3956"
+],
+"cvss": 8.8,
+"fix": "9.7.0.5"
+},
+{
+"f": "Cloud Director",
+"ver": "9.5.x",
+"on": "Linux, PhotonOS appliance",
+"cves": [
+"CVE-2020-3956"
+],
+"cvss": 8.8,
+"fix": "9.5.0.6"
+},
+{
+"f": "Cloud Director",
+"ver": "9.1.x",
+"on": "Linux",
+"cves": [
+"CVE-2020-3956"
+],
+"cvss": 8.8,
+"fix": "9.1.0.4"
+},
+{
+"f": "Cloud Director",
+"ver": "9.0.x",
+"on": "Linux",
+"cves": [
+"CVE-2020-3956"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "Cloud Director",
+"ver": "8.x",
+"on": "Linux",
+"cves": [
+"CVE-2020-3956"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2020-0009",
+"nid": 23576,
+"date": "2020-04-26",
+"what": "인증 우회 · 경로 우회",
+"prods": [
+"범위 밖: ARC"
+],
+"rows": []
+},
+{
+"id": "VMSA-2020-0008",
+"nid": 23575,
+"date": "2020-04-12",
+"what": "웹 스크립트 삽입(XSS)",
+"prods": [
+"ESX"
+],
+"rows": [
+{
+"f": "ESX",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3955"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "ESX",
+"ver": "6.7",
+"on": "Any",
+"cves": [
+"CVE-2020-3955"
+],
+"cvss": 8.3,
+"fix": "ESXi670-202004103-SG"
+},
+{
+"f": "ESX",
+"ver": "6.5",
+"on": "Any",
+"cves": [
+"CVE-2020-3955"
+],
+"cvss": 8.3,
+"fix": "ESXi650-201912104-SG"
+}
+]
+},
+{
+"id": "VMSA-2020-0007",
+"nid": 23574,
+"date": "2020-04-08",
+"what": "웹 스크립트 삽입(XSS) · 주소 바꿔치기",
+"prods": [
+"Operations for Logs"
+],
+"rows": [
+{
+"f": "Operations for Logs",
+"ver": "8.x",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2020-3953"
+],
+"cvss": 8.4,
+"fix": "8.1.1"
+},
+{
+"f": "Operations for Logs",
+"ver": "8.x",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2020-3954"
+],
+"cvss": 6.1,
+"fix": "8.1.0"
+},
+{
+"f": "Operations for Logs",
+"ver": "4.x",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2020-3953"
+],
+"cvss": 8.4,
+"fix": "KB79168"
+},
+{
+"f": "Operations for Logs",
+"ver": "4.x",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2020-3954"
+],
+"cvss": 6.1,
+"fix": "KB79168"
+}
+]
+},
+{
+"id": "VMSA-2020-0006",
+"nid": 23573,
+"date": "2020-03-15",
+"what": "정보 노출",
+"prods": [
+"vCenter"
+],
+"rows": [
+{
+"f": "vCenter",
+"ver": "7.0",
+"on": "Any",
+"cves": [
+"CVE-2020-3952"
+],
+"cvss": 0,
+"fix": "Unaffected"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Virtual Appliance",
+"cves": [
+"CVE-2020-3952"
+],
+"cvss": 10.0,
+"fix": "6.7u3f"
+},
+{
+"f": "vCenter",
+"ver": "6.7",
+"on": "Windows",
+"cves": [
+"CVE-2020-3952"
+],
+"cvss": 10.0,
+"fix": "6.7u3f"
+},
+{
+"f": "vCenter",
+"ver": "Any",
+"on": "Any",
+"cves": [
+"CVE-2020-3952"
+],
+"cvss": 0,
+"fix": "Unaffected"
+}
+]
+},
+{
+"id": "VMSA-2020-0005",
+"nid": 23572,
+"date": "2020-03-10",
+"what": "권한 상승 · 서비스 거부",
+"prods": [
+"범위 밖: Fusion",
+"범위 밖: Horizon Client for Mac",
+"범위 밖: Horizon Client for Windows",
+"범위 밖: VMRC for Mac",
+"범위 밖: Workstation"
+],
+"rows": []
+},
+{
+"id": "VMSA-2020-0004",
+"nid": 23571,
+"date": "2020-02-16",
+"what": "해제된 메모리 사용 · 권한 상승",
+"prods": [
+"범위 밖: Fusion",
+"범위 밖: Horizon Client for Windows",
+"범위 밖: VMRC for Windows",
+"범위 밖: Workstation",
+"범위 밖: Workstation for Windows"
+],
+"rows": []
+},
+{
+"id": "VMSA-2020-0003",
+"nid": 23570,
+"date": "2020-01-12",
+"what": "인증 우회 · 원격 코드 실행 · 정보 노출",
+"prods": [
+"범위 밖: vRealize Operations for Horizon Adapter"
+],
+"rows": []
+},
+{
+"id": "VMSA-2020-0002",
+"nid": 23569,
+"date": "2020-01-07",
+"what": "권한 상승",
+"prods": [
+"VMware Tools"
+],
+"rows": [
+{
+"f": "VMware Tools",
+"ver": "11.x.y",
+"on": "Any",
+"cves": [
+"CVE-2020-3941"
+],
+"cvss": 0,
+"fix": "Not affected"
+},
+{
+"f": "VMware Tools",
+"ver": "10.x.y",
+"on": "Windows",
+"cves": [
+"CVE-2020-3941"
+],
+"cvss": 7.8,
+"fix": "11.0.0  or 11.0.1 or 11.0.5"
+},
+{
+"f": "VMware Tools",
+"ver": "10.x.y",
+"on": "Linux",
+"cves": [
+"CVE-2020-3941"
+],
+"cvss": 0,
+"fix": "Not affected"
+}
+]
+}
+]
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VMware 가상화 보안점검</title>
+<link rel="icon" href="/static/brand/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/theme.js"></script>
+</head>
+<body>
+<div id="app" hidden>
+  <header class="hd">
+    <div class="logo"><img src="/static/brand/mark.svg" alt=""><span>가상화 보안점검</span></div>
+    <button class="envb" id="envb" aria-haspopup="true" aria-label="점검 환경 선택"></button>
+    <div class="sp"></div>
+    <div class="act"><span id="stat" role="status"></span><button class="bt" id="go"></button></div>
+    <button class="ib" id="theme" aria-label="밝은 화면과 어두운 화면 전환"></button>
+    <button class="ib" id="me" aria-haspopup="true"></button>
+  </header>
+  <div class="lay" id="lay">
+    <nav class="side" id="nav" aria-label="화면"></nav>
+    <main id="body"></main>
+  </div>
+  <aside class="dr" id="dr" aria-label="상세" hidden></aside>
+</div>
+<div class="login" id="login" hidden>
+  <div class="lp">
+    <div class="br"><img src="/static/brand/mark.svg" alt="">가상화 보안점검</div>
+    <form id="lf">
+      <h1>VMware 가상화<br>보안점검</h1><p id="lp"></p>
+      <input type="text" name="username" value="admin" autocomplete="username" hidden>
+      <label for="l1">관리자 암호</label><input id="l1" type="password" autocomplete="current-password" required>
+      <div id="l2w" hidden><label for="l2">암호 확인</label><input id="l2" type="password" autocomplete="new-password"></div>
+      <button class="bt">로그인</button><div class="err" id="le" role="alert"></div>
+    </form>
+    <p class="nt">점검 대상 장비의 설정을 읽기만 하며 변경하지 않습니다.<br>허가된 사용자만 사용할 수 있습니다. <span id="ver"></span></p>
+  </div>
+  <div class="la" role="img" aria-label="점검 결과를 보여 주는 모니터 그림"></div>
+</div>
+<dialog id="dg" aria-labelledby="dt"></dialog>
+<div class="pop" id="pop" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
+<script src="/app.js"></script>
+</body>
+</html>
