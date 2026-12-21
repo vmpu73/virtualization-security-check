@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """고객 전달용 보고서. PDF(HTML → Chrome 인쇄)와 조치 관리용 Excel을 만든다. 화면과 같은 계산 결과(rules.evaluate)를 쓴다."""
-import html, io, os, shutil, subprocess, tempfile
+import html, io, os, re, shutil, subprocess, tempfile
 H = os.path.dirname(os.path.abspath(__file__))
 CHROME = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 SN = {'fail': '미충족', 'review': '확인 필요', 'pass': '충족', 'na': '해당 없음', 'ask': '고객 확인', 'unread': '미수집'}
@@ -13,16 +13,16 @@ def tag(s, n=None): return '<span class="t %s">%s</span>' % (s, X(n or SN[s]))
 def table(head, rows, w=None, cls=''):
     c = '<colgroup>%s</colgroup>' % ''.join('<col style="width:%s%%">' % x for x in w) if w else ''
     return '<table class="%s">%s<thead><tr>%s</tr></thead><tbody>%s</tbody></table>' % (cls, c, ''.join('<th>%s</th>' % X(h) for h in head), ''.join('<tr>%s</tr>' % ''.join('<td>%s</td>' % v for v in r) for r in rows) or '<tr><td colspan="%d">해당 없음</td></tr>' % len(head))
-CSS = '''@page{size:A4;margin:19mm 16mm 18mm;@bottom-left{content:"%s";font:8pt "Malgun Gothic";color:#6b7884}@bottom-right{content:counter(page) " / " counter(pages);font:8pt "Malgun Gothic";color:#6b7884}}@page:first{margin:0;@bottom-left{content:""}@bottom-right{content:""}}
-*{box-sizing:border-box}body{margin:0;font:10pt/1.7 "Malgun Gothic","Apple SD Gothic Neo",sans-serif;color:#1d2a35;word-break:keep-all;overflow-wrap:break-word;-webkit-print-color-adjust:exact}
-.cover{height:297mm;padding:0 24mm;break-after:page;position:relative;background:linear-gradient(#1B3A5C 0 118mm,#fff 118mm)}.cover .o{position:absolute;top:26mm;color:#c7d5e2;font-size:11pt}.cover h1{position:absolute;top:58mm;margin:0;color:#fff;font-size:29pt;line-height:1.4;border:0;padding:0}.cover table{position:absolute;top:142mm;left:24mm;width:162mm;font-size:11pt}.cover td{padding:3.4mm 3mm}.cover td:first-child{width:38mm;color:#52616e;background:#f5f7f9}.cover .c{position:absolute;bottom:24mm;left:24mm;right:24mm;font-size:9pt;color:#52616e;border-top:.4mm solid #1B3A5C;padding-top:4mm}
-h1{font-size:17pt;color:#1B3A5C;border-bottom:.6mm solid #1B3A5C;padding-bottom:2mm;margin:0 0 5mm;break-before:page;break-after:avoid}h2{font-size:12.5pt;color:#1B3A5C;margin:8mm 0 2mm;break-after:avoid}p{margin:0 0 3mm}
-table{border-collapse:collapse;width:calc(100%% - .4mm);font-size:9pt;line-height:1.55;table-layout:fixed;margin:0 0 4mm}th{background:#EEF1F4;font-weight:700;text-align:left}td,th{border:.2mm solid #b9c3cc;padding:1.6mm 2.2mm;vertical-align:top;overflow-wrap:anywhere}tr{break-inside:avoid}thead{display:table-header-group}.s{font-size:8pt}.s td,.s th{padding:1mm 1.8mm}
+CSS = '''@page{size:A4;margin:19mm 16mm 18mm;@bottom-left{content:"%s";font:8pt "Malgun Gothic","NanumGothic","Noto Sans CJK KR";color:#6b7884}@bottom-right{content:counter(page) " / " counter(pages);font:8pt "Malgun Gothic","NanumGothic","Noto Sans CJK KR";color:#6b7884}}@page:first{margin:0;@bottom-left{content:""}@bottom-right{content:""}}
+*{box-sizing:border-box}body{margin:0;font:10pt/1.7 "Malgun Gothic","Apple SD Gothic Neo","NanumGothic","Noto Sans CJK KR",sans-serif;color:#1d2a35;word-break:keep-all;overflow-wrap:break-word;-webkit-print-color-adjust:exact}
+.cover{height:297mm;padding:0 24mm;break-after:page;position:relative}.cover:before{content:"";position:absolute;top:0;left:0;right:0;height:118mm;background:#1B3A5C}.cover .o{position:absolute;top:26mm;color:#c7d5e2;font-size:11pt}.cover h1{position:absolute;top:58mm;margin:0;color:#fff;font-size:29pt;line-height:1.4;border:0;padding:0}.cover table{position:absolute;top:142mm;left:24mm;width:162mm;font-size:11pt}.cover td{padding:3.4mm 3mm}.cover td:first-child{width:38mm;color:#52616e;background:#f5f7f9}.cover .c{position:absolute;bottom:24mm;left:24mm;right:24mm;font-size:9pt;color:#52616e;border-top:.4mm solid #1B3A5C;padding-top:4mm}
+h1{font-size:17pt;color:#1B3A5C;border-bottom:.6mm solid #1B3A5C;padding-bottom:2mm;margin:0 0 5mm;break-before:page;break-after:avoid}h2{font-size:12.5pt;color:#1B3A5C;margin:8mm 0 2mm;break-after:avoid}h2+p{break-after:avoid}p{margin:0 0 3mm}
+table{border-collapse:collapse;width:100%%;font-size:9pt;line-height:1.55;table-layout:fixed;margin:0 0 4mm}th{background:#EEF1F4;font-weight:700;text-align:left}td,th{border:.2mm solid #b9c3cc;padding:1.6mm 2.2mm;vertical-align:top;overflow-wrap:anywhere}tr{break-inside:avoid}thead{display:table-header-group}.s{font-size:8pt}.s td,.s th{padding:1mm 1.8mm}
 .t{display:inline-block;font-size:8pt;font-weight:700;border-radius:1mm;padding:0 1.6mm;white-space:nowrap}.fail{background:#fbe6e4;color:#a4211a}.pass{background:#e2f1ea;color:#1f5c43}.review{background:#fdf0d5;color:#7a4f00}.ask,.unread{background:#e4edf6;color:#28507c}.na{background:#edf0f2;color:#54626d}.kev{background:#a4211a;color:#fff}
-.k{display:grid;grid-template-columns:repeat(4,1fr);gap:3mm;margin:4mm 0 6mm}.k div{border:.3mm solid #b9c3cc;border-top:1mm solid #1B3A5C;padding:3mm 3.5mm}.k b{display:block;font-size:19pt;line-height:1.3}.k span{font-size:9pt;font-weight:700}.k small{display:block;font-size:8pt;color:#52616e;line-height:1.5}
+.k{display:flex;margin:4mm 0 6mm}.k div{flex:1 1 0;margin-right:3mm;border:.3mm solid #b9c3cc;border-top:1mm solid #1B3A5C;padding:3mm 3.5mm}.k div:last-child{margin-right:0}.k b{display:block;font-size:19pt;line-height:1.3}.k div>span{font-size:9pt;font-weight:700}.k small{display:block;font-size:8pt;color:#52616e;line-height:1.5}
 .v{border-left:1.4mm solid #a4211a;background:#faf5f4;padding:4mm 5mm;margin-bottom:5mm;break-inside:avoid}.v b{font-size:12pt}.v.g{border-color:#2F7A5C;background:#f3f8f5}
 .b{display:flex;height:4mm;gap:.4mm;margin-top:1mm}.b i{display:block}.b .f{background:#c4312b}.b .r{background:#e0a100}.b .p{background:#2f8f68}.b .a{background:#3b6ea5}.b .n{background:#ccd3d9}.lg{font-size:8.5pt;margin-bottom:2mm}.lg i{display:inline-block;width:3mm;height:3mm;margin:0 1mm 0 4mm;vertical-align:-.4mm}
-table.one{break-inside:avoid}.toc{list-style:none;padding:0}.toc li{border-bottom:.2mm solid #dfe5e9;padding:2.4mm 1mm;font-size:11pt}.m{color:#52616e;font-size:8.5pt}ul{margin:0 0 4mm;padding-left:5mm}'''
+td .id{white-space:nowrap;font-size:8.5pt}table.one{break-inside:avoid}.toc{list-style:none;padding:0}.toc li{border-bottom:.2mm solid #dfe5e9;padding:2.4mm 1mm;font-size:11pt}.m{color:#52616e;font-size:8.5pt}ul{margin:0 0 4mm;padding-left:5mm}'''
 SEC = ['점검 결과 요약', '점검 개요', '보안 취약점 점검 결과', '보안 설정 점검 결과', '국내 기준(KISA) 점검 결과', '공격 시나리오별 방어 상태', '조치 계획', '확인이 필요한 항목']
 APX = ['부록 A. 보안 통제 전체 결과', '부록 B. 보안 권고(VMSA) 전체 대조 결과', '부록 C. 점검 기준과 한계']
 def kv(v): return tag('kev', '랜섬웨어 악용') if v['kev']['ransom'] else tag('kev', '실제 악용') if v['kev']['on'] else ''
@@ -43,7 +43,7 @@ def page(r, m):
     o.append('<h2>방법</h2><p>vCenter, ESX, NSX에 접속해 설정값과 버전을 읽기만 했습니다. 설정을 바꾸거나 장비에 프로그램을 설치하지 않았습니다. 읽은 값을 아래 기준과 비교해 자동으로 판정하고, 장비에서 읽을 수 없는 항목은 담당자 확인으로 채웁니다.</p><h2>점검 기준</h2>' + table(['기준 자료', '발행', '사용한 내용', '판'], [[X(s['name']), X(s['org']), X(s['what']), X(s['ver'])] for s in r['basis']['src']], [31, 20, 33, 16]) + '<h2>결과 구분</h2>' + table(['표시', '뜻'], [[tag(a, b), X(d)] for a, b, d in r['basis']['rule']], [18, 82], 'one'))
     # 3 취약점
     vb = [x for x in r['vuln'] if x['status'] == 'fail']; vr = [x for x in r['vuln'] if x['status'] == 'review']
-    vt = lambda L: table(['권고 번호', '제품', '내용', '현재 → 수정 버전', '점수 · 악용'], [['%s<br><span class="m">%s</span>' % (X(x['id']), x['date']), X('%s (%s)' % (x['comp'], x['n'])), X(x['what']) + '<br><span class="m">%s</span>' % X(', '.join(x['cves'])), X(x['cur']) + ' → <b>%s</b>' % X(x['fix']), '%s %s' % (x['cvss'], kv(x))] for x in L], [17, 14, 33, 20, 16])
+    vt = lambda L: table(['권고 번호', '제품', '내용', '현재 → 수정 버전', '점수 · 악용'], [['<span class="id">%s</span><br><span class="m">%s</span>' % (X(x['id']), x['date']), X('%s (%s)' % (x['comp'], x['n'])), X(x['what']) + '<br><span class="m">%s</span>' % X(', '.join(x['cves'])), X(x['cur']) + ' → <b>%s</b>' % X(x['fix']), '%s %s' % (x['cvss'], kv(x))] for x in L], [17, 14, 33, 20, 16])
     o.append(h(2) + '<p>2020년 이후 VMware 보안 권고 %d건을 모두 대조했습니다. 미적용 %d건, 확인 필요 %d건, 적용됨 또는 영향 없음 %d건이며, 나머지 %d건은 이 환경에 없는 제품 · 버전의 권고입니다.</p><h2>미적용 권고</h2>' % (v['total'], v['fail'], v['review'], v['pas'], v['na']) + vt(vb) + '<h2>확인이 필요한 권고</h2><p>권고가 수정 버전 대신 문서로 안내하거나, 버전만으로 적용 여부를 단정할 수 없는 경우입니다.</p>' + vt(vr))
     # 4 설정
     K = [('fail', 'f'), ('review', 'r'), ('pass', 'p'), ('ask', 'a'), ('unread', 'a'), ('na', 'n')]
@@ -98,12 +98,15 @@ def site(L, m):
         K = range(b, min(b + 4, n)); w = 60 // len(K); o.append('<h1>%s</h1>' % ('4. 환경별 미충족 설정' if not b else '4. 환경별 미충족 설정 (계속)') + ('' if b else '<p>하나 이상의 환경에서 미충족인 항목입니다. 여러 환경에서 미충족인 항목부터 표시했습니다.</p>') + table(['점검 항목'] + [L[k][0] for k in K], [['<b>%s</b><br><span class="m">%s</span>' % (X(i['title']), X(i['no']))] + [tag(s[k]) if k in s else '-' for k in K] for i, s in W], [100 - w * len(K)] + [w] * len(K), 's'))
     o.append('<h1>5. 다음 단계</h1><ul><li>실제 공격에 쓰인 보안 권고부터 적용합니다. 환경마다 올릴 버전은 2장을 따릅니다.</li><li>여러 환경에서 미충족인 설정은 표준 설정으로 정해 한 번에 적용합니다.</li><li>환경별 근거, 조치 방법, 대상 장비는 환경별 보고서와 조치 목록 Excel에 있습니다.</li><li>조치한 뒤 다시 점검해 결과를 비교합니다.</li></ul>')
     return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>%s</body></html>' % (X('VMware 가상화 보안점검 통합 보고서'), CSS % X('%s, VMware 가상화 보안점검 통합 보고서' % m['customer']).replace('"', ''), ''.join(o))
+def keep(h):
+    """WeasyPrint 61은 word-break:keep-all을 모른다. 한글 낱말을 묶어 줄 중간에서 끊기지 않게 한다. 긴 낱말은 칸을 넘칠 수 있어 묶지 않는다"""
+    a, b = h.split('<body', 1); w = lambda m: '<span class="w">%s</span>' % m[0] if 1 < len(m[0]) <= 9 and re.search('[가-힣]', m[0]) else m[0]
+    return a.replace('</style>', '.w{white-space:nowrap}</style>', 1) + '<body' + re.sub(r'>[^<]+', lambda m: re.sub(r'[^\s<>]+', w, m[0][1:]).join(('>', '')), b)
 def pdf(r, m, t=None, doc=None):
     """어플라이언스는 WeasyPrint, 개발 PC는 Chrome으로 만든다"""
     tr = t
     with tempfile.TemporaryDirectory() as t:
-        f, out = os.path.join(t, 'r.html'), os.path.join(t, 'r.pdf'); open(f, 'w', encoding='utf-8').write(tr.html(doc or page(r, m)) if tr else doc or page(r, m))
-        w = shutil.which('weasyprint')
+        f, out = os.path.join(t, 'r.html'), os.path.join(t, 'r.pdf'); w = shutil.which('weasyprint'); h = tr.html(doc or page(r, m)) if tr else doc or page(r, m); open(f, 'w', encoding='utf-8').write(keep(h) if w else h)
         cmd = [w, '--quiet', f, out] if w else [CHROME, '--headless=new', '--disable-gpu', '--no-first-run', '--disable-extensions', '--user-data-dir=' + os.path.join(t, 'p'), '--no-pdf-header-footer', '--print-to-pdf=' + out, 'file://' + f]
         try: subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
         except subprocess.TimeoutExpired: pass

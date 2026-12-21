@@ -12,6 +12,14 @@ et_xmlfile  2.0.0     MIT (일부 Python Software Foundation License)
 Clarity City 글꼴       SIL Open Font License 1.1
 Pretendard 글꼴         SIL Open Font License 1.1
 
+점검 기준 데이터(app/data)의 출처
+VCF Security Configuration Guide 9.1, vSphere Security Configuration Guide 8
+            github.com/vmware/vcf-security-and-compliance-guidelines, Copyright (c) CA, Inc. 아래에 라이선스 전문 수록
+Known Exploited Vulnerabilities Catalog
+            CISA(cisa.gov), CC0 1.0
+Broadcom 보안 권고(VMSA)
+            번호, 심각도, 영향 버전, 해결 버전만 정리하고 권고 원문 주소를 표시
+
 ==============================================================================
 pyvmomi-9.0.0.0/licenses/LICENSE.txt
 ==============================================================================
@@ -1730,3 +1738,17 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+==============================================================================
+VCF Security Configuration Guide, vSphere Security Configuration Guide
+==============================================================================
+
+# SOFTWARE LICENSE AGREEMENT
+ 
+Copyright (c) CA, Inc. All rights reserved.
+
+You are hereby granted a non-exclusive, worldwide, royalty-free license under CA, Inc.’s copyrights to use, copy, modify, and distribute this software in source code or binary form for use in connection with CA, Inc. products.
+
+This copyright notice shall be included in all copies or substantial portions of the software.
+
+**THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.**

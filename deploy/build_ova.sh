@@ -27,8 +27,8 @@ export)
   ip=$(r 'hostname -I' | awk '{print $1}'); vm " $ip" || die "BUILD_SSH와 BUILD_VM이 서로 다른 VM입니다."
   [ -z "$(govc snapshot.tree -vm "${BUILD_VM}" 2>/dev/null)" ] || die "VM에 스냅샷이 있습니다. 스냅샷을 정리한 뒤 다시 실행하십시오."
   r 'sudo cp ~/vmsec-src/deploy/seal.sh /root/seal.sh && sudo systemd-run --collect --unit=vmsec-seal /bin/bash /root/seal.sh' || die "정리 작업을 시작하지 못했습니다."
-  for _ in $(seq 60); do vm poweredOff && break; sleep 10; done
-  vm poweredOff || die "10분 안에 VM이 꺼지지 않았습니다. 콘솔을 확인하십시오."
+  for _ in $(seq 180); do vm poweredOff && break; sleep 10; done
+  vm poweredOff || die "30분 안에 VM이 꺼지지 않았습니다. 콘솔을 확인하십시오."
   govc export.ovf -vm "${BUILD_VM}" "${OUT}/export"
   python3 deploy/ovf_props.py "${OUT}/export" "${OUT}/$NAME.ova" "$VER"
   echo "완료. 새 VM으로 배포해 최초 접속, 점검, 보고서를 확인한 뒤 전달하십시오." ;;

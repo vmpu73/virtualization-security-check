@@ -4,43 +4,44 @@ import ipaddress, os, re, subprocess, sys, xml.etree.ElementTree as ET
 ST, DONE = '/var/lib/vmsec-firstboot', '/var/lib/vmsec-firstboot/done'
 def sh(*a, **k): return subprocess.run(a, check=True, capture_output=True, text=True, **k).stdout
 def log(m):
+    """콘솔은 한글을 표시하지 못하므로 영문으로 쓴다. 로그인 안내(/etc/issue)에 넣어 화면에 계속 보이게 한다"""
     print(m, flush=True)
-    try: open('/dev/console', 'w').write('\n보안점검 어플라이언스: %s\n' % m)
+    try: put('/etc/issue', 'VMware Virtualization Security Assessment\n\n%s\n\n' % m, 0o644); subprocess.run(['systemctl', '--no-block', 'try-restart', 'getty@tty1'], capture_output=True)
     except OSError: pass
 def fail(m): log(m); sys.exit(m)
 def parse(x):
     """OVF 속성을 확인해 설정값으로 바꾼다. 잘못된 값이면 이유를 문자열로 돌려준다(장비를 바꾸지 않는다)."""
     N = '{http://schemas.dmtf.org/ovf/environment/1}'; P = {e.get(N + 'key'): (e.get(N + 'value') or '').strip() for e in ET.fromstring(x).iter(N + 'Property')}
     c = dict(host=P.get('hostname') or 'vmsec', web=P.get('web_password', ''), os=P.get('os_password', ''), ip='')
-    if not re.fullmatch(r'[A-Za-z0-9]([A-Za-z0-9.-]{0,61}[A-Za-z0-9])?', c['host']): return '호스트 이름을 확인하십시오.'
+    if not re.fullmatch(r'[A-Za-z0-9]([A-Za-z0-9.-]{0,61}[A-Za-z0-9])?', c['host']): return 'Check the host name.'
     try: ns = [str(ipaddress.ip_address(v)) for v in re.split(r'[,\s]+', P.get('dns', '')) if v]
-    except ValueError: return 'DNS 서버는 IP 주소로 입력하십시오.'
+    except ValueError: return 'Enter DNS servers as IP addresses.'
     c['ntp'] = [v for v in re.split(r'[,\s]+', P.get('ntp', '')) if v]
-    if any(not re.fullmatch(r'[A-Za-z0-9.:-]+', v) for v in c['ntp']): return 'NTP 서버를 확인하십시오.'
+    if any(not re.fullmatch(r'[A-Za-z0-9.:-]+', v) for v in c['ntp']): return 'Check the NTP servers.'
     y = 'network:\n  version: 2\n  ethernets:\n    nic0:\n      match: {name: "en*"}\n'
     if P.get('ip'):
         try:
             if '/' not in P['ip']: raise ValueError
             ip = ipaddress.ip_interface(P['ip']); gw = ipaddress.ip_address(P.get('gateway', ''))
             if gw not in ip.network or gw == ip.ip: raise ValueError
-        except ValueError: return 'IP 주소(예: 10.0.0.10/24)와 게이트웨이를 확인하십시오.'
+        except ValueError: return 'Check the IP address (example: 10.0.0.10/24) and the gateway.'
         c['ip'] = str(ip.ip); y += '      dhcp4: false\n      addresses: ["%s"]\n      routes: [{to: default, via: "%s"}]\n' % (ip, gw)
     else: y += '      dhcp4: true\n'
     if ns: y += '      nameservers: {addresses: [%s]}\n' % ', '.join('"%s"' % v for v in ns)
     c['netplan'] = y; return c
 def badpw(c):
-    if len(c['web']) < 10 or len(c['os']) < 10: return '암호는 10자 이상이어야 합니다. VM을 지우고 다시 배포하십시오.'
-    if any(ch < ' ' for ch in c['web'] + c['os']) or ':' in c['os']: return '콘솔 암호에 콜론(:)을 쓸 수 없습니다. VM을 지우고 다시 배포하십시오.'
+    if len(c['web']) < 10 or len(c['os']) < 10: return 'Passwords need 10 characters or more. Delete the VM and deploy it again.'
+    if any(ch < ' ' for ch in c['web'] + c['os']) or ':' in c['os']: return 'The console password cannot contain a colon (:). Delete the VM and deploy it again.'
 def put(p, s, mode):
     fd = os.open(p, os.O_WRONLY | os.O_CREAT | os.O_TRUNC | os.O_NOFOLLOW, mode); os.fchmod(fd, mode); os.write(fd, s.encode()); os.close(fd)
 def main():
     os.makedirs(ST, mode=0o700, exist_ok=True); first = not os.path.exists(DONE)
     try: x = sh('vmtoolsd', '--cmd', 'info-get guestinfo.ovfEnv')
     except subprocess.CalledProcessError:
-        if not first: return log('배포 값이 전달되지 않아 지금 설정을 그대로 씁니다.')      # HA 재시작 · Host Client 전원 켜기는 vCenter가 값을 넘기지 않는다
-        fail('배포 값이 없습니다. vCenter에서 OVA를 배포하십시오.')
+        if not first: return print('No deployment values were passed. The current settings are kept.')      # HA 재시작 · Host Client 전원 켜기는 vCenter가 값을 넘기지 않는다
+        fail('No deployment values were found. Deploy the OVA from vCenter.')
     c = parse(x)
-    if isinstance(c, str): return fail(c) if first else log(c + ' 지금 설정을 그대로 씁니다.')
+    if isinstance(c, str): return fail(c) if first else print(c + ' The current settings are kept.')
     if first and badpw(c): fail(badpw(c))
     put('/etc/netplan/50-vmsec.yaml', c['netplan'], 0o600); sh('netplan', 'apply'); sh('hostnamectl', 'set-hostname', c['host'])
     put('/etc/hosts', '127.0.0.1 localhost\n127.0.1.1 %s\n::1 localhost\n' % c['host'], 0o644)
@@ -53,8 +54,8 @@ def main():
         sh('ssh-keygen', '-A'); sh('chpasswd', input='secadmin:%s\n' % c['os']); sh('usermod', '-U', 'secadmin'); sh('chage', '-d', '0', 'secadmin')   # 배포 값에 남는 암호라 첫 로그인에서 바꾸게 한다
         sh('install', '-d', '-o', 'vmsec', '-g', 'vmsec', '-m', '700', '/var/lib/vmsec')
         r = subprocess.run(['runuser', '-u', 'vmsec', '--', 'env', 'SC_DATA=/var/lib/vmsec', 'PYTHONDONTWRITEBYTECODE=1', '/usr/bin/python3', '/opt/vmsec/app/server.py', 'setpw'], input=c['web'] + '\n', capture_output=True, text=True)
-        if r.returncode: fail('웹 관리자 암호를 설정하지 못했습니다. ' + r.stdout.strip())
+        if r.returncode: fail('Could not set the web administrator password. ' + r.stdout.strip())
         put(DONE, '', 0o600)
     fp = sh('openssl', 'x509', '-in', '/etc/vmsec/tls.crt', '-noout', '-fingerprint', '-sha256').split('=')[-1].strip()
-    log('https://%s 로 접속하십시오. 인증서 지문(SHA-256): %s' % (c['ip'] or c['host'], fp))
+    log('Open https://%s in a browser.\n\nCertificate fingerprint (SHA-256):\n%s\n%s\n\nConsole and SSH account: secadmin' % (c['ip'] or '\\4', fp[:48], fp[48:]))
 if __name__ == '__main__': main()

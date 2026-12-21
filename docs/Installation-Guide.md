@@ -5,8 +5,8 @@ Deploy the OVA and log in for the first time
 ### 1-1. Files
 | File | Purpose |
 |---|---|
-| vmware-security-assessment-1.0.0.ova | Appliance image |
-| vmware-security-assessment-1.0.0.ova.sha256 | Integrity check of the image |
+| VMware-Security-Assessment-1.0.0.ova | Appliance image |
+| VMware-Security-Assessment-1.0.0.ova.sha256 | Integrity check of the image |
 | Installation Guide, User Guide | Installation and assessment procedures |
 
 ### 1-2. VM resources
@@ -44,8 +44,8 @@ Create dedicated accounts for the assessment, and disable them or change their p
 Check that the result of the command matches the value in the .sha256 file.
 
 ```
-Windows   certutil -hashfile vmware-security-assessment-1.0.0.ova SHA256
-Linux     sha256sum vmware-security-assessment-1.0.0.ova
+Windows   certutil -hashfile VMware-Security-Assessment-1.0.0.ova SHA256
+Linux     sha256sum VMware-Security-Assessment-1.0.0.ova
 ```
 
 ## 2. Deploy the OVA
@@ -67,14 +67,18 @@ Linux     sha256sum vmware-security-assessment-1.0.0.ova
 | Password of the console and SSH account | 10 or more characters without a colon (:). The account name is secadmin | Required. You must change it at the first login |
 
 ## 3. First login
-1. Check the address and the certificate fingerprint on the VM console.
+1. Check the address and the certificate fingerprint on the VM console. They appear within one minute after the VM is powered on.
 2. Open https://appliance-address in a browser.
 3. The certificate is self-signed, so the browser shows a warning. Check in the certificate details that the SHA-256 fingerprint matches the value on the console, and then continue.
 4. Log in as `admin` with the web administrator password that you set during deployment.
 
+![Console after the first boot, showing the address and the certificate fingerprint](img/m-en/console.png)
+
 ![Login page](img/m-en/login.png)
 
 To use Korean, select **한국어** in the language list (number 1 in the figure). After you log in, change the administrator password as described in section 2-2 of the User Guide.
+
+At the first login, the console and SSH account `secadmin` must enter the current password again and set a new one, because the password that you entered during deployment remains in the VM settings in vCenter.
 
 ## 4. Next steps
 | Task | User Guide |

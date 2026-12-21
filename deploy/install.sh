@@ -2,7 +2,7 @@
 # 빌드 VM(Ubuntu 24.04)에서 root로 한 번 실행한다. 인터넷은 이때만 쓴다. 완성된 OVA는 인터넷 없이 동작한다.
 set -euxo pipefail
 cd "$(dirname "$0")/.."; export DEBIAN_FRONTEND=noninteractive
-apt-get update -q; apt-get -y -q upgrade; apt-get install -y -q --no-install-recommends python3 weasyprint fonts-noto-cjk open-vm-tools ufw openssl openssh-server
+apt-get update -q; apt-get -y -q upgrade; apt-get install -y -q --no-install-recommends python3 weasyprint fonts-nanum fonts-noto-cjk open-vm-tools ufw openssl openssh-server
 id vmsec >/dev/null 2>&1 || useradd -r -s /usr/sbin/nologin -d /var/lib/vmsec vmsec
 id secadmin >/dev/null 2>&1 || useradd -m -s /bin/bash -G sudo secadmin
 passwd -l secadmin

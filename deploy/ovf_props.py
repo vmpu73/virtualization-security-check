@@ -7,6 +7,7 @@ def patch(s, vm, ver, disks):
     """disks: {내보낸 파일 이름: 크기}. 바뀌지 않으면 멈춘다"""
     def one(p, r, t, n=1):
         t, k = re.subn(p, r, t, flags=re.S); assert k == n, (p, k); return t
+    s = re.sub(r'<!--.*?-->\s*', '', s, flags=re.S); s = re.sub(r'(<(?:\w+:)?VirtualSystemIdentifier>)[^<]*', r'\g<1>' + NAME, s)      # 내보낸 사람의 계정과 빌드 VM 이름
     s = re.sub(r'<(\w+:)?ProductSection.*?</(\w+:)?ProductSection>\s*', '', s, flags=re.S)
     s = re.sub(r'[ \t]*<Item(?: [^>]*)?>(?:(?!</Item>).)*?<rasd:ResourceType>(?:14|15|20|21)</rasd:ResourceType>.*?</Item>\s*', '', s, flags=re.S)      # 플로피 · CD · 병렬 · 직렬 포트
     s = re.sub(r'<vmw:ExtraConfig[^>]*vmw:key="(guestinfo|nvram|migrate|pciBridge)[^>]*/>\s*', '', s); s = re.sub(r'<File ovf:href="[^"]*\.nvram"[^>]*/>\s*', '', s)

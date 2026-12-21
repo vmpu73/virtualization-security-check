@@ -1,53 +1,48 @@
-# VMware 가상화 보안점검
+# VMware Virtualization Security Assessment
 
-vSphere, NSX, VCF, 관리 제품의 보안 취약점과 설정을 읽기 전용으로 점검하고, 조치할 순서를 PDF 보고서와 Excel로 정리하는 어플라이언스입니다.
+[한국어](README.ko.md)
 
-![종합 현황](docs/img/ui-home.png)
+A read-only appliance that checks vSphere, NSX, VCF, and the management products for known vulnerabilities and insecure settings. It ranks the findings and produces a PDF report and an Excel action list, in English or Korean.
 
-> 고지: 이 도구는 Broadcom 기술 지원 엔지니어가 현장 보안점검을 돕기 위해 제공합니다. Broadcom 정식 제품이 아니며, 표준 지원 프로그램의 지원 대상이 아닙니다. 어떠한 보증도 없이 있는 그대로(AS IS) 제공됩니다.
->
+![Overview page](docs/img/m-en/home.png)
+
 > Notice: This tool is provided by Broadcom technical support engineers for field security assessment. It is not a Broadcom product and is not supported under any Broadcom standard support program or service. It is provided AS IS without warranty of any kind.
 
-## 상태
-버전 1.0.0입니다. 소스와 문서를 먼저 공개하며, 배포용 OVA는 아직 만들지 않았습니다. 설치 가이드의 배포 절차는 OVA를 만든 뒤 실제 배포로 확인합니다.
+## Get started
+1. Download the OVA and the .sha256 file from the [Releases](../../releases) page, and compare the SHA-256 value.
+2. Deploy the OVA from vCenter and enter the network settings and passwords. See the [Installation Guide](docs/Installation-Guide.md).
+3. Register the environment and run an assessment. See the [User Guide](docs/User-Guide.md).
 
-## 문서
-| 문서 | 내용 |
+The appliance does not change any setting in the assessed environment. It needs no Internet connection, and the results stay on the appliance.
+
+## What is assessed
+| Baseline | Count |
 |---|---|
-| [소개서](docs/소개서.md) | 확인할 수 있는 항목, 구조, 제한 사항 |
-| [설치 · 구성 가이드](docs/설치구성가이드.md), [Installation Guide](docs/Installation-Guide.md) | 사전 준비, OVA 배포, 최초 접속 |
-| [사용 설명서](docs/운영활용가이드.md), [User Guide](docs/User-Guide.md) | 환경과 VCF 등록, 점검 실행, 결과 확인, 보고서, 재점검을 화면과 함께 설명 |
-| [점검 기준서](docs/점검기준서.md) | 점검하는 취약점과 설정의 전체 목록, 근거, 판정 방법, 한계 |
-| [변경 이력](CHANGELOG.md) | 버전별 변경 내용 |
-| [릴리스 절차](RELEASING.md) | 기준 갱신, 시험, 문서와 OVA 생성 |
+| Broadcom security advisories (VMSA) since 2020 | 141 |
+| VCF Security Configuration Guide 9.1, for vSphere 9.x, NSX, vSAN, and management products | 260 |
+| vSphere Security Configuration Guide 8, for vSphere 8.x | 156 |
+| KISA (Korea Internet & Security Agency) guide, 2026 edition, virtualization section | 25 |
+| Own checks for signs of compromise, backup, distributed firewall, and VCF | 14 |
 
-## 점검 기준
-| 기준 | 수 |
+The baseline is selected by the vCenter version, so one appliance can assess a site that runs several versions. Items that cannot be read are reported as not collected and are never counted as passed.
+
+## Documents
+| Document | Content |
 |---|---|
-| Broadcom 보안 권고(VMSA), 2020년 이후 | 141건 |
-| VCF Security Configuration Guide 9.1. vSphere 9.x, NSX, vSAN, 관리 제품 | 260개 |
-| vSphere Security Configuration Guide 8. vSphere 8.x | 156개 |
-| KISA 주요정보통신기반시설 상세가이드 2026판, 가상화 장비 | 25개 |
-| 자체 점검(침해 흔적, 백업, 분산 방화벽, VCF) | 14개 |
+| [Installation Guide](docs/Installation-Guide.md) ([한국어](docs/설치구성가이드.md)) | Prerequisites, OVA deployment, first login |
+| [User Guide](docs/User-Guide.md) ([한국어](docs/운영활용가이드.md)) | Registration, assessment, results, reports, and reassessment, step by step with screenshots |
+| [Overview, Korean](docs/소개서.md) | Scope, architecture, limitations |
+| [Assessment criteria, Korean](docs/점검기준서.md) | Full list of vulnerabilities and settings with sources and decision rules |
+| [Change log, Korean](CHANGELOG.md), [Release process, Korean](RELEASING.md) | Version history and build steps |
 
-## 예시 화면 실행
-장비 없이 예시 데이터로 화면을 확인합니다. Python 3.12 이상이 필요하며 추가 패키지는 없습니다. PDF 보고서를 만들 때만 WeasyPrint 또는 Chrome이 필요합니다.
+## Try it without an environment
+The demo server shows sample data with changed names and addresses. It needs Python 3.12 or later and no other packages. WeasyPrint or Chrome is needed only for the PDF report.
 
 ```
 python tests/demo_server.py 8910
 ```
 
-브라우저에서 http://127.0.0.1:8910 을 열고 아이디 `admin`, 암호 `Demo-only-2026!`로 로그인합니다. 이 암호는 예시 화면에서만 사용합니다. 화면은 영문으로 시작하며 로그인 화면의 언어 목록에서 한국어로 바꿉니다.
+Open http://127.0.0.1:8910 and log in as `admin` with the password `Demo-only-2026!`, which works only in the demo.
 
-## 구조
-| 경로 | 내용 |
-|---|---|
-| `app/server.py` | 웹 서버, 로그인, 점검 실행 |
-| `app/collect.py`, `rest.py`, `extra.py`, `esxcli.py` | 읽기 전용 수집 |
-| `app/rules.py`, `scg8.py`, `more.py`, `advisories.py`, `kisa.py` | 판정 |
-| `app/report.py` | PDF와 Excel |
-| `app/i18n.py`, `app/data/en.json` | 영문 화면과 보고서 |
-| `app/data/` | 점검 기준 원본 |
-| `vendor/` | 수정하지 않은 오픈소스 모듈([라이선스](THIRD-PARTY.txt)) |
-| `deploy/` | OVA 제작 |
-| `demo/` | 이름과 주소를 바꾼 예시 데이터 |
+## Third-party software
+See [THIRD-PARTY.txt](THIRD-PARTY.txt) for the licenses of the bundled modules, fonts, and baseline data.
