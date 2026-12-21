@@ -31,7 +31,8 @@ python tools/build_samples.py            # dist/sample/에 예시 보고서와 �
 2. `BUILD_SSH`, `OUT`을 지정하고 `./deploy/build_ova.sh prepare`를 실행합니다. 설치와 시험을 마치고 어플라이언스에서 만든 PDF 보고서를 출력 폴더로 가져옵니다.
 3. 가져온 `appliance-report.pdf`의 글꼴과 표를 확인합니다.
 4. `BUILD_VM`과 govc 접속 정보를 지정하고 `./deploy/build_ova.sh export`를 실행합니다. 빌드 계정과 로그를 지우고 VM을 종료한 뒤 OVA와 .sha256을 만듭니다. 이 뒤로 빌드 VM에는 로그인할 수 없습니다.
-5. 새 VM으로 배포해 최초 접속, 점검, 보고서까지 확인합니다.
-6. OVA와 .sha256, `dist/docs/`의 문서를 릴리스에 첨부합니다.
+5. `python tools/scan_ova.py 파일.ova '빌드 VM 이름|빌드 VM 주소|계정|암호'`로 디스크 전체에 빌드 정보가 남지 않았는지 확인합니다. 지운 영역까지 검사합니다.
+6. 새 VM으로 배포해 최초 접속, 점검, 보고서까지 확인합니다.
+7. OVA와 .sha256, `dist/docs/`의 문서를 릴리스에 첨부합니다.
 
 공개하기 전에 저장소 전체와 커밋 이력에 장비 주소, 암호, 고객 이름이 없는지 확인합니다.
