@@ -2,6 +2,7 @@
 """VMSA 대조. 권고 원문의 수정 버전 표(data/vmsa.json, 2020년 이후 전체)와 설치된 제품 버전을 비교한다. 악용 여부는 CISA KEV 원본.
 단정할 수 없으면 '미적용'이 아니라 '확인 필요'로 둔다."""
 import json, os, re
+import mgmt
 H = os.path.dirname(os.path.abspath(__file__)); L = lambda f: json.load(open(os.path.join(H, 'data', f), encoding='utf-8'))
 _k = L('kev.json'); KEV = {v['cveID']: v for v in _k['vulnerabilities']}; KEVDATE = _k['catalogVersion']
 DB = L('vmsa.json'); VC = DB['vc']
@@ -86,7 +87,11 @@ def targets(d):
     if n.get('version'): o.append(('NSX', 'NSX Manager', n['version'], 0, 'NSX가 알려 준 버전'))
     A = [('Avi', r'avi cloud controller|avi controller'), ('Operations for Networks', r'(operations for networks|network insight).*platform'), ('Operations for Logs', r'log insight|operations for logs'), ('VCF Operations', r'(vrealize|aria|vcf|cloud foundation) operations( appliance| manager|$)'),
          ('SRM · Replication', r'vsphere replication|site recovery manager'), ('SDDC Manager', r'sddc manager'), ('HCX', r'\bhcx\b'), ('Automation', r'(aria|vrealize) automation'), ('Identity Manager', r'identity manager|workspace one access'), ('Cloud Director', r'cloud director')]
+    G = mgmt.ok(d, *mgmt.KIND)
+    for m in G:
+        if tup(m['ver'] or ''): o.append((mgmt.KIND[m['k']][4], m['host'], m['ver'], 0, '제품이 알려 준 버전'))
     for a in d.get('apps') or []:
+        if a.get('ip') and any(m['ip'] == a['ip'] and m['ver'] for m in G): continue      # 직접 읽은 제품은 배포 기록을 쓰지 않는다
         for f, r in A:
             if re.search(r, a['product'], re.I) and tup(a['version'] or ''): o.append((f, a['vm'], a['version'], 0, '배포할 때 기록된 버전')); break
     return o

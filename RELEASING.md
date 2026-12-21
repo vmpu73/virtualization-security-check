@@ -1,7 +1,7 @@
 # 릴리스 절차
 
 ## 1. 점검 기준 갱신
-1. `app/data/vmsa.json`(Broadcom 보안 권고), `app/data/kev.json`(CISA 악용 목록), `app/data/controls.csv`(VCF Security Configuration Guide)를 새 판으로 교체합니다.
+1. `app/data/vmsa.json`(Broadcom 보안 권고), `app/data/kev.json`(CISA 악용 목록), `app/data/controls.csv`(VCF Security Configuration Guide), `app/data/scg8.json`(vSphere Security Configuration Guide 8)을 새 판으로 교체합니다.
 2. 새 권고의 한국어 설명을 `app/data/titles.json`에 추가합니다.
 3. 화면과 결과에 새로 넣은 한국어 문장의 영문을 `app/data/en.json`에 추가합니다. 빠진 문장은 `tests/lang.py`가 찾습니다.
 4. `VERSION`과 `CHANGELOG.md`를 수정합니다.
@@ -15,6 +15,7 @@ python tests/pin.py                      # 인증서 지문이 다르면 암호�
 python tests/deploy_test.py              # 배포 값 처리와 OVF 변환
 python tests/demo_server.py 8910         # 예시 화면
 python tests/shots.py 출력폴더 light 1440 ko   # 전체 화면 캡처와 오류 검사
+python tests/manual_shots.py ko en       # 설명서 그림(docs/img/m-ko, m-en)
 ```
 
 ## 3. 문서

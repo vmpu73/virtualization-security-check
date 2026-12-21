@@ -1,8 +1,8 @@
 """내보낸 OVF에 배포 마법사 항목을 넣고 OVA로 묶는다: ovf_props.py <폴더> <결과.ova> <버전>"""
 import glob, hashlib, os, re, sys, tarfile
 NAME = 'vmware-security-assessment'
-PR = [('ip', 'IP 주소/프리픽스 (예: 10.0.0.10/24, 비우면 DHCP)', '네트워크', 0), ('gateway', '게이트웨이', '네트워크', 0), ('dns', 'DNS 서버 (쉼표로 구분)', '네트워크', 0), ('ntp', 'NTP 서버 (쉼표로 구분)', '네트워크', 0), ('hostname', '호스트 이름', '네트워크', 0),
-      ('web_password', '웹 관리자 암호 (10자 이상)', '암호', 1), ('os_password', '콘솔 · SSH 계정 secadmin 암호 (10자 이상, 콜론 제외. 첫 로그인에서 변경)', '암호', 1)]
+PR = [('ip', 'IP address/prefix (example: 10.0.0.10/24, leave blank for DHCP)', 'Network', 0), ('gateway', 'Gateway', 'Network', 0), ('dns', 'DNS servers (comma separated)', 'Network', 0), ('ntp', 'NTP servers (comma separated)', 'Network', 0), ('hostname', 'Host name', 'Network', 0),
+      ('web_password', 'Web administrator password (10 characters or more)', 'Passwords', 1), ('os_password', 'Password of the console and SSH account secadmin (10 characters or more, no colon, changed at first sign-in)', 'Passwords', 1)]
 def patch(s, vm, ver, disks):
     """disks: {내보낸 파일 이름: 크기}. 바뀌지 않으면 멈춘다"""
     def one(p, r, t, n=1):
@@ -18,7 +18,7 @@ def patch(s, vm, ver, disks):
     for k, l, c, p in PR:
         if c != cat: ps += '<Category>%s</Category>\n' % c; cat = c
         ps += '<Property ovf:key="%s" ovf:type="string"%s ovf:userConfigurable="true"><Label>%s</Label></Property>\n' % (k, ' ovf:password="true" ovf:qualifiers="MinLen(10)"' if p else ' ovf:value=""', l)
-    return one('</VirtualSystem>', '<ProductSection ovf:required="false"><Info>VMware 가상화 보안점검</Info><Product>VMware 가상화 보안점검</Product><Version>%s</Version>\n%s</ProductSection>\n</VirtualSystem>' % (ver, ps), s)
+    return one('</VirtualSystem>', '<ProductSection ovf:required="false"><Info>VMware Virtualization Security Assessment</Info><Product>VMware Virtualization Security Assessment</Product><Version>%s</Version>\n%s</ProductSection>\n</VirtualSystem>' % (ver, ps), s)
 def main():
     d, out, ver = sys.argv[1:4]; f, = glob.glob(d + '/**/*.ovf', recursive=True); d = os.path.dirname(f); vm = os.path.basename(f)[:-4]; V = sorted(glob.glob(d + '/*.vmdk')); assert V, 'vmdk 없음'
     s = patch(open(f, encoding='utf-8').read(), vm, ver, {os.path.basename(p): os.path.getsize(p) for p in V}); o = os.path.join(d, NAME + '.final.ovf'); open(o, 'w', encoding='utf-8').write(s)

@@ -2,7 +2,8 @@
 import collections, json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [R + '/app', R + '/vendor']
 import rules
-r = rules.evaluate(json.load(open(R + '/demo/demo.json', encoding='utf-8'))); I, A, K = r['items'], r['advs'], r['kisa']; C = collections.Counter
+dm = json.load(open(R + '/demo/demo.json', encoding='utf-8')); dm['mg'] = [dict(k='sddc', host='sddc.example.com', ip='', ver='9.1.1.0200', err='', v=dict(domains=[], backup=dict(on=True, to=[], plan=0), ntp=[], dns=[], ceip='DISABLED', certs=[]))]      # 8.0 기준이라 두 판의 통제가 모두 나온다
+r = rules.evaluate(dm); N8 = len(json.load(open(R + '/app/data/scg8.json', encoding='utf-8'))); I, A, K = r['items'], r['advs'], r['kisa']; C = collections.Counter
 E = lambda s: str(s if s not in (None, '') else '-').replace(' — ', ': ').replace('|', '\\|').replace('\n', ' '); PR = {'P0': '최우선', 'P1': '권장', 'P2': '선택'}
 def tab(h, rows): return '| %s |\n|%s\n%s\n' % (' | '.join(h), '---|' * len(h), '\n'.join('| %s |' % ' | '.join(map(E, x)) for x in rows))
 TY = [('인증 우회', '인증|서명 우회', '암호 없이 관리 화면이나 API에 들어감', 'VMSA-2024-0013'), ('원격 코드 실행', '코드 실행|명령 실행|명령 삽입|OpenSLP', '네트워크 접근만으로 장비에서 명령을 실행', 'VMSA-2024-0019'), ('호스트 탈출과 메모리 공격', '탈출|가상 장치|메모리|정수 넘침|3D', 'VM 안의 공격자가 ESX 호스트로 빠져나감', 'VMSA-2025-0004'),
@@ -16,12 +17,20 @@ NM = {'VM': '가상 머신', '전체 환경': '전체 환경 공통'}; own = [i 
 어떤 취약점과 설정을 어떤 근거로 점검하는지 정리한 문서
 
 ## 1. 점검 기준의 구성
-공개된 원문 네 가지와 비교하여 판정합니다. 공식 기준값이 없는 %d개 항목은 자체 점검으로 구분합니다.
+공개된 원문과 비교하여 판정합니다. 공식 기준값이 없는 %d개 항목은 자체 점검으로 구분합니다.
 
 ![점검 기준과 판정 방식](img/fig-judge.png)
 
 ''' % len(own)
-t += tab(['기준', '발행', '확인하는 내용', '수', '사용한 판'], [['보안 권고(VMSA)', 'Broadcom', '설치된 버전에 남아 있는 보안 취약점', '%d건' % len(A), r['vmsadate'] + ' 수집'], ['실제 악용 목록(KEV)', '미국 CISA', '실제 공격과 랜섬웨어에 쓰인 취약점인지', '%d건 해당' % len(kv), r['kevdate'] + '판'], ['VCF Security Configuration Guide', 'Broadcom', '공식 권장 보안 설정', '%d개' % r['official'], '9.1'], ['주요정보통신기반시설 기술적 취약점 분석·평가 방법 상세가이드', '한국인터넷진흥원(KISA)', '국내 기준의 가상화 장비 항목(HV-01~HV-25)', '%d개' % len(K), '2026판'], ['자체 점검', '점검 도구', '침해 흔적, 백업, 분산 방화벽 등 공식 기준값이 없는 항목', '%d개' % len(own), r['ver']]])
+assert r.get('base') == '8.0'; O8 = [i for i in I if i.get('base') == '8.0' and i['id'].startswith(('esx-8.', 'vcenter-8.'))]; N9 = r['official'] - len(O8)
+t += tab(['기준', '발행', '확인하는 내용', '수', '사용한 판'], [['보안 권고(VMSA)', 'Broadcom', '설치된 버전에 남아 있는 보안 취약점', '%d건' % len(A), r['vmsadate'] + ' 수집'], ['실제 악용 목록(KEV)', '미국 CISA', '실제 공격과 랜섬웨어에 쓰인 취약점인지', '%d건 해당' % len(kv), r['kevdate'] + '판'], ['VCF Security Configuration Guide', 'Broadcom', '공식 권장 보안 설정. vSphere 9.x, NSX, vSAN, 관리 제품에 적용', '%d개' % N9, '9.1'], ['vSphere Security Configuration Guide 8', 'Broadcom', 'vSphere 8.x의 공식 권장 보안 설정', '%d개' % N8, '803-20260612-01'], ['주요정보통신기반시설 기술적 취약점 분석·평가 방법 상세가이드', '한국인터넷진흥원(KISA)', '국내 기준의 가상화 장비 항목(HV-01~HV-25)', '%d개' % len(K), '2026판'], ['자체 점검', '점검 도구', '침해 흔적, 백업, 분산 방화벽 등 공식 기준값이 없는 항목', '%d개' % len(own), r['ver']]])
+t += '''
+### 1-1. 버전에 따라 적용하는 기준
+환경에서 읽은 vCenter 버전에 따라 공식 기준을 자동으로 선택합니다.
+
+''' + tab(['환경', '적용하는 공식 통제', '수'], [['vCenter 8.x (VCF 5.x 포함)', '8.0 기준과, 9.1 기준에 새로 들어간 통제. 이 버전에 없는 설정은 해당 없음으로 표시', '%d개' % r['official']], ['vCenter 9.x (VCF 9.x 포함)', '9.1 기준', '%d개' % N9], ['NSX, vSAN, 관리 제품', '버전에 관계없이 9.1 기준. 위의 수에 포함', '-']]) + '''
+8.0 기준에만 있는 통제는 %d개입니다. 두 기준에 모두 있는 통제는 한 번만 판정하고 환경에 맞는 통제 번호와 권장값을 표시합니다. 자체 점검 가운데 VCF 항목 %d개는 SDDC Manager를 등록한 환경에만 표시합니다.
+''' % (len(O8), sum(i['id'].startswith('RW.vcf') for i in own))
 t += '''
 ## 2. 보안 취약점
 ### 2-1. 대상
@@ -35,7 +44,7 @@ t += tab(['유형', '뜻', '권고 수', '실제 악용', '최근 사례'], [[n,
 t += '\n### 2-3. 실제 공격에 쓰인 취약점\n가장 먼저 확인해야 하는 권고입니다. 버전이 해당하면 결과 화면의 맨 위에 표시됩니다.\n\n' + tab(['권고 번호', '발표일', '제품', '내용', '악용'], [[a['id'], a['date'], ', '.join(a['prods']), a['what'], '랜섬웨어' if a['kev']['ransom'] else '실제 공격'] for a in kv])
 t += '''
 ### 2-4. 판정 방법
-1. 설치된 제품의 버전과 빌드를 읽습니다. 관리 제품은 vCenter에 기록된 배포 버전을, VMware Tools는 VM마다 버전을 읽습니다.
+1. 설치된 제품의 버전과 빌드를 읽습니다. 관리 제품은 등록했으면 제품에서 직접 읽고, 등록하지 않았으면 vCenter에 기록된 배포 버전을 읽습니다. VMware Tools는 VM마다 버전을 읽습니다.
 2. 권고 원문의 수정 버전 표에서 설치 버전에 해당하는 행을 찾습니다.
 3. 설치 버전이 수정 버전보다 낮으면 미적용, 같거나 높으면 적용됨으로 판정합니다.
 4. 권고가 수정 버전 대신 문서로 안내하거나 버전만으로 알 수 없으면 확인 필요로 표시합니다.
@@ -45,7 +54,7 @@ t += '''
 
 ## 3. 보안 설정
 ### 3-1. 영역별 구성
-공식 통제 %d개와 자체 점검 %d개를 공격을 막는 목적에 따라 %d개 영역으로 나눴습니다.
+두 공식 기준을 합친 통제 %d개와 자체 점검 %d개를 공격을 막는 목적에 따라 %d개 영역으로 나눴습니다.
 
 ''' % (r['official'], len(own), len(AR))
 t += tab(['영역', '막으려는 위협과 주요 항목', '수'], [[a['area'], AR[a['area']], '%d개' % a['n']] for a in r['areas']])
@@ -68,15 +77,15 @@ t += '''
 - 모의 해킹, 악성코드 검사, 로그 분석은 하지 않습니다. 결과가 모두 충족이어도 침해가 없다는 뜻은 아닙니다.
 - VM 안의 운영체제와 업무 프로그램, 서버 펌웨어, 스토리지, 네트워크 장비의 취약점은 범위가 아닙니다.
 - 2020년 이전에 발표된 보안 권고는 포함하지 않았습니다. 2020~2024년 권고 가운데 Broadcom 목록에 없는 번호는 대조하지 못합니다.
-- vSphere 8 환경도 최신 공식 기준인 9.1로 판정합니다. 해당 버전에 없는 설정은 해당 없음으로 표시합니다.
+- 관리 제품은 API로 읽을 수 있는 설정만 직접 판정합니다. API가 값을 제공하지 않는 항목은 고객 확인으로 표시합니다.
 - Avi Load Balancer는 공식 보안 구성 가이드에 통제가 없어 보안 권고만 대조합니다.
-- 관리 제품의 버전은 배포할 때 vCenter에 기록된 값입니다. 이후 올렸다면 실제 버전과 다를 수 있습니다.
+- 등록하지 않은 관리 제품의 버전은 배포할 때 vCenter에 기록된 값입니다. 이후 올렸다면 실제 버전과 다를 수 있습니다.
 - 수집한 날짜 이후에 발표된 권고는 결과에 나오지 않습니다. 점검 기준 메뉴에서 날짜를 확인합니다.
 
 ## 부록 A. 보안 설정 전체 목록
 '''
 for c in CP:
-    l = [i for i in I if i['comp'] == c]; t += '### %s (%d개)\n' % (NM.get(c, c), len(l)) + tab(['점검 항목', '확인하는 이유', '권장값', '중요도', '통제 번호'], [[i['title'], i['why'], i['want'] or '자체 기준', PR.get(i['prio'], '-'), i['id'] if i['origin'] == '공식' else '자체'] for i in l]) + '\n'
+    l = [i for i in I if i['comp'] == c]; t += '### %s (%d개)\n' % (NM.get(c, c), len(l)) + tab(['점검 항목', '확인하는 이유', '권장값', '중요도', '통제 번호(9.1)', '통제 번호(8.0)'], [[i['title'], i['why'], i['want'] or '자체 기준', PR.get(i['prio'], '-'), '자체' if i['origin'] != '공식' else '-' if i in O8 else i['id'], i.get('id8') or '-'] for i in l]) + '\n'
 t += '## 부록 B. 보안 권고 전체 목록\n발표일이 늦은 순서입니다.\n\n'
 for y in sorted({a['date'][:4] for a in A}, reverse=True): l = sorted([a for a in A if a['date'][:4] == y], key=lambda a: a['date'], reverse=True); t += '### %s년 (%d건)\n' % (y, len(l)) + tab(['권고 번호', '발표일', '제품', '내용', '실제 악용'], [['[%s](%s)' % (a['id'], a['url']), a['date'], ', '.join(a['prods']), a['what'], '랜섬웨어' if a['kev']['ransom'] else '있음' if a['kev']['on'] else '-'] for a in l]) + '\n'
 t += '## 부록 C. 원문\n' + '\n'.join('- [%s](%s)' % (s['name'], s['url']) for s in r['basis']['src'] if s['url']) + '\n'

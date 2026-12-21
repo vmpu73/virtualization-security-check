@@ -51,7 +51,7 @@ def page(r, m):
     o.append('<h2>미충족 항목</h2>')
     for a in r['areas']:
         L = [i for i in srt(I) if i['area'] == a['area'] and i['status'] == 'fail']
-        if L: o.append('<h2 style="font-size:10.5pt;margin-top:5mm">%s (%d개)</h2>' % (X(a['area']), len(L)) + table(['항목', '현재 상태', '권장값', '위험'], [['<b>%s</b><br><span class="m">%s</span>' % (X(i['title']), X(i['id'])) + ('<br>' + tag('na', '예외') + ' ' + X(i['ans'].get('note')) if i.get('ans', {}).get('s') == 'exc' else ''), X(i['value']), X(i['want'] or '자체 기준'), X(i['why'])] for i in L], [27, 23, 18, 32]))
+        if L: o.append('<h2 style="font-size:10.5pt;margin-top:5mm">%s (%d개)</h2>' % (X(a['area']), len(L)) + table(['항목', '현재 상태', '권장값', '위험'], [['<b>%s</b><br><span class="m">%s</span>' % (X(i['title']), X(i['no'])) + ('<br>' + tag('na', '예외') + ' ' + X(i['ans'].get('note')) if i.get('ans', {}).get('s') == 'exc' else ''), X(i['value']), X(i['want'] or '자체 기준'), X(i['why'])] for i in L], [27, 23, 18, 32]))
     # 5 KISA
     k = r['kcnt']; o.append(h(4) + '<p>한국인터넷진흥원의 주요정보통신기반시설 기술적 취약점 분석·평가 방법 상세가이드 2026판에서 가상화 장비 25개 항목을 판정했습니다. 미충족 %d개, 충족 %d개, 담당자 확인 %d개, 해당 없음 %d개입니다. 가이드에 따라 최종 판단은 기관의 정책과 운영 상황을 함께 고려합니다.</p>' % (k['fail'], k['pass'], k['review'] + k['unread'], k['na']) + table(['코드', '점검 항목', '양호 기준', '현재 상태', '결과'], [[q['code'] + '<br><span class="m">%s</span>' % q['sev'], '<b>%s</b>' % X(q['title']), X(q['want']), X(q['v']) + ('<br><span class="m">%s</span>' % X(q['note']) if q['note'] else ''), tag(q['s'])] for q in r['kisa']], [9, 21, 22, 32, 16], 's'))
     # 6 시나리오
@@ -68,17 +68,41 @@ def page(r, m):
     KQ = [q for q in r['kisa'] if q['s'] in ('review', 'unread')]
     o.append(h(7) + ('<p>담당자 확인이 끝나면 결과가 바뀔 수 있는 항목입니다. 확인 결과는 Excel 파일의 고객 확인 시트에 적습니다.</p><h2>설정과 운영</h2>' + table(['항목', '구분', '왜 확인하는가', '권장값', '점검에서 읽은 값'], [['<b>%s</b>' % X(i['title']), tag(i['status']), X(i['why']), X(i['want'] or '자체 기준'), X(i['value']) if i['status'] == 'review' else '-'] for i in L], [23, 18, 26, 17, 16], 's') + '<h2>국내 기준(KISA)</h2>' + table(['코드', '항목', '구분', '양호 기준', '점검에서 읽은 값'], [[q['code'], X(q['title']), tag(q['s']), X(q['want']), X(q['v'])] for q in KQ], [9, 23, 18, 23, 27], 's') + '<h2>자가 점검표</h2>' + table(['영역', '점검 항목', '구분', '점검에서 읽은 값'], [[X(q['area']), X(q['t']), tag(q['s']), X(q['v']) if q['s'] == 'review' else '-'] for q in C], [16, 43, 18, 23], 's') if L or C or KQ else '<p>남은 확인 항목이 없습니다.</p>'))
     # 부록
-    o.append('<h1>%s</h1><p>공식 통제 %d개와 자체 점검 %d개의 결과입니다. 번호는 Broadcom 보안 구성 가이드의 통제 번호이며, RW로 시작하는 것은 자체 점검입니다.</p>' % (APX[0], r['official'], r['own']) + table(['통제 번호', '항목', '중요도', '결과', '현재 상태'], [[X(i['id']), X(i['title']), PR(i['prio'], '-'), tag(i['status']), X(i['value'])] for i in I], [25, 25, 14, 17, 19], 's'))
+    o.append('<h1>%s</h1><p>공식 통제 %d개와 자체 점검 %d개의 결과입니다. 번호는 Broadcom 보안 구성 가이드의 통제 번호이며, RW로 시작하는 것은 자체 점검입니다.</p>' % (APX[0], r['official'], r['own']) + table(['통제 번호', '항목', '중요도', '결과', '현재 상태'], [[X(i['no']), X(i['title']), PR(i['prio'], '-'), tag(i['status']), X(i['value'])] for i in I], [25, 25, 14, 17, 19], 's'))
     o.append('<h1>%s</h1>' % APX[1] + table(['권고 번호', '발표일', '내용', '제품', '악용', '결과'], [[X(a['id']), a['date'], X(a['what']), X(', '.join(a['prods'])), kv(a), tag(a['s'], {'fail': '미적용', 'review': '확인 필요', 'pass': '이상 없음', 'na': '해당 없음'}[a['s']])] for a in r['advs']], [16, 11, 26, 16, 14, 17], 's'))
     o.append('<h1>%s</h1><h2>기준 자료</h2><ul>%s</ul><h2>한계</h2><ul>%s</ul>' % (APX[2], ''.join('<li>%s, %s (%s)%s</li>' % (X(s['org']), X(s['name']), X(s['ver']), '<br><span class="m">%s</span>' % X(s['url']) if s['url'] else '') for s in r['basis']['src']), ''.join('<li>%s</li>' % X(x) for x in r['basis']['limits'])))
     return '<!doctype html><html lang="ko"><meta charset="utf-8"><title>VMware 가상화 환경 보안점검 결과 보고서</title><style>%s</style><body>%s</body></html>' % (CSS % 'VMware 가상화 환경 보안점검 결과 보고서', ''.join(o))
 def pw(p): return {'fail': '막지 못함', 'review': '일부만 막음', 'pass': '막음', 'na': '담당자 확인'}[p['s']]
 def prod(r): return table(['제품', '현재 버전', '대수', '미적용 권고', '올릴 버전', '설정 미충족', '지원 종료'], [[X(p['comp']), X(p['ver']), p['n'], ('%d건' % p['fail'] + (' (악용 %d)' % p['kev'] if p['kev'] else '')) if p['fail'] or not p['review'] else '확인 필요 %d건' % p['review'], X(p['fix'] or '-'), '%d / %d' % (p['sf'], p['sn']) if p['sn'] else '공식 기준 없음' if p['comp'] == 'Avi' else '고객 확인', p['end'] or '-'] for p in r['products']], [17, 22, 7, 15, 15, 11, 13], 's')
-def pdf(r, m, t=None):
+def site(L, m):
+    """사이트 통합 보고서. L = [(환경 이름, VCF 이름, 점검 결과)]"""
+    o = []; R = [r for *_, r in L]; n = len(L); vf = sum(r['vcnt']['fail'] for r in R); kv0 = sum(r['vcnt']['kev'] for r in R); cf = sum(r['cnt']['fail'] for r in R); rate = lambda c: '%d%%' % round(c['pass'] * 100 / (c['pass'] + c['fail'])) if c['pass'] + c['fail'] else '-'; op = sum(r['open'] for r in R)
+    o.append('<section class="cover"><div class="o">%s</div><h1>VMware 가상화 환경<br>보안점검 통합 보고서</h1><table>%s</table><div class="c">이 보고서에는 장비 이름, 버전, 미적용 취약점이 들어 있습니다. 대외비로 관리하고 조치 담당자에게만 전달하십시오.</div></section>' % (X(m['org']), ''.join('<tr><td>%s</td><td>%s</td></tr>' % (a, X(b)) for a, b in [('고객사', m['customer']), ('점검 대상', m['target']), ('점검 환경', '%d개' % n), ('작성일', m['date']), ('작성', m['org']), ('상태', '확인 대기 %d건을 포함한 중간본' % op if op else '최종본')])))
+    o.append('<h1 style="break-before:auto">1. 전체 요약</h1><div class="k"><div><span>점검한 환경</span><b>%d개</b><small>ESX %d대, VM %d대</small></div><div><span>미적용 보안 권고</span><b>%d건</b><small>환경별 합계, 실제 악용 %d건</small></div><div><span>설정 미충족</span><b>%d개</b><small>환경별 합계</small></div><div><span>확인 대기</span><b>%d건</b><small>담당자 확인이 필요한 항목</small></div></div>' % (n, sum(r['hosts'] for r in R), sum(r['vms'] for r in R), vf, kv0, cf, op))
+    o.append('<h2>환경별 상태</h2>' + table(['환경', 'vCenter 버전', 'ESX', 'VM', '미적용 권고', '설정 미충족', '설정 충족률', 'KISA 미충족'], [['<b>%s</b>%s' % (X(a), '<br><span class="m">%s</span>' % X(g) if g else ''), X(r['version']), r['hosts'], r['vms'], '%d건%s' % (r['vcnt']['fail'], ' (악용 %d)' % r['vcnt']['kev'] if r['vcnt']['kev'] else ''), r['cnt']['fail'], rate(r['cnt']), r['kcnt']['fail']] for a, g, r in L], [24, 14, 8, 8, 15, 11, 10, 10]))
+    P = {}
+    for a, g, r in L:
+        for p in r['products']: P.setdefault(p['comp'], []).append((a, p))
+    o.append('<h1>2. 제품과 버전</h1><p>같은 제품이라도 환경마다 버전이 다르면 올릴 버전이 다를 수 있습니다.</p>' + table(['제품', '환경', '현재 버전', '대수', '미적용 권고', '올릴 버전'], [['<b>%s</b>' % X(c), X(a), X(p['ver']), p['n'], ('%d건' % p['fail'] + (' (악용 %d)' % p['kev'] if p['kev'] else '')) if p['fail'] or not p['review'] else '확인 필요 %d건' % p['review'], X(p['fix'] or '-')] for c, x in P.items() for a, p in x], [18, 20, 23, 8, 15, 16], 's'))
+    V = {}
+    for a, g, r in L:
+        for v in r['vuln']:
+            if v['status'] == 'fail': V.setdefault((v['id'], v['comp']), [v, []])[1].append(a) if a not in V.get((v['id'], v['comp']), [0, []])[1] else None
+    Q = sorted(V.items(), key=lambda z: (not z[1][0]['kev']['ransom'], not z[1][0]['kev']['on'], -z[1][0]['cvss']))
+    o.append('<h1>3. 먼저 적용할 보안 권고</h1><p>실제 공격에 쓰인 권고를 앞에 두고, 해당하는 환경을 함께 표시했습니다.</p>' + table(['권고 번호', '제품', '내용', '점수 · 악용', '해당 환경'], [[X(i), X(c), X(v['what']), '%s %s' % (v['cvss'], kv(v)), X(', '.join(e))] for (i, c), (v, e) in Q], [17, 15, 30, 15, 23], 's'))
+    I = {}
+    for k, (a, g, r) in enumerate(L):
+        for i in r['items']: I.setdefault(i['id'], [i, {}])[1][k] = i['status']
+    W = sorted([z for z in I.values() if 'fail' in z[1].values()], key=lambda z: (-sum(s == 'fail' for s in z[1].values()), z[0]['prio'] or 'P1'))
+    for b in range(0, n, 4):
+        K = range(b, min(b + 4, n)); w = 60 // len(K); o.append('<h1>%s</h1>' % ('4. 환경별 미충족 설정' if not b else '4. 환경별 미충족 설정 (계속)') + ('' if b else '<p>하나 이상의 환경에서 미충족인 항목입니다. 여러 환경에서 미충족인 항목부터 표시했습니다.</p>') + table(['점검 항목'] + [L[k][0] for k in K], [['<b>%s</b><br><span class="m">%s</span>' % (X(i['title']), X(i['no']))] + [tag(s[k]) if k in s else '-' for k in K] for i, s in W], [100 - w * len(K)] + [w] * len(K), 's'))
+    o.append('<h1>5. 다음 단계</h1><ul><li>실제 공격에 쓰인 보안 권고부터 적용합니다. 환경마다 올릴 버전은 2장을 따릅니다.</li><li>여러 환경에서 미충족인 설정은 표준 설정으로 정해 한 번에 적용합니다.</li><li>환경별 근거, 조치 방법, 대상 장비는 환경별 보고서와 조치 목록 Excel에 있습니다.</li><li>조치한 뒤 다시 점검해 결과를 비교합니다.</li></ul>')
+    return '<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>%s</title><style>%s</style></head><body>%s</body></html>' % (X('VMware 가상화 보안점검 통합 보고서'), CSS % X('%s, VMware 가상화 보안점검 통합 보고서' % m['customer']).replace('"', ''), ''.join(o))
+def pdf(r, m, t=None, doc=None):
     """어플라이언스는 WeasyPrint, 개발 PC는 Chrome으로 만든다"""
     tr = t
     with tempfile.TemporaryDirectory() as t:
-        f, out = os.path.join(t, 'r.html'), os.path.join(t, 'r.pdf'); open(f, 'w', encoding='utf-8').write(tr.html(page(r, m)) if tr else page(r, m))
+        f, out = os.path.join(t, 'r.html'), os.path.join(t, 'r.pdf'); open(f, 'w', encoding='utf-8').write(tr.html(doc or page(r, m)) if tr else doc or page(r, m))
         w = shutil.which('weasyprint')
         cmd = [w, '--quiet', f, out] if w else [CHROME, '--headless=new', '--disable-gpu', '--no-first-run', '--disable-extensions', '--user-data-dir=' + os.path.join(t, 'p'), '--no-pdf-header-footer', '--print-to-pdf=' + out, 'file://' + f]
         try: subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=300)
@@ -132,7 +156,7 @@ def xlsx(r, m, t=None):
     qs += [['자가 점검 · ' + q['area'], q['t'], '', '-', q['v'] if not q['ans'] else '-', {'pass': '충족', 'fail': '미충족', 'na': '해당 없음'}.get((q['ans'] or {}).get('s'), ''), (q['ans'] or {}).get('note', '')] for q in r['checklist'] if q['open']]
     sheet('고객 확인', '고객 확인 항목', '노란색 머리글의 칸에 답변을 적습니다.', ['No', '구분', '확인할 내용', '이유', '권장값 · 확인 위치', '점검에서 확인된 내용', '답변', '메모'], [[k] + a for k, a in enumerate(qs, 1)], [6, 22, 40, 44, 34, 34, 13, 36], [1, 2, 7], {7: ['충족', '미충족', '해당 없음']}, (7, 8))
     sheet('국내 기준(KISA)', '국내 기준(KISA) 점검 결과', '주요정보통신기반시설 기술적 취약점 분석·평가 방법 상세가이드 2026판, 가상화 장비 25개 항목입니다.', ['코드', '분류', '중요도', '점검 항목', '양호 기준', '현재 상태', '결과', '조치 방법', '참고', '담당자', '목표일'], [[q['code'], q['group'], q['sev'], q['title'], q['want'], q['v'], SN[q['s']], q['how'], q['note'] or '-', '', ''] for q in r['kisa']], [10, 20, 10, 32, 34, 44, 13, 50, 50, 14, 14], [1, 2, 3, 7, 10, 11], {}, (10, 11))
-    sheet('통제 기준', '점검한 보안 통제 전체', 'Broadcom VCF Security Configuration Guide 9.1의 통제 %d개와 자체 점검 %d개입니다.' % (r['official'], r['own']), ['No', '통제 번호', '제품', '영역', '점검 항목', '공식 원문 제목', '중요도', '권장값', '설정 위치', '결과', '현재 상태', '출처'],
-        [[k, i['id'], i['comp'], i['area'], i['title'], i['otitle'] or '-', PR(i['prio'], '-'), i['want_en'] or '-', i['where'] or '-', SN[i['status']], i['value'], i['origin']] for k, i in enumerate(I, 1)], [6, 38, 18, 18, 34, 60, 10, 30, 40, 13, 34, 9], [1, 3, 4, 7, 10, 12])
+    sheet('통제 기준', '점검한 보안 통제 전체', 'Broadcom 공식 보안 구성 가이드(%s)의 통제 %d개와 자체 점검 %d개입니다.' % ('vSphere 8, 9.1에 추가된 통제 포함' if r['base'] == '8.0' else 'VCF 9.1', r['official'], r['own']), ['No', '통제 번호', '제품', '영역', '점검 항목', '공식 원문 제목', '중요도', '권장값', '설정 위치', '결과', '현재 상태', '출처'],
+        [[k, i['no'], i['comp'], i['area'], i['title'], i['otitle'] or '-', PR(i['prio'], '-'), i['want_en'] or '-', i['where'] or '-', SN[i['status']], i['value'], i['origin']] for k, i in enumerate(I, 1)], [6, 38, 18, 18, 34, 60, 10, 30, 40, 13, 34, 9], [1, 3, 4, 7, 10, 12])
     sheet('권고 기준', '대조한 보안 권고 전체', '2020년 이후 VMware 보안 권고 %d건입니다. %s에 수집했습니다.' % (v['total'], r['vmsadate']), ['No', '권고 번호', '발표일', '내용', '제품', '실제 악용', '결과', '원문'], [[k, a['id'], a['date'], a['what'], ', '.join(a['prods']), '랜섬웨어' if a['kev']['ransom'] else '있음' if a['kev']['on'] else '-', a['r'], a['url']] for k, a in enumerate(r['advs'], 1)], [6, 18, 13, 44, 40, 12, 30, 60], [1, 2, 3, 6, 7])
     f = io.BytesIO(); W.save(f); return f.getvalue()

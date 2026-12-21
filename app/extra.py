@@ -7,7 +7,7 @@ def vcenter(host, pin, user, pw):
     if not t: return {}
     cli.h = {'vmware-api-session-id': t}; h = None; call = lambda p, h=None, m='GET': cli.get(p, m)
     try:
-        o = {k: call(b + p, h) for k, p in dict(tls='appliance/tls/profiles/global', root='appliance/local-accounts/root',ssh='appliance/access/ssh', shell='appliance/access/shell', syslog='appliance/logging/forwarding', ntp='appliance/ntp',
+        o = {k: call(b + p, h) for k, p in dict(tls='appliance/tls/profiles/global', fips='appliance/system/global-fips', root='appliance/local-accounts/root',ssh='appliance/access/ssh', shell='appliance/access/shell', syslog='appliance/logging/forwarding', ntp='appliance/ntp',
             backup='appliance/recovery/backup/schedules', fw='appliance/networking/firewall/inbound', version='appliance/system/version',
             kms='vcenter/crypto-manager/kms/providers', idp='vcenter/identity/providers').items()}
         cl = call(b + 'vcenter/cluster', h)
@@ -72,7 +72,7 @@ def nsx(host, pin, user, pw):
             q = b + P + '/tier-0s/%s/locale-services/%s' % (t['id'], l['id'])
             d['t0'].append(dict(name=t['display_name'], dhcp=bool(t.get('dhcp_config_paths')), rpf=[[i['display_name'], i.get('urpf_mode')] for i in (call(q + '/interfaces', h) or {}).get('results', [])],
                 bgpnb=[dict(a=n.get('neighbor_address'), pw=n.get('password_set'), ras=str(n.get('remote_as_num'))) for n in (call(q + '/bgp/neighbors', h) or {}).get('results', [])], bgp={k: v for k, v in (call(q + '/bgp', h) or {}).items() if k in ('enabled', 'local_as_num')}, ospf=(call(q + '/ospf', h) or {}).get('enabled'), ospfa=[a.get('authentication', {}).get('mode') for a in (call(q + '/ospf/areas', h) or {}).get('results', [])],
-                loop=any(i.get('type') == 'LOOPBACK' for i in (call(q + '/interfaces', h) or {}).get('results', [])), maxr=[[n['display_name'], all(f.get('maximum_routes') for f in n.get('route_filtering') or [{}])] for n in (call(q + '/bgp/neighbors', h) or {}).get('results', [])], mcast=(call(q + '/multicast', h) or {}).get('enabled')))
+                loop=any(i.get('type') == 'LOOPBACK' for i in (call(q + '/interfaces', h) or {}).get('results', [])), maxr=[[n['display_name'], all(f.get('maximum_routes') for f in n.get('route_filtering') or [{}])] for n in (call(q + '/bgp/neighbors', h) or {}).get('results', [])], mcast=(call(q + '/multicast', h) or ({'enabled': False} if cli.last == 404 else {})).get('enabled')))
     d['t1'] = [dict(name=t['display_name'], dhcp=bool(t.get('dhcp_config_paths')), linked=bool(t.get('tier0_path')), nd=t.get('ipv6_profile_paths') or []) for t in (call(b + P + '/tier-1s?page_size=1000', h) or {}).get('results', [])]
     d['hop'] = {p['path']: (p.get('ra_config') or {}).get('hop_limit') for p in (call(b + P + '/ipv6-ndra-profiles', h) or {}).get('results', [])}
     d['nodes'] = len((call(b + '/api/v1/cluster/nodes', h) or {}).get('results', [])); d['svc'] = {x['service_name']: (x.get('service_properties') or {}).get('logging_level') for x in (call(b + '/api/v1/node/services', h) or {}).get('results', [])}

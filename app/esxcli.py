@@ -4,7 +4,7 @@ import re, xml.etree.ElementTree as ET
 from xml.sax.saxutils import escape
 import net
 ALLOW = {'system settings encryption get', 'software acceptance get', 'network firewall ruleset allowedip list', 'network firewall ruleset list', 'system account list', 'vm process list',
- 'system settings kernel list', 'system syslog config logfilter get', 'system syslog config get', 'system security keypersistence get', 'storage core device list', 'system tls server get', 'system coredump file get', 'system coredump network get', 'system coredump partition get', 'system snmp get'}
+ 'system settings kernel list', 'system syslog config logfilter get', 'system syslog config get', 'system security keypersistence get', 'storage core device list', 'system tls server get', 'system coredump file get', 'system coredump network get', 'system coredump partition get', 'system snmp get', 'system ssh server config list', 'system security fips140 ssh get'}
 class EsxCli:
     def __init__(self, vc, pin, cookie, host_mo): self.vc, self.pin, self.ck, self.mo = vc, pin, cookie, host_mo; self.ex = None
     def soap(self, body):

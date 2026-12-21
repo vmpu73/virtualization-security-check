@@ -5,7 +5,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from http.cookies import SimpleCookie
 from urllib.parse import quote
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '../vendor')]
-import collect, i18n, net, report, rules, summary
+import collect, i18n, mgmt, net, report, rules, summary
 DATA = os.environ.get('SC_DATA') or os.path.join(HERE, '../var'); os.makedirs(DATA, mode=0o700, exist_ok=True)
 CERT, KEY = os.environ.get('SC_CERT'), os.environ.get('SC_KEY'); BIND, PORT = os.environ.get('SC_BIND', '127.0.0.1'), int(os.environ.get('SC_PORT', '8900'))
 IDLE, LIFE = 30 * 60, 12 * 3600; LK = threading.RLock(); JOB = {}; SES = {}; BAD = {}; CACHE = {}
@@ -45,7 +45,8 @@ def result_en(k, r):      # 판정 결과를 영문으로 바꾼 사본. 장비 
     return x
 def tr_of(k, r, *more):
     a = rd(k + '-answers.json', {}); return i18n.T(i18n.names([rd(k + '.json'), envs().get(k), a.get('_report'), [v.get('note') for v in a.values()], *more]))
-STEPS = ('vCenter에 접속', '가상 머신 목록', 'ESX 호스트', '권한과 이벤트', 'vCenter 설정', 'vCenter 관리 화면(5480)', 'NSX 설정')
+STEPS = ('vCenter에 접속', '가상 머신 목록', 'ESX 호스트', '권한과 이벤트', 'vCenter 설정', 'vCenter 관리 화면(5480)', 'NSX 설정', '관리 제품')
+def steps(e): return [s for s in STEPS if (s != 'NSX 설정' or e.get('nsx')) and (s != '관리 제품' or e.get('mg'))]
 def snap(r):      # 점검 이력 한 건: 항목마다 결과만 남긴다(장비 값과 대상 이름은 남기지 않는다)
     return dict(at=r['at'], version=r['version'], build=r['build'], hosts=r['hosts'], vms=r['vms'], cnt=r['cnt'], vcnt=r['vcnt'], kcnt=r['kcnt'],
         st={i['id']: i['status'] for i in r['items']}, vs={a['id']: a['s'] for a in r['advs']}, ks={x['code']: x['s'] for x in r['kisa']})
@@ -53,9 +54,9 @@ def keep(k):      # 최근 20번까지 보관
     r = result(k)
     with LK: z = [x for x in rd(k + '-history.json', []) if x['at'] != r['at']] + [snap(r)]; wr(k + '-history.json', z[-20:])
 def scan(k, e, who):
-    j = JOB[k]
+    j = JOB[k]; SP = steps(e)
     try:
-        d = collect.run(e, lambda m: j.update(msg=m, no=next((i for i, t in enumerate(STEPS) if m.startswith(t)), j.get('no', 0))), lambda: j.get('stop'))
+        d = collect.run(e, lambda m: j.update(msg=m, no=next((i for i, t in enumerate(SP) if m.startswith(t)), j.get('no', 0))), lambda: j.get('stop'))
         with LK:
             if k not in envs(): raise collect.Stop('환경이 삭제되어 결과를 저장하지 않았습니다.')
             wr(k + '.json', d)
@@ -64,6 +65,8 @@ def scan(k, e, who):
         if sk: w.append('ESX %d대는 읽지 못했습니다(%s)' % (len(sk), ', '.join(sk[:3])))
         if d['vmskip']: w.append('VM %d대는 읽지 못했습니다' % d['vmskip'])
         if d['nsxerr']: w.append(d['nsxerr'])
+        if d.get('vsanerr'): w.append(d['vsanerr'])
+        w += ['%s(%s): %s' % (mgmt.name(m['k']), m['host'], m['err'].rstrip('.')) for m in d.get('mg') or [] if m['err']]
         JOB[k] = dict(run=False, msg='', warn='. '.join(w)); log(who, '점검 완료: ' + e['name'])
     except (collect.Stop, net.CertChanged) as x: JOB[k] = dict(run=False, msg=str(x)); log(who, '점검 실패: %s, %s' % (e['name'], x))
     except OSError as x: JOB[k] = dict(run=False, msg='vCenter에 접속하지 못했습니다. 주소와 방화벽(443)을 확인하십시오. (%s)' % type(x).__name__); log(who, '점검 실패: %s, %r' % (e['name'], x))
@@ -106,7 +109,7 @@ class H(BaseHTTPRequestHandler):
             f = os.path.join(HERE, '../THIRD-PARTY.txt'); return self.send(200, open(f, 'rb').read() if os.path.exists(f) else b'', 'text/plain; charset=utf-8')
         if p == '/api/me': return self.send(200, dict(ok=bool(self.user()), setup=rd('auth.json') is None, ver=summary.VERSION, n=[rules.advisories.DB['n'], len(rules.SCG), 25]))
         if not self.user(touch=not p.startswith('/api/job/')): return self.send(401, {})
-        if p == '/api/envs': return self.send(200, [dict(key=k, **{x: v.get(x, '') for x in ('name', 'vc', 'user', 'nsx', 'nsxuser')}, done=os.path.exists(fp(k + '.json')), at=(rd(k + '-history.json', []) or [{}])[-1].get('at', '')) for k, v in sorted(envs().items(), key=lambda z: z[1]['name'])])
+        if p == '/api/envs': return self.send(200, [dict(key=k, **{x: v.get(x, '') for x in ('name', 'vc', 'user', 'nsx', 'nsxuser', 'grp')}, mg=[{x: m[x] for x in ('k', 'host', 'user')} for m in v.get('mg') or []], done=os.path.exists(fp(k + '.json')), at=(h := (rd(k + '-history.json', []) or [{}])[-1]).get('at', ''), last={x: h[x] for x in ('version', 'hosts', 'vms', 'cnt', 'vcnt', 'kcnt') if x in h}) for k, v in sorted(envs().items(), key=lambda z: z[1]['name'])])
         if p == '/api/audit':
             try: L = open(fp('audit.log'), encoding='utf-8').read().splitlines()[-500:]
             except FileNotFoundError: L = []
@@ -114,7 +117,7 @@ class H(BaseHTTPRequestHandler):
         k = p.rsplit('/', 1)[-1]
         if k not in envs(): return self.send(404, {})
         if p.startswith('/api/history/'): return self.send(200, rd(k + '-history.json', []))
-        if p.startswith('/api/job/'): j = JOB.get(k, {}); f = i18n.tr if self.en() else str; return self.send(200, dict(run=bool(j.get('run')), msg=f(j.get('msg', '')), warn=f(j.get('warn', '')), no=j.get('no', 0), steps=[f(x) for x in (STEPS if envs()[k].get('nsx') else STEPS[:-1])]))
+        if p.startswith('/api/job/'): j = JOB.get(k, {}); f = i18n.tr if self.en() else str; return self.send(200, dict(run=bool(j.get('run')), msg=f(j.get('msg', '')), warn=f(j.get('warn', '')), no=j.get('no', 0), steps=[f(x) for x in steps(envs()[k])]))
         if p.startswith('/api/result/'):
             r = result(k); return self.send(200, dict(result_en(k, r) if self.en() else r, form=rd(k + '-answers.json', {}).get('_report', {}))) if r else self.send(404, {})
         self.send(404, {})
@@ -164,6 +167,13 @@ class H(BaseHTTPRequestHandler):
             e = {k: S(k) for k in ('name', 'vc', 'user', 'nsx', 'nsxuser')}
             if not (e['name'] and e['vc'] and e['user']): raise Bad('환경 이름, vCenter 주소, 사용자 이름을 채워 주십시오.')
             if '@' not in e['user'] and '\\' not in e['user']: raise Bad('vCenter 사용자 이름은 계정@도메인 형식으로 적어 주십시오.')
+            e['grp'] = S('grp', 80); e['mg'] = []
+            for m in (q.get('mg') if isinstance(q.get('mg'), list) else [])[:20]:
+                m = {x: str(m.get(x) or '').strip()[:200] for x in ('k', 'host', 'user', 'pin')} if isinstance(m, dict) else {}
+                if m.get('k') not in mgmt.KIND: raise Bad('관리 제품 형식이 맞지 않습니다.')
+                if not HOST.match(m['host']) or not m['user']: raise Bad('%s의 주소와 계정을 채워 주십시오. 주소는 https:// 없이 적습니다.' % mgmt.name(m['k']))
+                if m['pin'] and not re.fullmatch('[0-9a-f]{64}', m['pin']): raise Bad('인증서 지문 형식이 맞지 않습니다.')
+                e['mg'].append(m)
             for k, t in (('vc', 'vCenter'), ('nsx', 'NSX Manager')):
                 if e[k] and not HOST.match(e[k]): raise Bad(t + ' 주소는 https:// 없이 이름이나 IP만 적어 주십시오.')
             if e['nsx'] and not e['nsxuser']: raise Bad('NSX 사용자 이름을 채워 주십시오.')
@@ -172,13 +182,16 @@ class H(BaseHTTPRequestHandler):
                     if e[k]:
                         try: e['pin' if k == 'vc' else 'nsxpin'] = net.peer(e[k])
                         except OSError as x: raise Bad('%s(%s)에 접속하지 못했습니다. 주소와 방화벽(443)을 확인하십시오. (%s)' % (t, e[k], type(x).__name__))
+                for m in e['mg']:
+                    try: m['pin'] = net.peer(m['host'], mgmt.KIND[m['k']][1])
+                    except OSError as x: raise Bad('%s(%s)에 접속하지 못했습니다. 주소와 방화벽(%d)을 확인하십시오. (%s)' % (mgmt.name(m['k']), m['host'], mgmt.KIND[m['k']][1], type(x).__name__))
                 try: e['ldappin'] = net.peer(e['vc'], 636, 5)
                 except OSError: e['ldappin'] = ''
                 return self.send(200, e)
             for k in ('pin', 'nsxpin', 'ldappin'):
                 e[k] = S(k)
                 if e[k] and not re.fullmatch('[0-9a-f]{64}', e[k]): raise Bad('인증서 지문 형식이 맞지 않습니다.')
-            if not e['pin'] or (e['nsx'] and not e['nsxpin']): raise Bad('인증서 지문을 먼저 확인해 주십시오.')
+            if not e['pin'] or (e['nsx'] and not e['nsxpin']) or any(not m['pin'] for m in e['mg']): raise Bad('인증서 지문을 먼저 확인해 주십시오.')
             k = S('key')
             with LK:
                 a = envs()
@@ -187,6 +200,25 @@ class H(BaseHTTPRequestHandler):
                 if not k and len(a) >= 50: raise Bad('환경은 50개까지 등록할 수 있습니다.')
                 k = k or 'e' + secrets.token_hex(6); a[k] = e; wr('envs.json', a)
             log(who, '환경 저장: %s (%s)' % (e['name'], e['vc'])); return self.send(200, {'key': k})
+        if p == '/api/discover':      # SDDC Manager에서 도메인과 vCenter, NSX 목록을 가져온다. 암호는 저장하지 않는다
+            h, u, w = S('host'), S('user'), str(q.get('pw') or '')[:300]
+            if not HOST.match(h) or not u: raise Bad('SDDC Manager 주소와 계정을 채워 주십시오.')
+            if not S('pin'):
+                try: return self.send(200, dict(pin=net.peer(h)))
+                except OSError as x: raise Bad('SDDC Manager(%s)에 접속하지 못했습니다. 주소와 방화벽(443)을 확인하십시오. (%s)' % (h, type(x).__name__))
+            if not re.fullmatch('[0-9a-f]{64}', S('pin')) or not w: raise Bad('암호를 넣어 주십시오.')
+            o = mgmt.read(dict(k='sddc', host=h, user=u, pin=S('pin')), w); log(who, 'VCF 도메인 조회: %s, %s' % (h, o['err'] or '완료'))
+            if o['err']: raise Bad(o['err'])
+            if not o['v'].get('domains'): raise Bad('도메인 목록을 읽지 못했습니다. 계정 권한을 확인하십시오.')
+            return self.send(200, dict(ver=o['ver'], domains=o['v']['domains']))
+        if p == '/api/sitereport':
+            m = {x: S(x, 80) for x in ('customer', 'target', 'org', 'date')}; a = envs()
+            if not all(m.values()): raise Bad('빈 칸을 모두 채워 주십시오.')
+            L = [(e['name'], e.get('grp', ''), result(x)) for x, e in sorted(a.items(), key=lambda z: (z[1].get('grp', ''), z[1]['name'])) if result(x)]
+            if not L: raise Bad('점검 결과가 없습니다.')
+            en = S('lang') != 'ko'; t = i18n.T(i18n.names([m, a] + [rd(x + '.json') for x in a])) if en else None
+            b = report.pdf(None, m, t, report.site(L, m)); name = re.sub(r'[\\/:*?"<>|\s]+', '-', ('VMware-Security-Assessment-Site-Report-%s-%s.pdf' if en else 'VMware-가상화-보안점검-통합보고서-%s-%s.pdf') % (m['customer'], m['date']))
+            log(who, '통합 보고서 다운로드: 환경 %d개' % len(L)); return self.send(200, b, 'application/octet-stream', [('X-Name', quote(name))])
         k = p.rsplit('/', 1)[-1]; a = envs()
         if k not in a: return self.send(404, {'msg': '등록되지 않은 환경입니다.'})
         if p.startswith('/api/delete/'):
@@ -205,7 +237,7 @@ class H(BaseHTTPRequestHandler):
             with LK:
                 if JOB.get(k, {}).get('run'): raise Bad('이미 점검하고 있습니다.')
                 JOB[k] = dict(run=True, msg='vCenter에 접속하는 중')
-            log(who, '점검 시작: ' + a[k]['name']); threading.Thread(target=scan, args=(k, dict(a[k], pw=pw, nsxpw=np), who), daemon=True).start(); return self.send(200, {})
+            log(who, '점검 시작: ' + a[k]['name']); threading.Thread(target=scan, args=(k, dict(a[k], pw=pw, nsxpw=np, mgpw={str(x)[:3]: str(v or '')[:300] for x, v in q['mgpw'].items()} if isinstance(q.get('mgpw'), dict) else {}), who), daemon=True).start(); return self.send(200, {})
         if p.startswith('/api/answer/'):
             i, st, note = S('id', 100), S('s', 10), S('note', 500)
             if not (i in rules.IDS or re.fullmatch(r'CL-\d\d', i)) or st not in ('pass', 'fail', 'na', 'exc', ''): raise Bad('답변 형식이 맞지 않습니다.')

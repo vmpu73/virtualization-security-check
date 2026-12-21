@@ -1,6 +1,6 @@
 # VMware 가상화 보안점검
 
-vSphere와 NSX 환경의 보안 취약점과 설정을 읽기 전용으로 점검하고, 조치할 순서를 PDF 보고서와 Excel로 정리하는 어플라이언스입니다.
+vSphere, NSX, VCF, 관리 제품의 보안 취약점과 설정을 읽기 전용으로 점검하고, 조치할 순서를 PDF 보고서와 Excel로 정리하는 어플라이언스입니다.
 
 ![종합 현황](docs/img/ui-home.png)
 
@@ -15,8 +15,8 @@ vSphere와 NSX 환경의 보안 취약점과 설정을 읽기 전용으로 점�
 | 문서 | 내용 |
 |---|---|
 | [소개서](docs/소개서.md) | 확인할 수 있는 항목, 구조, 제한 사항 |
-| [설치 · 구성 가이드](docs/설치구성가이드.md) | 사전 준비, OVA 배포, 환경 등록, 문제 해결 |
-| [운영 · 활용 가이드](docs/운영활용가이드.md) | 점검 실행, 결과 확인, 보고서, 조치 후 재점검 |
+| [설치 · 구성 가이드](docs/설치구성가이드.md), [Installation Guide](docs/Installation-Guide.md) | 사전 준비, OVA 배포, 최초 접속 |
+| [사용 설명서](docs/운영활용가이드.md), [User Guide](docs/User-Guide.md) | 환경과 VCF 등록, 점검 실행, 결과 확인, 보고서, 재점검을 화면과 함께 설명 |
 | [점검 기준서](docs/점검기준서.md) | 점검하는 취약점과 설정의 전체 목록, 근거, 판정 방법, 한계 |
 | [변경 이력](CHANGELOG.md) | 버전별 변경 내용 |
 | [릴리스 절차](RELEASING.md) | 기준 갱신, 시험, 문서와 OVA 생성 |
@@ -25,9 +25,10 @@ vSphere와 NSX 환경의 보안 취약점과 설정을 읽기 전용으로 점�
 | 기준 | 수 |
 |---|---|
 | Broadcom 보안 권고(VMSA), 2020년 이후 | 141건 |
-| VCF Security Configuration Guide 9.1 | 260개 |
+| VCF Security Configuration Guide 9.1. vSphere 9.x, NSX, vSAN, 관리 제품 | 260개 |
+| vSphere Security Configuration Guide 8. vSphere 8.x | 156개 |
 | KISA 주요정보통신기반시설 상세가이드 2026판, 가상화 장비 | 25개 |
-| 자체 점검(침해 흔적, 백업, 분산 방화벽) | 11개 |
+| 자체 점검(침해 흔적, 백업, 분산 방화벽, VCF) | 14개 |
 
 ## 예시 화면 실행
 장비 없이 예시 데이터로 화면을 확인합니다. Python 3.12 이상이 필요하며 추가 패키지는 없습니다. PDF 보고서를 만들 때만 WeasyPrint 또는 Chrome이 필요합니다.
@@ -43,7 +44,7 @@ python tests/demo_server.py 8910
 |---|---|
 | `app/server.py` | 웹 서버, 로그인, 점검 실행 |
 | `app/collect.py`, `rest.py`, `extra.py`, `esxcli.py` | 읽기 전용 수집 |
-| `app/rules.py`, `more.py`, `advisories.py`, `kisa.py` | 판정 |
+| `app/rules.py`, `scg8.py`, `more.py`, `advisories.py`, `kisa.py` | 판정 |
 | `app/report.py` | PDF와 Excel |
 | `app/i18n.py`, `app/data/en.json` | 영문 화면과 보고서 |
 | `app/data/` | 점검 기준 원본 |

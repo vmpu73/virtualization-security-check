@@ -5,6 +5,10 @@ sys.path[:0] = [HERE + '/../app', HERE + '/../vendor']
 import rules, server as S
 S.setpw('Demo-only-2026!'); d = json.load(open(HERE + '/../demo/demo.json', encoding='utf-8')); k = 'edemo00000001'
 S.wr('envs.json', {k: dict(name='Production (example)', vc='vcenter.example.com', user='administrator@vsphere.local', nsx='nsx.example.com', nsxuser='audit', pin='ab' * 32, nsxpin='cd' * 32, ldappin='')})
+M = lambda t, h, u, v, x: dict(k=t, host=h, ip='', ver=v, err='', v=x)
+d['mg'] = [M('ops', 'operations.example.com', 'admin', '8.18.4.24871725', dict(SESSION_TIMEOUT_IN_MINUTES='30', ALLOW_CONCURRENT_LOGIN_SESSIONS='true', ENABLE_CERTIFICATE_VALIDATION_STANDARD_WAY='false', ACTIVATE_CREDENTIAL_OWNERSHIP='true', ALLOW_NON_IMPORTED_VIDM_USERS_ACCESS='true', ACTION_RETENTION_IN_DAYS='14', TELEMETRY_ENABLED='true')),
+    M('srm', 'srm.example.com', 'admin', '9.0.2.8714', dict(time=dict(mode='NTP', ntp=['192.0.2.10']), syslog=[]))]
+d['apps'] = [a for a in d['apps'] if a['vm'] not in ('operations01', 'srm01')]
 def step(at, n):      # 조치 전 상태를 만들어 이력에 넣는다
     x = copy.deepcopy(d); x['at'] = at
     for i, h in enumerate(x['hosts']):
@@ -13,4 +17,14 @@ def step(at, n):      # 조치 전 상태를 만들어 이력에 넣는다
         if n > 1: h['svc']['slpd'] = ['True', 'on']; h['svc']['ntpd'] = ['False', 'off']
     r = rules.evaluate(x, {}); return S.snap(r)
 S.wr(k + '.json', d); S.wr(k + '-history.json', [step('2026-11-23T10:10:00', 2), step('2026-12-07T14:20:00', 1), S.snap(S.result(k))])
+E = S.envs(); E[k]['mg'] = [dict(k=m['k'], host=m['host'], user='admin', pin='ef' * 32) for m in d['mg']]
+def vcf(k2, name, vc, nsx, n, mg):      # VCF 9.1.1 도메인 예시
+    x = copy.deepcopy(d); x.update(server=vc, version='9.1.1', build='25784172', mg=mg, apps=[], at='2026-12-21T09:4%d:00' % len(E)); x['hosts'] = x['hosts'][:n]; x['vms'] = [v for v in x['vms'] if 'vcenter' not in v['name']][:n * 5]; x['snaps'] = []; c = x['clusters'][0]; x['clusters'] = [dict(c, name=vc.split('-vc')[0] + '-cl01', vsan='True')]; x['vsan'] = [dict(name=vc.split('-vc')[0] + '-cl01', esa='True', rest='False', transit='false', rebalance='True', reserve='Reported', autopolicy='True', autoraid='True', claim='False', iscsi='False', file='False')]
+    if x.get('rest', {}).get('version'): x['rest']['version']['version'] = '9.1.1.0100'
+    for i, h in enumerate(x['hosts']): h.update(name='%s-esx%02d.example.com' % (vc.split('-vc')[0], i + 1), version='9.1.1', build='25782009')
+    if x.get('nsx'): x['nsx']['version'] = '9.1.1.0100.25762940'
+    S.wr(k2 + '.json', x); E[k2] = dict(name=name, grp='Seoul VCF', vc=vc, user='administrator@vsphere.local', nsx=nsx, nsxuser='audit', pin='ab' * 32, nsxpin='cd' * 32, ldappin='', mg=[dict(k=m['k'], host=m['host'], user='admin@local', pin='ef' * 32) for m in mg]); S.wr('envs.json', E); S.wr(k2 + '-history.json', [S.snap(S.result(k2))])
+DM = lambda n, t, c: dict(name=n, type=t, status='ACTIVE', sso='vsphere.local', vc=[dict(host=c + '-vc01.example.com', ver='9.1.1.0100.25784172')], nsx=c + '-nsx.example.com', nsxver='9.1.1.0100.25762940')
+vcf('edemo00000002', 'Seoul VCF mgmt', 'm01-vc01.example.com', 'm01-nsx.example.com', 4, [M('sddc', 'sddc.example.com', 'admin@local', '9.1.1.0200.25801071', dict(domains=[DM('mgmt', 'MANAGEMENT', 'm01'), DM('wld01', 'VI', 'w01')], backup=dict(on=True, to=['sftp.example.com (SFTP)'], plan=0), ntp=['192.0.2.10', '192.0.2.11'], dns=['192.0.2.10'], ceip='DISABLED', certs=[dict(name='m01-vc01.example.com', type='VCENTER', end='2028-12-10'), dict(name='sddc.example.com', type='SDDC_MANAGER', end='2027-01-30')]))])
+vcf('edemo00000003', 'Seoul VCF wld01', 'w01-vc01.example.com', 'w01-nsx.example.com', 6, [])
 print('http://127.0.0.1:%s' % os.environ['SC_PORT'], [x['cnt']['fail'] for x in S.rd(k + '-history.json')], flush=True); S.Server(('127.0.0.1', int(os.environ['SC_PORT'])), S.H).serve_forever()

@@ -24,9 +24,9 @@ class Conn(http.client.HTTPSConnection):
         super().__init__(host, port, timeout=timeout, context=ctx(pin))
 class Client:
     """JSON API 한 장비. 읽기 요청만 쓴다(로그인 · 로그아웃 제외)."""
-    def __init__(self, host, pin, headers=None): self.host, self.pin, self.h, self.last = host, pin, dict(headers or {}), None
+    def __init__(self, host, pin, headers=None): self.host, self.pin, self.h, self.last, self.port = host, pin, dict(headers or {}), None, 443
     def raw(self, path, m='GET', body=None, headers=None):
-        c = Conn(self.host, self.pin)
+        c = Conn(self.host, self.pin, port=self.port)
         try:
             c.request(m, path, body, {**self.h, **(headers or {})}); r = c.getresponse(); b = r.read(); self.last = r.status; return r.status, b
         finally: c.close()

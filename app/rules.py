@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """진단 규칙. 출처 '공식' = SCG 9.1 통제 ID · 권장값 그대로, '자체' = 공식 기준이 없어 설계한 점검."""
-import csv, os, re
-import advisories, kisa, more, rest, summary, ko
+import csv, datetime as dt, os, re
+import advisories, kisa, mgmt, more, rest, scg8, summary, ko
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCG = {r['id']: r for r in csv.DictReader(open(os.path.join(HERE, 'data/controls.csv'), encoding='utf-8-sig'))}
 P, F, N, R = 'pass', 'fail', 'na', 'review'
@@ -172,6 +172,13 @@ def vc_rules(d):
     if any('e3d' in v for v in V):
         g3 = [v['name'] for v in V if v['e3d']]
         add(D,'vm-9.deactivate-non-essential-3d-features','VM 3D 그래픽','켜진 VM은 호스트 탈출 취약점(CVE-2026-149556)의 통로가 됩니다.',PART,'화면이 필요 없는 서버 VM은 끕니다. VM을 꺼야 합니다.',one(g3,'%d대 켜짐','모두 꺼짐',F),g3)
+    for m in mgmt.ok(d, 'sddc'):
+        v = m['v']; b = v.get('backup'); c = v.get('certs'); nt = v.get('ntp'); lim = (dt.date.fromisoformat(d['at'][:10]) + dt.timedelta(days=60)).isoformat()
+        add(BK,'RW.vcf-backup','SDDC Manager 백업','VCF 구성 정보와 관리 계정을 되살릴 수단입니다. 없으면 장애 뒤 VCF를 다시 구성해야 합니다.',AUTO,'외부 SFTP 서버를 등록하고 정기 일정을 만듭니다.',(N,'값을 읽지 못함') if b is None else (F,'백업 서버 없음') if not b['on'] else (P,'일정 %d개' % b['plan']) if b['plan'] else (F,'백업 서버는 있지만 정기 일정 없음'),b['to'] if b else [])
+        x = ['%s — %s' % (q['name'], q['end']) for q in c or [] if q['end'] and q['end'] < lim]
+        add(rest.MG,'RW.vcf-certs','VCF 인증서 만료일','인증서가 만료되면 제품 사이 연결과 로그인이 끊깁니다. 60일은 자체 판정선입니다.',PART,'만료 전에 교체 일정을 잡습니다.',(N,'값을 읽지 못함') if c is None else (F,'60일 안에 만료 %d개' % len(x)) if x else (P,'인증서 %d개 모두 60일 넘게 남음' % len(c)),x)
+        add(rest.MG,'RW.vcf-time','SDDC Manager 시간 서버','시간이 어긋나면 인증과 작업이 실패하고 사건 순서를 맞출 수 없습니다. 2대 이상은 자체 기준입니다.',AUTO,'업무 영향이 없습니다.',(N,'값을 읽지 못함') if nt is None else ((P if len(nt) > 1 else R if nt else F), ', '.join(nt) or '없음'),[])
+        break
     return o
 
 def evaluate(d, ans=None):
@@ -195,13 +202,14 @@ def evaluate(d, ans=None):
     for h in hosts: bv[h['version'] + ' (' + h['build'] + ')'] = bv.get(h['version'] + ' (' + h['build'] + ')', 0) + 1
     vuln = advisories.check(d); S = {i['id']: i for i in out}
     for area, rid, t, why, tier, how, st, val, rows in rest.complete(d, SCG, S, vuln): rec(area, rid, t, why, tier, how, st, val, [[x, st, ''] for x in rows], '기타')
+    if scg8.on(d): scg8.apply(d, out, hosts)
     # 고객 답변 반영: 자동으로 판정하지 못한 항목만 바꾼다. 미충족은 바꾸지 않고 예외 사유만 붙인다
     for i in out:
         a = ans.get(i['id'])
         if not a: continue
         i['ans'] = a
         if i['status'] in ('ask', 'unread', R) and a.get('s') in (P, F, N): i['auto'] = i['status']; i['seen'] = i['value']; i['status'] = a['s']; i['value'] = '고객 답변' + (' — ' + a['note'] if a.get('note') else '')
-    S = {i['id']: i for i in out}; res = dict(advs=advisories.coverage(vuln), kevdate=advisories.KEVDATE, vmsadate=advisories.DB['made'], bridge=more.bridge(d), vuln=vuln, path=path(S, vuln), checklist=checklist(S, vuln, d, ans), nsx=bool(d.get('nsx')), scgtotal=len(SCG), server=d['server'], version=d['version'], build=d['build'], at=d['at'], hosts=len(d['hosts']), read=len(hosts), vms=len(d['vms']), hostver=bv, items=out)
+    S = {i['id']: i for i in out}; res = dict(advs=advisories.coverage(vuln), kevdate=advisories.KEVDATE, vmsadate=advisories.DB['made'], bridge=more.bridge(d), vuln=vuln, path=path(S, vuln), checklist=checklist(S, vuln, d, ans), nsx=bool(d.get('nsx')), scgtotal=len(SCG), base='8.0' if scg8.on(d) else '9.1', server=d['server'], version=d['version'], build=d['build'], at=d['at'], hosts=len(d['hosts']), read=len(hosts), vms=len(d['vms']), hostver=bv, items=out)
     res['kisa'] = kisa.evaluate(d, S, vuln, ans)
     res.update(summary.build(d, res)); return res
 
@@ -274,4 +282,4 @@ def checklist(S, vuln, d, ans):
         o.append(dict(id='CL-%02d' % no, area=a, t=t, s=s, v=v, ans=q, open=s in ('ask', R) or bool(q)))
     return o
 
-IDS = {'HV-%02d' % i for i in kisa.T} | set(SCG) | {h[1] for h in HOST} | {'RW.old-snapshot', 'RW.clone-delete', 'RW.admin-count', 'RW.vc-backup', 'RW.dfw-default', 'RW.quarantine', 'RW.dfw-exclude', 'RW.malicious-ip', 'RW.idps', 'RW.nsx-syslog'}
+IDS = {'HV-%02d' % i for i in kisa.T} | set(SCG) | scg8.IDS | {h[1] for h in HOST} | {'RW.old-snapshot', 'RW.clone-delete', 'RW.admin-count', 'RW.vc-backup', 'RW.dfw-default', 'RW.quarantine', 'RW.dfw-exclude', 'RW.malicious-ip', 'RW.idps', 'RW.nsx-syslog', 'RW.vcf-backup', 'RW.vcf-certs', 'RW.vcf-time'}

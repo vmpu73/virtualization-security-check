@@ -2,6 +2,7 @@
 """공식 통제 260개를 하나도 빼지 않기 위한 나머지 점검.
 자동으로 읽히면 판정(pass/fail/review), 제품 · 기능이 없으면 na, 장비 밖이나 화면에서만 알 수 있으면 ask(고객 확인), 이번에 수집하지 않았으면 unread."""
 import json, os, re
+import mgmt
 from advisories import tup
 from ko import HOW
 TITLES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'titles.json'), encoding='utf-8'))
@@ -216,6 +217,8 @@ def result(i, d, SCG, vuln, S):
         if k == 'ospf-encryption': x = [t for t in T0 if t.get('ospf')]; f = [t['name'] for t in x if not t['ospfa'] or any(m in (None, 'NONE') for m in t['ospfa'])]; return (N, 'OSPF를 쓰지 않음', []) if not x else (F, '인증 없음', f) if f else (P, '인증 사용', [])
         if k == 'routing-protocols-unused': f = ['%s — BGP가 켜져 있지만 이웃 없음' % t['name'] for t in T0 if (t.get('bgp') or {}).get('enabled') and not t.get('bgpnb')]; return (R, '%d개 확인 필요' % len(f), f) if f else (P, '쓰는 것만 켜짐', [])
         if k in ('dhcp-disable', 't1-dhcp-disable'): x = [t['name'] for t in (T0 if k[0] == 'd' else T1) if t['dhcp']]; return (R, '%d개에서 사용 중' % len(x), x) if x else (P, '사용 안 함', [])
+        if k == 't1-multicast-disable' and not T1: return N, 'Tier-1 게이트웨이 없음', []
+        if k == 'multicast-disable' and not T0: return N, 'Tier-0 게이트웨이 없음', []
         if k == 'multicast-disable' and all(t.get('mcast') is None for t in T0): return miss
         if k == 'multicast-disable': x = [t['name'] for t in T0 if t.get('mcast')]; return (R, '%d개에서 사용 중' % len(x), x) if x else (P, '사용 안 함', [])
         if k in ('t0-ipv6-hop-limit', 't1-ipv6-hop-limit'): x = ['%s — %s' % (a.rsplit('/', 1)[-1], v) for a, v in (n.get('hop') or {}).items() if v is not None and v < 32]; return (F, '32 미만 프로필 %d개' % len(x), x) if x else (P, '모두 32 이상', [])
@@ -238,11 +241,19 @@ def result(i, d, SCG, vuln, S):
             if any(not str(y[key]) for y in z): return U, '값을 읽지 못함', []
             f = [y['name'] for y in z if str(y[key]).lower() not in want]; return (F, '클러스터 %d개 중 %d개 미충족' % (len(z), len(f)), f) if f else (P, '모두 충족', [])
         m = {'encryption-rest':('rest',('true',)),'automatic-rebalance':('rebalance',('true',)),'auto-policy-management':('autopolicy',('false',)),'auto-raid':('autoraid',('true',),True),'managed-disk-claim':('claim',('false',),True),'encryption-transit-esa':('transit',('true',),True),'encryption-transit-osa':('transit',('true',),False),'operations-reserve':('reserve',('true','enforced','enabled'))}
+        if k == 'rekey-interval' and all(str(y['rest']).lower() == 'false' and str(y['transit']).lower() == 'false' for y in x): return N, 'vSAN 암호화를 쓰지 않음', []
+        if k == 'operations-reserve' and all(y['reserve'] == 'Unsupported' for y in x): return N, '이 클러스터 구성에서 지원하지 않음', []
         if k in m: return val(*m[k])
         if 'iscsi' in k and all(y['iscsi'].lower() == 'false' for y in x): return N, 'vSAN iSCSI를 쓰지 않음', []
         if 'file-services' in k and all(y['file'].lower() == 'false' for y in x): return N, 'vSAN 파일 공유를 쓰지 않음', []
         return ask
     if c == 'vcf': return ask
+    g = mgmt.judge(i, d)
+    if g: return g
+    if i == 'operations-9.service-resilience' and d.get('clusters') and 'anti' in d['clusters'][0]:
+        w = [a['vm'] for a in d.get('apps') or [] if re.search(mgmt.KIND['ops'][3], a['product'], re.I)]
+        if len(w) == 1: return N, '노드 1대 구성', []
+        if w: return (P, '노드 %d대 분리 규칙 있음' % len(w), []) if any(len(set(w) & set(z)) > 1 for q in d['clusters'] for z in q['anti']) else (R, '노드 %d대가 같은 호스트에 놓이지 않게 하는 규칙을 찾지 못함' % len(w), w)
     if ap is None: return miss
     det = {'automation':r'(aria|vrealize|vcf) automation|cloud foundation automation','fleet':r'fleet|vcf services|cloud foundation operations','operations':r'(aria|vrealize|vcf|cloud foundation) operations(?! for)|log insight|operations for logs','networks':r'operations for networks|network insight','pnr':r'replication|site recovery|protection and recovery|live recovery','sddc':r'sddc manager','installer':r'installer|cloud builder'}[c]
     return ask if have(det) else (N, '이 환경에 없는 제품', [])

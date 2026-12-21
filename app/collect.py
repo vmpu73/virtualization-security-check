@@ -4,7 +4,7 @@ import concurrent.futures as cf, datetime as dt, os, re, sys, threading
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '../vendor'))
 from pyVim import connect
 from pyVmomi import vim, vmodl
-import extra, net
+import extra, mgmt, net
 from esxcli import EsxCli
 class Stop(Exception): pass
 S = lambda v: '' if v is None else str(v)
@@ -61,7 +61,8 @@ def host(mo, name, vc, pin, ck, reg):
         lockdown=S(T(lambda: ham.lockdownMode)), exceptions=T(lambda: list(ham.QueryLockdownExceptions() or [])), ntp=T(lambda: list(cfg.dateTimeInfo.ntpConfig.server or []), []), fwIncoming=S(T(lambda: not cfg.firewall.defaultPolicy.incomingBlocked)),
         secureBootCap=S(getattr(cap, 'uefiSecureBoot', None)), tpm=S(cap.tpmSupported), acceptance=S(cli('software acceptance get')), requireSecureBoot=S(enc.get('RequireSecureBoot')), encMode=S(enc.get('Mode')), execOnlyTpm=S(enc.get('RequireExecutablesOnlyFromInstalledVIBs')),
         openRulesets=[x['Ruleset'] for x in aip or [] if x.get('AllowedIPAddresses') in ('All', ['All'])], enabledRulesets=[x['Name'] for x in fw or [] if low(x.get('Enabled')) == 'true'],
-        accounts=[x.get('UserID') for x in acc or []] if acc is not None else None, adDomain=S(ad), ghost=ghosts(), procCount=None if proc is None else len(proc), dcuiShell=next((x.get('Shellaccess', '') for x in acc or [] if x.get('UserID') == 'dcui'), ''),
+        accounts=[x.get('UserID') for x in acc or []] if acc is not None else None, adDomain=S(ad), ghost=ghosts(), procCount=None if proc is None else len(proc), ssh8={x['Key'].lower(): S(x.get('Value')) for x in cli('system ssh server config list') or [] if x.get('Key')} if cfg.product.version.startswith('8') else None, sshFips=one('system security fips140 ssh get', 'Enabled') if cfg.product.version.startswith('8') else None,
+        vpxShell=next((S(x.get('Shellaccess', x.get('ShellAccess'))) for x in acc or [] if x.get('UserID') == 'vpxuser'), None), dcuiShell=next((x.get('Shellaccess', '') for x in acc or [] if x.get('UserID') == 'dcui'), ''),
         entropy=['%s=%s' % (x['Name'], x.get('Configured')) for x in cli('system settings kernel list') or [] if x.get('Name') in ('disableHwrng', 'entropySources')], logFilter=one('system syslog config logfilter get', 'LogFilteringEnabled'), logPersistent=one('system syslog config get', 'LocalLogOutputIsPersistent'),
         keyPersist=one('system security keypersistence get', 'Enabled'), hw=T(hw), etcIssue=adv.get('Config.Etc.issue', ''), tls=one('system tls server get', 'Profile'), iscsi=T(iscsi, []),
         dumpFile=one('system coredump file get', 'Active'), dumpNet=low(one('system coredump network get', 'EnabledVMs') or one('system coredump network get', 'Enabled')), dumpPart=one('system coredump partition get', 'Active'),
@@ -104,10 +105,13 @@ def events(em, since):
 def vsan(si, pin, cl):
     """vSAN 클러스터 설정. 읽지 못한 값은 빈 문자열로 남긴다"""
     import vsanapiutils
-    s = vsanapiutils.GetVsanVcMos(si._stub, context=net.ctx(pin))['vsan-cluster-config-system']; o = []
+    from pyVmomi import VmomiSupport as V
+    x = net.Client(si._stub.host.rsplit(':', 1)[0].strip('[]'), pin).raw('/sdk/vsanServiceVersions.xml')[1].decode('utf-8', 'replace')
+    ver = next((V.versionMap['vsan/' + n] for n in re.findall(r'<version>([^<]+)</version>', x) if 'vsan/' + n in V.versionMap), vsanapiutils.VSAN_VMODL_VERSION)      # 장비가 아는 가장 새 형식으로 읽어야 새 설정이 빠지지 않는다
+    s = vsanapiutils.GetVsanVcMos(si._stub, context=net.ctx(pin), version=ver)['vsan-cluster-config-system']; o = []
     for mo, name in cl:
         w = T(lambda: s.VsanClusterGetConfig(mo)); g = lambda *p: S(T(lambda: __import__('functools').reduce(getattr, p, w)))
-        o.append(dict(name=name, esa=g('vsanEsaEnabled'), rest=g('dataEncryptionConfig', 'encryptionEnabled'), transit=g('dataInTransitEncryptionConfig', 'enabled'), rebalance=g('extendedConfig', 'proactiveRebalanceInfo', 'enabled'), reserve=g('extendedConfig', 'capacityReservationInfo', 'vsanOpSpaceEnforcement') or g('extendedConfig', 'capacityReservationInfo', 'hostRebuildEnforcement'),
+        o.append(dict(name=name, esa=g('vsanEsaEnabled'), rest=g('dataEncryptionConfig', 'encryptionEnabled'), transit=g('dataInTransitEncryptionConfig', 'enabled') or ('false' if T(lambda: w.dataInTransitEncryptionConfig) else ''), rebalance=g('extendedConfig', 'proactiveRebalanceInfo', 'enabled'), reserve=g('extendedConfig', 'capacityReservationInfo', 'vsanOpSpaceThreshold'),
             autopolicy=g('datastoreDefaultPolicySelectionConfig', 'enabled'), autoraid=g('vsanEsaConfigInfo', 'autoRAIDConfig', 'assumeAutoManagement'), claim=g('vsanEsaConfigInfo', 'hclDiskClaimEnabled'), iscsi=g('iscsiConfig', 'enabled'), file=g('fileServiceConfig', 'enabled')))
     return o
 def run(e, prog=lambda m: None, stop=lambda: False):
@@ -127,7 +131,7 @@ def run(e, prog=lambda m: None, stop=lambda: False):
     try:
         raw = re.search(r'vmware_soap_session="?([^";]+)', si._stub.cookie)[1]; ck = 'vmware_soap_session="%s"' % raw
         step('가상 머신 목록을 읽는 중')
-        V = retrieve(si, vim.VirtualMachine, ['name', 'config', 'runtime.powerState', 'runtime.faultToleranceState', 'snapshot', 'layoutEx']); reg = set()
+        V = retrieve(si, vim.VirtualMachine, ['name', 'config', 'runtime.powerState', 'runtime.faultToleranceState', 'snapshot', 'layoutEx', 'guest.ipAddress']); reg = set()
         for _, p in V:
             k = p.get('config')
             if k: reg |= {re.sub(r'^\[[^\]]*\] ', '', k.files.vmPathName), re.sub('[ -]', '', k.uuid or '').lower()}
@@ -138,8 +142,8 @@ def run(e, prog=lambda m: None, stop=lambda: False):
             x = vm(n, k, p.get('runtime.powerState')); x['ft'] = S(p.get('runtime.faultToleranceState')); r['vms'].append(x)
             if p.get('snapshot'): r['snaps'] += T(lambda: snaps(n, p['snapshot'], p.get('layoutEx'), now), [])
             q = T(lambda: k.vAppConfig.product[0])
-            if q and q.name: r['apps'].append(dict(vm=n, product=q.name, version=q.version, vendor=q.vendor, power=x['power']))
-        del V
+            if q and q.name: r['apps'].append(dict(vm=n, product=q.name, version=q.version, vendor=q.vendor, power=x['power'], ip=p.get('guest.ipAddress') or ''))
+        NM = {o._moId: p.get('name', '') for o, p in V}; del V
         HS = [(o, p['name']) for o, p in retrieve(si, vim.HostSystem, ['name'])]; done = [0]; lk = threading.Lock()
         def one(z):
             if stop(): return dict(name=z[1], skip='중지')
@@ -164,7 +168,7 @@ def run(e, prog=lambda m: None, stop=lambda: False):
         r['mob'] = O.get('config.vpxd.enableDebugBrowse', '')
         r['snmpRecv'] = [k for k, v in O.items() if re.fullmatch(r'snmp\.receiver\.\d+\.enabled', k) and v.lower() == 'true']
         CL = retrieve(si, vim.ClusterComputeResource, ['name', 'configurationEx', 'summary']); cap1 = lambda v: v[:1].upper() + v[1:]
-        r['clusters'] = [dict(name=p['name'], ha=S(p['configurationEx'].dasConfig.enabled), drs=S(p['configurationEx'].drsConfig.enabled), vsan=S(T(lambda: p['configurationEx'].vsanConfigInfo.enabled) or False), evc=S(p['summary'].currentEVCModeKey), drsLevel=cap1(S(p['configurationEx'].drsConfig.defaultVmBehavior))) for _, p in CL if 'configurationEx' in p]
+        r['clusters'] = [dict(name=p['name'], ha=S(p['configurationEx'].dasConfig.enabled), drs=S(p['configurationEx'].drsConfig.enabled), vsan=S(T(lambda: p['configurationEx'].vsanConfigInfo.enabled) or False), evc=S(p['summary'].currentEVCModeKey), anti=[[NM.get(x._moId, x._moId) for x in q.vm] for q in p['configurationEx'].rule or [] if isinstance(q, vim.cluster.AntiAffinityRuleSpec) and q.enabled], drsLevel=cap1(S(p['configurationEx'].drsConfig.defaultVmBehavior))) for _, p in CL if 'configurationEx' in p]
         OV = [('securityPolicyOverrideAllowed', 'SecurityPolicy'), ('vlanOverrideAllowed', 'Vlan'), ('uplinkTeamingOverrideAllowed', 'UplinkTeaming'), ('shapingOverrideAllowed', 'Shaping'), ('vendorConfigOverrideAllowed', 'VendorConfig'), ('ipfixOverrideAllowed', 'Ipfix'), ('trafficFilterOverrideAllowed', 'TrafficFilter')]
         def pg(p):
             k = p['config']; s = k.defaultPortConfig; m = T(lambda: s.macManagementPolicy); q = m if m is not None else T(lambda: s.securityPolicy); bv = lambda x: S(getattr(x, 'value', x))
@@ -174,10 +178,16 @@ def run(e, prog=lambda m: None, stop=lambda: False):
         r['ext'] = T(lambda: [dict(key=x.key, company=x.company, version=x.version) for x in c.extensionManager.extensionList])
         r['nfs'] = [dict(name=p['name'], type=p['summary'].type, sec=S(T(lambda: p['info'].nas.securityType))) for _, p in retrieve(si, vim.Datastore, ['name', 'summary', 'info']) if 'summary' in p and 'NFS' in p['summary'].type.upper()]
         vs = [(o, p['name']) for o, p in CL if any(x['name'] == p['name'] and x['vsan'] == 'True' for x in r['clusters'])]
-        r['vsan'] = T(lambda: vsan(si, e['pin'], vs)) if vs else []
+        try: r['vsan'] = vsan(si, e['pin'], vs) if vs else []
+        except (net.CertChanged, Stop): raise
+        except Exception as x: r['vsan'] = None; r['vsanerr'] = 'vSAN 설정을 읽지 못했습니다(%s)' % type(x).__name__
         step('vCenter 관리 화면(5480) 설정과 로그인 정책을 읽는 중'); r['rest'] = extra.vcenter(e['vc'], e['pin'], e['user'], e['pw']); r['sso'] = T(lambda: extra.sso(e['vc'], e['user'], e['pw'], e.get('ldappin')), {})
         r['nsxerr'] = ''
         if e.get('nsx'): step('NSX 설정을 읽는 중'); r['nsx'] = extra.nsx(e['nsx'], e['nsxpin'], e['nsxuser'], e['nsxpw']); r['nsxerr'] = r['nsx'].pop('err', '')
         else: r['nsx'] = {}
+        r['mg'] = []
+        for i, m in enumerate(e.get('mg') or []):
+            if stop(): break
+            step('관리 제품을 읽는 중: ' + mgmt.name(m['k'])); r['mg'].append(mgmt.read(m, (e.get('mgpw') or {}).get(str(i), '')))
         return r
     finally: T(lambda: connect.Disconnect(si))

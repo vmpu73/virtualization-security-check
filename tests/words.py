@@ -9,6 +9,7 @@ JS = """()=>{const o={};for(const e of document.querySelectorAll('td,th')){const
 with sync_playwright() as p:
     b = p.chromium.launch(channel='chrome'); c = b.new_page(viewport=dict(width=round(w * 96 / 25.4), height=1000)); c.emulate_media(media='print')
     for lg, t in (('en', i18n.T(i18n.names([d]))), ('ko', None)):
-        h = report.page(r, m); c.set_content(t.html(h) if t else h); q = c.evaluate(JS); n += len(q); print(lg, len(q)); print('\n'.join(q[:40]))
+        for h in (report.page(r, m), report.site([('Production', '', r), ('Seoul VCF mgmt', 'Seoul VCF', r), ('Seoul VCF wld01', 'Seoul VCF', r)], m)):
+            c.set_content(t.html(h) if t else h); q = c.evaluate(JS); n += len(q); print(lg, len(q)); print('\n'.join(q[:40]))
     b.close()
 print('FAIL', n)
