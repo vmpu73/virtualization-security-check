@@ -36,7 +36,7 @@ vSphere와 NSX 환경의 보안 취약점과 설정을 읽기 전용으로 점�
 python tests/demo_server.py 8910
 ```
 
-브라우저에서 http://127.0.0.1:8910 을 열고 `Demo-only-2026!`로 로그인합니다. 이 암호는 예시 화면에서만 사용합니다.
+브라우저에서 http://127.0.0.1:8910 을 열고 아이디 `admin`, 암호 `Demo-only-2026!`로 로그인합니다. 이 암호는 예시 화면에서만 사용합니다. 화면은 영문으로 시작하며 로그인 화면의 언어 목록에서 한국어로 바꿉니다.
 
 ## 구조
 | 경로 | 내용 |
@@ -45,6 +45,7 @@ python tests/demo_server.py 8910
 | `app/collect.py`, `rest.py`, `extra.py`, `esxcli.py` | 읽기 전용 수집 |
 | `app/rules.py`, `more.py`, `advisories.py`, `kisa.py` | 판정 |
 | `app/report.py` | PDF와 Excel |
+| `app/i18n.py`, `app/data/en.json` | 영문 화면과 보고서 |
 | `app/data/` | 점검 기준 원본 |
 | `vendor/` | 수정하지 않은 오픈소스 모듈([라이선스](THIRD-PARTY.txt)) |
 | `deploy/` | OVA 제작 |

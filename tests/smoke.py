@@ -7,11 +7,11 @@ sys.path.insert(0,H+'/../app'); import net
 sv=subprocess.Popen([sys.executable,H+'/../app/server.py'],env=dict(os.environ,SC_DATA=T+'/d',SC_PORT=str(PORT),SC_CERT=T+'/c',SC_KEY=T+'/k')); time.sleep(1.5)
 ck=''
 def rq(m,p,b=None,h=None,raw=False):
-    c=http.client.HTTPSConnection('127.0.0.1',PORT,context=net.ctx(),timeout=200); hh={'X-Scan':'1','Cookie':ck}; hh.update(h or {}); c.request(m,p,None if b is None else json.dumps(b),hh); r=c.getresponse(); d=r.read()
+    c=http.client.HTTPSConnection('127.0.0.1',PORT,context=net.ctx(),timeout=200); hh={'X-Scan':'1','Cookie':'lang=ko; '+ck}; hh.update(h or {}); c.request(m,p,None if b is None else json.dumps(b),hh); r=c.getresponse(); d=r.read()
     return r.status,(d if raw else (json.loads(d) if d[:1] in b'{[' else d)),r
 try:
     PW='Test-1234-abc'
-    s,d,r=rq('GET','/'); ok('첫 화면',s==200 and b'app.js' in d); ok('보안 헤더',all(r.getheader(x) for x in('Content-Security-Policy','X-Frame-Options','Strict-Transport-Security')))
+    s,d,r=rq('GET','/'); ok('첫 화면',s==200 and b'app.js' in d); en=rq('GET','/app.js',h={'Cookie':'x=1'})[1]; ko=rq('GET','/app.js')[1]; ok('기본 언어 영문',b'Remediation plan' in en and '조치 계획'.encode() not in en and '조치 계획'.encode() in ko); ok('보안 헤더',all(r.getheader(x) for x in('Content-Security-Policy','X-Frame-Options','Strict-Transport-Security')))
     ok('설정 전 상태',rq('GET','/api/me')[1]['setup']); ok('로그인 전 차단',rq('GET','/api/envs')[0]==401 and rq('POST','/api/env',{})[0]==401)
     ok('약한 암호 거부',rq('POST','/api/setup',{'pw':'short'})[0]==400)
     s,d,r=rq('POST','/api/setup',{'pw':PW}); ck=r.getheader('Set-Cookie').split(';')[0]; ok('암호 설정과 쿠키 속성',s==200 and all(x in r.getheader('Set-Cookie') for x in('HttpOnly','Secure','SameSite=Strict')))
@@ -34,7 +34,8 @@ try:
     ok('감사 기록 조회',any('환경 저장' in x[2] for x in rq('GET','/api/audit')[1])); z=ck; ck=''; ok('로그인 없이 조회 거부',all(rq('GET',p)[0]==401 for p in('/api/audit','/api/history/'+k,'/api/result/'+k,'/api/job/'+k))); ck=z
     ok('삭제',rq('POST','/api/delete/'+k,{})[0]==200 and not [f for f in os.listdir(T+'/d') if f.startswith(k)])
     s,_,_=rq('POST','/api/password',dict(old=PW,pw=PW+'x')); ok('암호 변경 뒤 로그아웃',s==200 and rq('GET','/api/envs')[0]==401)
-    w=[rq('POST','/api/login',{'pw':'bad'})[0] for _ in range(6)]; ok('5회 실패 잠금',w==[401]*5+[429],w)
+    ok('없는 아이디 거부',rq('POST','/api/login',{'id':'root','pw':PW+'x'})[0]==401 and rq('POST','/api/login',{'pw':PW+'x'})[0]==401); s,_,r=rq('POST','/api/login',{'id':'Admin','pw':PW+'x'}); ok('아이디와 암호로 로그인',s==200)
+    w=[rq('POST','/api/login',{'id':'admin','pw':'bad'})[0] for _ in range(6)]; ok('5회 실패 잠금',w==[401]*5+[429],w)
     a=open(T+'/d/audit.log').read(); ok('감사 기록',all(x in a for x in('환경 저장','점검 시작','로그인 실패','암호 변경')))
 finally: sv.terminate(); shutil.rmtree(T,ignore_errors=True)
 print('PASS %d FAIL %d'%tuple(n)); sys.exit(n[1]>0)

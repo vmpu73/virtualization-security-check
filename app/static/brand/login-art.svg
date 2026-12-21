@@ -1,9 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" preserveAspectRatio="xMidYMid meet" role="img" aria-label="점검 결과를 보여 주는 모니터와 점검 대상">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="150 190 910 530" preserveAspectRatio="xMidYMid meet" role="img" aria-label="점검 결과를 보여 주는 모니터와 점검 대상">
 <defs><linearGradient id="b" x1="0" y1="60" x2="0" y2="840" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".45" stop-color="#fff" stop-opacity=".035"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <linearGradient id="g" x1="200" y1="0" x2="1000" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5b8fd0" stop-opacity="0"/><stop offset=".3" stop-color="#5b8fd0" stop-opacity=".8"/><stop offset=".7" stop-color="#8fb4e3" stop-opacity=".8"/><stop offset="1" stop-color="#8fb4e3" stop-opacity="0"/></linearGradient>
 <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3f7fc"/><stop offset="1" stop-color="#e3ecf7"/></linearGradient>
 <linearGradient id="h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5aa9e6"/><stop offset="1" stop-color="#2454a4"/></linearGradient></defs>
-<rect width="1200" height="900" fill="#1e282e"/><path d="M660 0H880L350 900H130Z" fill="url(#b)"/>
+
 <path d="M200 700H1000" stroke="url(#g)" stroke-width="1.500"/><ellipse cx="600" cy="700" rx="170" ry="6" fill="#11181c" opacity=".55"/>
 <g fill="none" stroke="#5b8fd0" stroke-opacity=".6" stroke-width="1.400" stroke-dasharray="2 7" stroke-linecap="round"><path d="M254 330H350"/><path d="M254 470H350"/><path d="M254 610H350"/><path d="M850 390H946"/><path d="M850 540H946"/></g>
 <path d="M582 612h36l8 72h-52Z" fill="#17306a"/><rect x="520" y="682" width="160" height="13" rx="6" fill="#1f3a78"/><rect x="520" y="682" width="160" height="4" rx="2" fill="#2c4d94"/>

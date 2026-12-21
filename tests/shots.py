@@ -1,14 +1,15 @@
-"""예시 서버 화면을 모두 열어 캡처하고 오류 · 가로 넘침을 검사한다. 사용: python tests/shots.py 출력폴더 [dark|light] [너비]"""
+"""예시 서버 화면을 모두 열어 캡처하고 오류 · 가로 넘침을 검사한다. 사용: python tests/shots.py 출력폴더 [dark|light] [너비] [en|ko]"""
 import sys
 from playwright.sync_api import sync_playwright
-out, th, w = sys.argv[1], (sys.argv[2:] + ['dark'])[0], int((sys.argv[3:] + ['1440'])[0]); bad = []
+out, th, w = sys.argv[1], (sys.argv[2:] + ['dark'])[0], int((sys.argv[3:] + ['1440'])[0]); bad = []; lg = (sys.argv[4:] + ['en'])[0]
 with sync_playwright() as p:
-    b = p.chromium.launch(channel='chrome'); c = b.new_context(viewport=dict(width=w, height=900), device_scale_factor=1.5 if w > 1200 else 1, locale='ko-KR'); g = c.new_page()
+    b = p.chromium.launch(channel='chrome'); c = b.new_context(viewport=dict(width=w, height=900), device_scale_factor=1.5 if w > 1200 else 1, locale='ko-KR'); c.add_cookies([dict(name='lang', value=lg, url='http://127.0.0.1:8910')]); g = c.new_page()
     g.on('pageerror', lambda e: bad.append('오류 ' + str(e))); g.on('console', lambda m: bad.append('콘솔 ' + m.text) if m.type == 'error' and '401' not in m.text else None)
     g.goto('http://127.0.0.1:8910/'); g.evaluate("t=>localStorage.setItem('theme',t)", th); g.reload(); g.wait_for_selector('#l1'); g.wait_for_timeout(400); g.screenshot(path=out + '/login.png')
-    g.fill('#l1', 'Demo-only-2026!'); g.click('#lf .bt'); g.wait_for_selector('.kc')
+    g.fill('#l0', 'admin'); g.fill('#l1', 'Demo-only-2026!'); g.click('#lf .bt'); g.wait_for_selector('.kc')
     def shot(n, full=True):
         g.wait_for_timeout(250); o = g.evaluate("()=>[document.documentElement.scrollWidth-innerWidth,document.body.innerText.match(/undefined|NaN|\\[object/g)]")
+        if lg == 'en' and g.evaluate("()=>/[가-힣]/.test(document.getElementById('app').innerText.replace(/한국어|운영 환경\\(예시\\)/g,''))"): bad.append(n + ' 한글 남음')
         if o[0] > 0 or o[1]: bad.append('%s %s' % (n, o))
         cl = g.evaluate("()=>[...document.querySelectorAll('#body *,#dr *')].filter(e=>e.children.length==0&&e.offsetWidth&&e.scrollWidth>e.clientWidth+2&&getComputedStyle(e).overflow!='visible').map(e=>e.className+':'+e.textContent.slice(0,30)).slice(0,5)")
         if cl: bad.append(n + ' 잘림 ' + str(cl))

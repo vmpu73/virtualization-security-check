@@ -5,7 +5,7 @@ from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from http.cookies import SimpleCookie
 from urllib.parse import quote
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path[:0] = [HERE, os.path.join(HERE, '../vendor')]
-import collect, net, report, rules, summary
+import collect, i18n, net, report, rules, summary
 DATA = os.environ.get('SC_DATA') or os.path.join(HERE, '../var'); os.makedirs(DATA, mode=0o700, exist_ok=True)
 CERT, KEY = os.environ.get('SC_CERT'), os.environ.get('SC_KEY'); BIND, PORT = os.environ.get('SC_BIND', '127.0.0.1'), int(os.environ.get('SC_PORT', '8900'))
 IDLE, LIFE = 30 * 60, 12 * 3600; LK = threading.RLock(); JOB = {}; SES = {}; BAD = {}; CACHE = {}
@@ -37,6 +37,14 @@ def result(k):
         c = CACHE.get(k)
         if not c or c[0] != s: c = CACHE[k] = (s, rules.evaluate(rd(k + '.json'), rd(k + '-answers.json', {})))
         return c[1]
+def result_en(k, r):      # 판정 결과를 영문으로 바꾼 사본. 장비 이름과 사용자가 적은 글은 그대로 둔다
+    with LK: c = CACHE.get(k + ':en')
+    if c and c[0] is r: return c[1]
+    x = tr_of(k, r).walk(r, ('ans', 'form')); 
+    with LK: CACHE[k + ':en'] = (r, x)
+    return x
+def tr_of(k, r, *more):
+    a = rd(k + '-answers.json', {}); return i18n.T(i18n.names([rd(k + '.json'), envs().get(k), a.get('_report'), [v.get('note') for v in a.values()], *more]))
 STEPS = ('vCenter에 접속', '가상 머신 목록', 'ESX 호스트', '권한과 이벤트', 'vCenter 설정', 'vCenter 관리 화면(5480)', 'NSX 설정')
 def snap(r):      # 점검 이력 한 건: 항목마다 결과만 남긴다(장비 값과 대상 이름은 남기지 않는다)
     return dict(at=r['at'], version=r['version'], build=r['build'], hosts=r['hosts'], vms=r['vms'], cnt=r['cnt'], vcnt=r['vcnt'], kcnt=r['kcnt'],
@@ -70,14 +78,17 @@ class H(BaseHTTPRequestHandler):
     timeout = 60; server_version = 'SecurityCheck'; sys_version = ''
     def log_message(self, *a): pass
     def send(self, code, body, ct='application/json; charset=utf-8', extra=()):
+        if code >= 400 and isinstance(body, dict) and body.get('msg') and self.en(): body = dict(body, msg=i18n.tr(body['msg'], False))
         b = body if isinstance(body, bytes) else json.dumps(body, ensure_ascii=False).encode(); self.send_response(code)
         if len(b) > 2000 and 'gzip' in self.headers.get('Accept-Encoding', ''): b = gzip.compress(b, 4); self.send_header('Content-Encoding', 'gzip')
         for k, v in (('Content-Type', ct), ('Cache-Control', 'no-store'), ('X-Content-Type-Options', 'nosniff'), ('X-Frame-Options', 'DENY'), ('Referrer-Policy', 'no-referrer'),
                      ('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'none'; base-uri 'none'; frame-ancestors 'none'"), *([('Strict-Transport-Security', 'max-age=31536000')] if CERT else []), *extra, ('Content-Length', str(len(b)))): self.send_header(k, v)
         self.end_headers(); self.wfile.write(b)
-    def sid(self):
-        try: c = SimpleCookie(self.headers.get('Cookie', '')).get('sc'); return c and c.value
+    def ck(self, n):
+        try: c = SimpleCookie(self.headers.get('Cookie', '')).get(n); return c and c.value
         except Exception: return None
+    def sid(self): return self.ck('sc')
+    def en(self): return self.ck('lang') != 'ko'
     def user(self, touch=True):
         with LK:
             i = self.sid(); s = SES.get(i); t = time.time()
@@ -87,23 +98,25 @@ class H(BaseHTTPRequestHandler):
     def cookie(self, v, age): return ('Set-Cookie', 'sc=%s; Path=/; HttpOnly; SameSite=Strict; Max-Age=%d%s' % (v, age, '; Secure' if CERT else ''))
     def do_GET(self):
         p = self.path.split('?')[0]
-        if p in ('/', '/index.html'): return self.send(200, open(os.path.join(HERE, 'index.html'), 'rb').read(), 'text/html; charset=utf-8')
+        if p in ('/', '/index.html'): 
+            t = open(os.path.join(HERE, 'index.html'), encoding='utf-8').read(); return self.send(200, (i18n.source(t).replace('lang="ko"', 'lang="en"') if self.en() else t).encode(), 'text/html; charset=utf-8')
+        if p == '/app.js' and self.en(): return self.send(200, i18n.source(open(STATIC[p][0], encoding='utf-8').read()).encode(), STATIC[p][1])
         if p in STATIC: return self.send(200, open(STATIC[p][0], 'rb').read(), STATIC[p][1])
         if p == '/oss':
             f = os.path.join(HERE, '../THIRD-PARTY.txt'); return self.send(200, open(f, 'rb').read() if os.path.exists(f) else b'', 'text/plain; charset=utf-8')
-        if p == '/api/me': return self.send(200, dict(ok=bool(self.user()), setup=rd('auth.json') is None, ver=summary.VERSION))
+        if p == '/api/me': return self.send(200, dict(ok=bool(self.user()), setup=rd('auth.json') is None, ver=summary.VERSION, n=[rules.advisories.DB['n'], len(rules.SCG), 25]))
         if not self.user(touch=not p.startswith('/api/job/')): return self.send(401, {})
         if p == '/api/envs': return self.send(200, [dict(key=k, **{x: v.get(x, '') for x in ('name', 'vc', 'user', 'nsx', 'nsxuser')}, done=os.path.exists(fp(k + '.json')), at=(rd(k + '-history.json', []) or [{}])[-1].get('at', '')) for k, v in sorted(envs().items(), key=lambda z: z[1]['name'])])
         if p == '/api/audit':
             try: L = open(fp('audit.log'), encoding='utf-8').read().splitlines()[-500:]
             except FileNotFoundError: L = []
-            return self.send(200, [x.split('\t', 2) for x in reversed(L)])
+            L = [x.split('\t', 2) for x in reversed(L)]; return self.send(200, [[i18n.tr(y, False) if j else y for j, y in enumerate(x)] for x in L] if self.en() else L)
         k = p.rsplit('/', 1)[-1]
         if k not in envs(): return self.send(404, {})
         if p.startswith('/api/history/'): return self.send(200, rd(k + '-history.json', []))
-        if p.startswith('/api/job/'): j = JOB.get(k, {}); return self.send(200, dict(run=bool(j.get('run')), msg=j.get('msg', ''), warn=j.get('warn', ''), no=j.get('no', 0), steps=STEPS if envs()[k].get('nsx') else STEPS[:-1]))
+        if p.startswith('/api/job/'): j = JOB.get(k, {}); f = i18n.tr if self.en() else str; return self.send(200, dict(run=bool(j.get('run')), msg=f(j.get('msg', '')), warn=f(j.get('warn', '')), no=j.get('no', 0), steps=[f(x) for x in (STEPS if envs()[k].get('nsx') else STEPS[:-1])]))
         if p.startswith('/api/result/'):
-            r = result(k); return self.send(200, dict(r, form=rd(k + '-answers.json', {}).get('_report', {}))) if r else self.send(404, {})
+            r = result(k); return self.send(200, dict(result_en(k, r) if self.en() else r, form=rd(k + '-answers.json', {}).get('_report', {}))) if r else self.send(404, {})
         self.send(404, {})
     def do_POST(self):
         try: n = int(self.headers.get('Content-Length') or 0)
@@ -121,7 +134,7 @@ class H(BaseHTTPRequestHandler):
     def post(self, p, q):
         S = lambda k, m=200: str(q.get(k) or '').strip()[:m]; ip = self.client_address[0]
         if p in ('/api/login', '/api/setup'):
-            pw = str(q.get('pw') or '')[:300]
+            pw = str(q.get('pw') or '')[:300]; known = p == '/api/setup' or S('id').lower() == 'admin'
             if p == '/api/setup':      # 암호가 아직 없는 처음 한 번만
                 with LK:
                     if rd('auth.json') is not None: return self.send(403, {'msg': '이미 설정되었습니다.'})
@@ -130,9 +143,9 @@ class H(BaseHTTPRequestHandler):
                 log('admin@' + ip, '관리자 암호 설정')
             with LK: c, t = BAD.get(ip, (0, 0))
             if c >= 5 and time.time() - t < 600: return self.send(429, {'msg': '로그인에 5번 실패했습니다. 10분 뒤에 다시 시도하십시오.'})
-            if not checkpw(pw):
+            if not (checkpw(pw) and known):      # 아이디가 틀려도 암호를 계산해 응답 시간이 같게 한다
                 with LK: BAD[ip] = ((c if time.time() - t < 600 else 0) + 1, time.time())
-                log('admin@' + ip, '로그인 실패'); return self.send(401, {'msg': '암호가 맞지 않습니다.'})
+                log(('admin@' if known else '알 수 없는 아이디@') + ip, '로그인 실패'); return self.send(401, {'msg': '아이디 또는 암호가 맞지 않습니다.'})
             i = secrets.token_urlsafe(32)
             with LK: BAD.pop(ip, None); SES[i] = dict(at=time.time(), born=time.time())
             log('admin@' + ip, '로그인'); return self.send(200, {}, extra=[self.cookie(i, LIFE)])
@@ -201,14 +214,15 @@ class H(BaseHTTPRequestHandler):
                 if st or note: z[i] = dict(s=st, note=note)
                 else: z.pop(i, None)
                 wr(k + '-answers.json', z)
-            r = result(k); return self.send(200, r) if r else self.send(404, {})
+            r = result(k); return self.send(200, result_en(k, r) if self.en() else r) if r else self.send(404, {})
         if p.startswith('/api/report/'):
             r = result(k); kind = S('kind')
             if not r or kind not in ('pdf', 'xlsx'): raise Bad('점검 결과가 없습니다.')
             m = {x: S(x, 80) for x in ('customer', 'target', 'org', 'date')}
             if not all(m.values()): raise Bad('빈 칸을 모두 채워 주십시오.')
             with LK: z = rd(k + '-answers.json', {}); z['_report'] = m; wr(k + '-answers.json', z)
-            b = report.pdf(r, m) if kind == 'pdf' else report.xlsx(r, m); name = re.sub(r'[\\/:*?"<>|\s]+', '-', 'VMware-가상화-보안점검-%s-%s-%s.%s' % ('보고서' if kind == 'pdf' else '조치목록', m['customer'], m['date'], kind))
+            en = (S('lang') or ('en' if self.en() else 'ko')) != 'ko'; t = tr_of(k, r) if en else None
+            b = report.pdf(r, m, t) if kind == 'pdf' else report.xlsx(r, m, t); name = re.sub(r'[\\/:*?"<>|\s]+', '-', ('VMware-Security-Assessment-%s-%s-%s.%s' if en else 'VMware-가상화-보안점검-%s-%s-%s.%s') % ((('Report', 'Action-List') if en else ('보고서', '조치목록'))[kind != 'pdf'], m['customer'], m['date'], kind))
             log(who, '보고서 다운로드: %s, %s' % (a[k]['name'], kind)); return self.send(200, b, 'application/octet-stream', [('X-Name', quote(name))])
         self.send(404, {})
 class Server(ThreadingHTTPServer):

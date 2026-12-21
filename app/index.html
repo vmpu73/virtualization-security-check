@@ -25,17 +25,21 @@
 </div>
 <div class="login" id="login" hidden>
   <div class="lp">
-    <div class="br"><img src="/static/brand/mark.svg" alt="">가상화 보안점검</div>
+    <div class="br"><img src="/static/brand/mark.svg" alt="">가상화 보안점검<select id="lang" aria-label="화면 언어 선택"><option value="en">English</option><option value="ko">한국어</option></select></div>
     <form id="lf">
       <h1>VMware 가상화<br>보안점검</h1><p id="lp"></p>
-      <input type="text" name="username" value="admin" autocomplete="username" hidden>
-      <label for="l1">관리자 암호</label><input id="l1" type="password" autocomplete="current-password" required>
+      <label for="l0">아이디</label><input id="l0" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" required>
+      <label for="l1">암호</label><input id="l1" type="password" autocomplete="current-password" required>
       <div id="l2w" hidden><label for="l2">암호 확인</label><input id="l2" type="password" autocomplete="new-password"></div>
       <button class="bt">로그인</button><div class="err" id="le" role="alert"></div>
     </form>
     <p class="nt">점검 대상 장비의 설정을 읽기만 하며 변경하지 않습니다.<br>허가된 사용자만 사용할 수 있습니다. <span id="ver"></span></p>
   </div>
-  <div class="la" role="img" aria-label="점검 결과를 보여 주는 모니터 그림"></div>
+  <div class="la">
+    <div class="lt"><h2>설정을 바꾸지 않는 보안점검</h2><p>vCenter, ESX, 가상 머신, NSX의 버전과 설정을 읽어 알려진 취약점과 공식 보안 기준에 비교합니다. 결과는 조치 순서와 함께 보고서로 만듭니다.</p></div>
+    <div class="lg0" role="img" aria-label="점검 결과를 보여 주는 모니터 그림"></div>
+    <ul class="lf4" id="lf4"></ul>
+  </div>
 </div>
 <dialog id="dg" aria-labelledby="dt"></dialog>
 <div class="pop" id="pop" hidden></div>
