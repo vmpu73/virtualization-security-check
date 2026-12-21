@@ -19,13 +19,14 @@ python tests/shots.py 출력폴더 light     # 전체 화면 캡처와 오류 �
 python tools/figs.py
 python tools/build_basis.py              # 점검 기준서의 표를 기준 데이터에서 생성
 python tools/build_docs.py               # dist/docs/에 PDF와 Word 생성
+python tools/build_samples.py            # dist/sample/에 예시 보고서와 조치 목록 생성
 ```
 
 ## 4. OVA
-1. Ubuntu 24.04 VM에 저장소를 복사하고 root로 `deploy/install.sh`를 실행합니다.
-2. 웹 화면과 PDF 보고서를 확인합니다.
-3. `deploy/seal.sh`를 실행합니다. 빌드 계정과 로그를 지우고 VM을 종료합니다.
-4. OVF로 내보낸 뒤 `python deploy/ovf_props.py <폴더> <결과.ova> <버전>`을 실행합니다.
+1. Ubuntu 24.04를 최소 설치한 빌드 VM을 준비합니다. SSH 키로 접속하고 sudo를 암호 없이 실행할 수 있어야 합니다. 스냅샷은 두지 않습니다.
+2. `BUILD_SSH`, `OUT`을 지정하고 `./deploy/build_ova.sh prepare`를 실행합니다. 설치와 시험을 마치고 어플라이언스에서 만든 PDF 보고서를 출력 폴더로 가져옵니다.
+3. 가져온 `appliance-report.pdf`의 글꼴과 표를 확인합니다.
+4. `BUILD_VM`과 govc 접속 정보를 지정하고 `./deploy/build_ova.sh export`를 실행합니다. 빌드 계정과 로그를 지우고 VM을 종료한 뒤 OVA와 .sha256을 만듭니다. 이 뒤로 빌드 VM에는 로그인할 수 없습니다.
 5. 새 VM으로 배포해 최초 접속, 점검, 보고서까지 확인합니다.
 6. OVA와 .sha256, `dist/docs/`의 문서를 릴리스에 첨부합니다.
 

@@ -1,6 +1,6 @@
 #!/bin/bash
 # 내보내기 직전 빌드 VM에서 root로 실행한다. 빌드 계정, 키, 주소, 로그를 지우고 끈다. 이 뒤로는 로그인할 수 없다.
-set -ux
+set -ux; rm -f /root/seal.sh
 touch /etc/cloud/cloud-init.disabled; rm -f /etc/netplan/*.yaml /etc/ssh/sshd_config.d/* /etc/sudoers.d/90-* /etc/ssh/ssh_host_*
 printf 'PermitRootLogin no\nPasswordAuthentication yes\nKbdInteractiveAuthentication no\nMaxAuthTries 3\nLoginGraceTime 30\nMaxStartups 10:30:60\n' > /etc/ssh/sshd_config.d/10-vmsec.conf
 passwd -l root; passwd -l secadmin; rm -rf /root/.ssh /root/.cache /home/ubuntu /var/lib/cloud/* /etc/vmsec /var/lib/vmsec-firstboot /var/lib/vmsec /var/cache/vmsec
