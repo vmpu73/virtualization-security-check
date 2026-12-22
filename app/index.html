@@ -14,6 +14,7 @@
     <button class="envb" id="envb" aria-haspopup="true" aria-label="점검 환경 선택"></button>
     <div class="sp"></div>
     <div class="act"><span id="stat" role="status"></span><button class="bt" id="go"></button></div>
+    <button class="ib" id="ask" title="보안 권고와 점검 결과에 대해 질문합니다"></button>
     <button class="ib" id="theme" aria-label="밝은 화면과 어두운 화면 전환"></button>
     <button class="ib" id="me" aria-haspopup="true"></button>
   </header>
@@ -21,7 +22,9 @@
     <nav class="side" id="nav" aria-label="화면"></nav>
     <main id="body"></main>
   </div>
-  <aside class="dr" id="dr" aria-label="상세" hidden></aside>
+  <aside class="dr" id="dr" role="dialog" tabindex="-1" aria-label="상세" hidden></aside>
+  <aside class="dr asw" id="as" aria-label="Assistant" hidden></aside>
+  <div id="asp" hidden></div>
 </div>
 <div class="login" id="login" hidden>
   <div class="lp">
@@ -31,8 +34,10 @@
       <label for="l0">아이디</label><input id="l0" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" required>
       <label for="l1">암호</label><input id="l1" type="password" autocomplete="current-password" required>
       <div id="l2w" hidden><label for="l2">암호 확인</label><input id="l2" type="password" autocomplete="new-password"></div>
+      <div id="l3w" hidden><label for="l3">인증 코드</label><input id="l3" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="123456"></div>
       <button class="bt">로그인</button><div class="err" id="le" role="alert"></div>
     </form>
+    <form id="nf" hidden></form>
     <p class="nt">점검 대상 장비의 설정을 읽기만 하며 변경하지 않습니다.<br>허가된 사용자만 사용할 수 있습니다. <span id="ver"></span></p>
   </div>
   <div class="la">
@@ -44,6 +49,8 @@
 <dialog id="dg" aria-labelledby="dt"></dialog>
 <div class="pop" id="pop" hidden></div>
 <div class="toast" id="toast" role="status" hidden></div>
+<button class="topb" id="topb" data-top title="맨 위로" aria-label="맨 위로" hidden><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 10l5-5 5 5"/></svg></button>
+<script src="/static/qr.js"></script>
 <script src="/app.js"></script>
 </body>
 </html>

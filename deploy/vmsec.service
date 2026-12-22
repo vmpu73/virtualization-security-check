@@ -6,7 +6,7 @@ Requires=vmsec-firstboot.service
 [Service]
 User=vmsec
 Group=vmsec
-Environment=SC_DATA=/var/lib/vmsec SC_BIND=0.0.0.0 SC_PORT=443 SC_CERT=/etc/vmsec/tls.crt SC_KEY=/etc/vmsec/tls.key XDG_CACHE_HOME=/var/cache/vmsec PYTHONDONTWRITEBYTECODE=1
+Environment=SC_DATA=/var/lib/vmsec SC_MODELS=/var/lib/vmsec-models SC_BIND=0.0.0.0 SC_PORT=443 SC_CERT=/etc/vmsec/tls.crt SC_KEY=/etc/vmsec/tls.key XDG_CACHE_HOME=/var/cache/vmsec PYTHONDONTWRITEBYTECODE=1
 ExecStart=/usr/bin/python3 /opt/vmsec/app/server.py
 Restart=on-failure
 RestartSec=3
@@ -14,6 +14,7 @@ UMask=0077
 StateDirectory=vmsec
 StateDirectoryMode=0700
 CacheDirectory=vmsec
+ReadWritePaths=-/var/lib/vmsec-models
 AmbientCapabilities=CAP_NET_BIND_SERVICE
 CapabilityBoundingSet=CAP_NET_BIND_SERVICE
 NoNewPrivileges=yes

@@ -50,7 +50,25 @@ Open https://appliance-address in a browser.
 
 Expected result: the Get started page appears if no environment is registered, or the Overview page appears if results exist. After five failed attempts, you cannot log in for the time shown on the page.
 
-### 2-2. Change the administrator password
+### 2-2. Set up two-step verification
+Every account logs in with a password and a 6-digit code from an authenticator app on a phone. The setup page appears at the first login, and no other page can be used until setup is complete.
+
+1. Prepare an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, or similar).
+2. Scan the QR code with the app. If the app cannot scan, enter the key under the QR code manually. Type: time based, 6 digits, 30 seconds.
+3. Enter the 6-digit code the app shows and click **Register**.
+
+![Set up two-step verification](img/m-en/2fa-mfa-enroll.png)
+
+Expected result: the Get started page or the Overview page appears. From the next login, the tool asks for the verification code after the password.
+
+![Enter the verification code](img/m-en/2fa-login-code.png)
+
+Cautions:
+- If the code is rejected, check that the phone sets its time automatically. The appliance time must also be synchronized by NTP.
+- A code can be used only once. Wait for the next code and enter it.
+- When you change phones, open the account menu in the upper right corner, select **Register two-step verification again**, enter the current code, and register the new key.
+
+### 2-3. Change the administrator password
 Change the password after the first login. The password entered at deployment can remain in the VM properties in vCenter.
 
 1. Click **admin** in the upper right corner and select **Change password**.
@@ -66,6 +84,43 @@ In the Change password dialog:
 ![Change password](img/m-en/pw.png)
 
 Expected result: all sessions are logged out and the login page appears. Log in with the new password.
+
+### 2-4. Add a local user
+The only built-in account is the administrator `admin`. Add local users only when several people share the assessment work. An added user has the Assessor role: the user can register environments, run assessments, and create reports, but cannot manage users.
+
+1. Log in as `admin` and select **Users** in the left menu.
+2. Click **Add user**.
+3. Enter an ID and an initial password, and click **Add**. An ID starts with a lowercase letter and has 3 to 32 characters.
+4. Hand the ID and the initial password to the user.
+
+![Add user](img/m-en/2fa-user-add.png)
+
+Expected result: the new user appears in the list as "Password change pending" and "Not registered". At the first login the user changes the password and sets up two-step verification.
+
+![Users](img/m-en/2fa-users-2.png)
+
+Use the buttons in the user list as follows.
+
+| Button | When to use | Result |
+|---|---|---|
+| Reset password | The user forgot the password | You set a new password, and the user changes it at the next login. |
+| Reset two-step verification | The user lost or changed the phone | The registration is cleared, and the user registers again at the next login. |
+| Disabled | Block the account for a while | The user cannot log in, and open sessions end. |
+| Delete | The account is no longer needed | The account is deleted. Audit records are kept. |
+
+### 2-5. If the administrator loses the phone
+Reset two-step verification of the `admin` account from the appliance console.
+
+1. Open the console of the appliance VM in vCenter and log in with the console account `secadmin`.
+2. Run the following command.
+
+```
+sudo vmsec-reset-2fa
+```
+
+3. Log in from the browser with `admin` and the password, and set up two-step verification again.
+
+Expected result: the console shows "Two-step verification was reset for admin." and the reset is written to the audit log.
 
 ## 3. Register an environment
 Use this section for vSphere environments without SDDC Manager. For VCF, use section 4.
@@ -94,6 +149,10 @@ To add more environments, use the same buttons in the upper right corner of the 
 | NSX address | The NSX Manager cluster VIP is recommended | NSX items are not assessed |
 | NSX account | An account with the Auditor role | Required if an NSX address is entered |
 | Management products | Product type, address, and account | Advisories are matched by the version recorded in vCenter at deployment, and settings are shown as Customer check |
+
+You can register SDDC Manager, VCF Operations, Operations for Logs, Operations for Networks, vSphere Replication, Site Recovery Manager, and Avi Load Balancer as management products. For Avi Load Balancer, enter the Controller address (the cluster VIP is recommended) and an administrator account. The version is matched against advisories, and six items are evaluated: scheduled backup, remote logging, time servers, API basic authentication, encryption of the management interface, and account lockout.
+
+![Add Avi Load Balancer as a management product](img/m-en/env-avi.png)
 
 This page never asks for passwords. You enter them only when you run an assessment.
 
@@ -233,12 +292,28 @@ This is the Korean government baseline for critical infrastructure. Some recomme
 
 ![By asset](img/m-en/asset.png)
 
+### 6-7. Common functions
+These functions work the same way on every result screen.
+
+| Function | How to use |
+|---|---|
+| Download a table | Click **CSV** at the upper right of a table to save the rows shown on the screen as a CSV file. The file keeps the current search and result filter, and the first column contains the item ID |
+| Row count and Clear filters | The number of rows shown appears to the right of the search box. Click **Clear filters** to remove all conditions |
+| Fixed table header | The column names stay at the top of the screen while you scroll a long table. The arrow button at the lower right returns to the top |
+| Detail panel size | Drag the left edge of the detail panel to change its width. Double-click the edge for the default width. The wide view button expands the panel to the full content width |
+| Move between details | Use the previous and next buttons or the left and right arrow keys to open the adjacent item in the list. The position in the list is shown next to the buttons |
+| Download the detail | The download button in the detail panel saves the content as a text file. The target list is saved as CSV |
+| Download a figure | Click **PNG** on a figure in Security enhancement proposal or Assessment history to save it as an image |
+| Share by address | The address contains the search conditions and the open detail item. Send the address to open the same view. The browser Back button closes the detail panel first |
+| Reload | The search conditions, sort order, open detail panel, and Assistant conversation are kept after a reload |
+
 ## 7. Customer check
 These items are procedures that cannot be read from a device, or settings that depend on how they are used. Answer them together with the customer.
 
 1. Click **Unanswered** to show only the remaining items. Use the category list to show one product.
 2. Select an answer. It is saved immediately and reflected in the results, rates, and reports.
 3. Enter the evidence, owner, and planned date in the notes.
+4. To send the questions to the customer, save a CSV file with **Download questions**. When the customer returns the file with the last two columns (Answer, Notes) filled in, save all answers at once with **Upload answers**. The Answer column takes Passed, Failed, Not applicable, or Undecided. Do not change the ID in the first column.
 
 ![Customer check](img/m-en/ask.png)
 
@@ -253,10 +328,23 @@ These items are procedures that cannot be read from a device, or settings that d
 ### 8-1. Environment report
 1. Enter the customer, target, author, and report date.
 2. Select the report language. It can differ from the display language.
-3. Click **Create** for the PDF report.
-4. Click **Create** for the Excel action list.
+3. Select the report style and check the cover preview on the right.
+4. Click **Create** for the PDF report.
+5. Click **Create** for the Excel action list.
 
 ![Create a report](img/m-en/report.png)
+
+The report style changes the cover and the colors of titles and table headers. The content and page structure are the same. The site report (section 8-2) offers the same styles.
+
+| Style | Cover | Suitable for |
+|---|---|---|
+| Classic Navy | Navy band cover | Default |
+| Executive Slate | Dark full-page cover with a green accent line | Executive reporting |
+| Modern Teal | White cover with a teal side band | A lighter look |
+| Minimal Mono | Black-and-white cover without color | Black-and-white printing |
+| Burgundy | Deep burgundy band cover | Matching the customer's document colors |
+
+![Report style and cover preview](img/m-en/style.png)
 
 If customer check items are unanswered, the cover is marked Interim and the remaining items are listed in section 8.
 
@@ -304,7 +392,33 @@ Reports contain device names and unpatched vulnerabilities. Deliver them only th
 
 In a VCF environment, do not patch products one by one. Follow the VCF lifecycle management procedure.
 
-### 9-2. Compare after reassessment
+### 9-2. Security enhancement proposal
+After fixing the findings, review the recommended configurations that make an attack harder. Nothing on this page is included in the pass and fail counts.
+
+1. Select **Security enhancement proposal** in the left menu.
+2. On **Overview**, check the adoption state of the six recommended configurations and the defence for each attack stage.
+3. On **Recommended**, select a configuration and review the figure and the capability table. Numbers in the figure are the capability numbers in the table, and their colour shows the adoption state in this environment.
+4. Select a capability row to see the evidence found in this environment, supported versions, licensing, and the official documentation.
+5. On **Roadmap**, review the measures by period, and select a row to see prerequisites and steps.
+
+![Security enhancement proposal overview](img/m-en/boost.png)
+
+![Recommended configuration](img/m-en/boost-cfg.png)
+
+Read the adoption states as follows.
+
+| State | Meaning |
+|---|---|
+| In use | A capability confirmed to be in use in this environment |
+| Partly in use | A capability applied to only some targets |
+| Ready to use | A capability that works with the current version and licence |
+| Preparation needed | A version upgrade or a hardware prerequisite comes first |
+| Separate license | An additional product or service is needed |
+| Needs review | The assessment could not read it, so an owner must confirm |
+
+The same content is in chapter "9. Security enhancement proposal" of the PDF report and in the Excel sheets for capabilities and measures. Supported versions and licensing follow Broadcom public documentation as of December 2026, so confirm your contract and version before adoption.
+
+### 9-3. Compare after reassessment
 After remediation, run the assessment again as described in section 5 and compare in **History**.
 
 1. Select the earlier assessment as the baseline. Check that the Resolved items match your changes and that nothing is Newly failed.
@@ -319,12 +433,121 @@ After remediation, run the assessment again as described in section 5 and compar
 
 ![Assessment criteria](img/m-en/basis.png)
 
-The baseline data is the edition included in the product. Check the dates in **Reference sources**, and check the Broadcom advisory page for advisories published later.
+The baseline data is the edition included in the product. Check the dates in **Reference sources**, and apply advisories published later with a baseline update file (section 10-3).
 
 ### 10-2. Audit log
 The audit log records logins, environment changes, assessments, and report downloads with the time and source address. Use it when the customer asks for the usage history.
 
 ![Audit log](img/m-en/audit.png)
+
+### 10-3. Update the assessment baseline
+Advisories and the exploited-vulnerability list keep growing. Upload the baseline update file (.vsb) provided by your product source to evaluate against the latest baseline without an internet connection. Only the administrator (admin) can do this.
+
+1. In the **System** menu, click **Upload update file** under the assessment baseline. The same button is in **Assessment criteria > Reference sources**.
+2. Select the .vsb file.
+3. Check the file name and the current baseline date in the confirmation dialog, and click **Upload**.
+
+![System page](img/m-en/system.png)
+
+![Update file confirmation](img/m-en/base-dlg.png)
+
+| Item | Description |
+|---|---|
+| Updated | Broadcom security advisories (VMSA) and the US CISA Known Exploited Vulnerabilities catalog |
+| Not updated | Security configuration controls (Security Configuration Guide, KISA) and own checks. These change with a product upgrade (section 10-4) |
+| Stored results | Evaluated again against the new baseline without connecting to the devices |
+| Rejected files | A file with an invalid signature, or a file that is not newer than the current baseline |
+| Update notice | Shown when the baseline date is more than 60 days old |
+| Revert | Click **Revert to built-in edition** to evaluate against the baseline before the update |
+| Records | Updates, reverts, and rejected files are written to the audit log |
+
+The baseline cannot be changed while an assessment is running. Upload the file after it finishes.
+
+### 10-4. Upgrade the product
+A new version is applied with an upgrade file (.vup). Registered environments, results, history, answers, accounts, and two-step verification are kept. Only the administrator (admin) can do this.
+
+1. In the **System** menu, click **Upload upgrade file** under the product upgrade.
+2. Select the .vup file and click **Upgrade** in the confirmation dialog.
+3. The service stops for about one minute. Keep the dialog open until the new version appears, and log in again.
+4. Check the current version and the last upgrade result in the **System** menu.
+
+| Item | Description |
+|---|---|
+| Rejected files | A file with an invalid signature, or a file that is not newer than the current version |
+| On failure | If the new version does not start, the previous version is restored automatically and the result is shown on the System page |
+| Scope | The assessment program and the baseline. Operating system security patches are provided as a new OVA |
+| From the console | If the web console is not available, run `sudo vmsec-upgrade /path/file.vup` on the VM console |
+
+### 10-5. Assistant
+Click the **Assistant** button at the top right to open the Assistant. You can look up advisories and the results of this environment by asking questions. Answers are built only from the advisories and assessment results on the appliance, and nothing is sent outside.
+
+![Assistant](img/m-en/assist.png)
+
+| Example question | Answer |
+|---|---|
+| Does VMSA-2026-0006 affect this environment? | The advisory, whether it was exploited, the status in this environment, and the target version |
+| A CVE number | The advisory that contains the CVE |
+| What should I fix first? | The priority order of the remediation plan |
+| Are any ransomware-exploited vulnerabilities left? | Unpatched advisories exploited in real attacks |
+| Show unpatched advisories for vCenter | Installed versions, unpatched advisories, and failed settings of the product |
+| A host name, setting name, or KISA item number | Failed items on that target, or the status and action of that item |
+
+Click the link under an answer to open the related result page. An advisory number that is not in the baseline is reported as not found, so update the baseline first for advisories published after the baseline date.
+
+![Answer to a priority question](img/m-en/assist-2.png)
+
+#### Built-in AI (model pack)
+After a model pack is uploaded, an AI model runs inside the appliance, and the Assistant shows an answer written from the same supporting data above the supporting tables. Questions and data do not leave the appliance. This is a Preview feature, and the Assistant still answers from the built-in data without a model pack.
+
+![Built-in AI model pack](img/m-en/ai-pack.png)
+
+| Item | Description |
+|---|---|
+| Model pack | Provided separately from the product. One .tar file that holds one model file (.gguf), model.json, and LICENSE.txt. 8 GB or smaller |
+| Recommended model | Qwen3.5-9B Q4_K_M (Apache-2.0, about 5.7 GB) |
+| VM resources | 10 vCPU and 14 GB of memory for the recommended model. Power off the VM, increase them in vCenter, and power it on. If they are short, turning the AI on is refused with the amount to add |
+| Disk | At least 2 GB must remain after the upload. Otherwise the upload is refused |
+| Checks on upload | Only the built-in administrator (admin) can upload. The SHA-256 is calculated while the file is received, and the model is not installed if it differs from the value in model.json |
+| Scope of answers | Answers not only about results and advisories but also about screens, terms, how to use the product, and general questions unrelated to security. Ask "what is this screen" and it explains the screen you are on |
+| Follow-up questions | Uses the previous three questions and answers to understand a follow-up |
+| Window position and size | The buttons in the title bar dock the window to the left, top, bottom, or right of the screen, or float it. Drag a floating window by its title bar; drag it to a screen edge to dock it again. The separate-window button moves the Assistant to a new browser window; closing that window or selecting Dock back returns it to the main screen with the conversation. Drag the edges and corners to resize. The browser remembers the position and size |
+| Limits of general answers | Answers from what the model knows and can be wrong. It does not connect to the internet, so it cannot answer live information such as weather or news |
+| Answers about the product | Found in the manual, criteria document, and glossary included in the product; the sections used are shown below the answer |
+| What it does not invent | An advisory number, CVE number, or fixed version is stated only when it is in the data. Otherwise it asks for an advisory number or product name |
+| Response time | The answer from the built-in data is shown at once, and the AI answer appears above it when it is ready. It can take 1 to 3 minutes on a CPU-only VM |
+| Runtime | Starts when a question arrives and stops after 10 minutes without a question to return its memory. Reachable only from inside the appliance |
+| Answer check | Sentences that contain a number, version, or identifier that is not in the supporting data are not shown. Check an AI answer against the supporting tables before you act |
+| Records | The audit log records the model pack installation (name, size, SHA-256, licence), turning on and off, deletion, and that a question was asked. The question text is not recorded |
+
+Use it in this order.
+
+1. On the **System** page, under AI Assistant, select **Upload model pack** and choose the model pack file. Progress is shown during the upload.
+2. Check that the model name, licence, and SHA-256 match the values you received.
+3. Select **Turn on built-in AI**.
+4. Ask a question in the Assistant. The answer from the built-in data appears first, and the AI answer appears above it shortly after.
+
+Prepare the model pack on a PC with internet access and bring it in.
+
+```
+1. Download one .gguf file and the LICENSE file from the model repository.
+2. Calculate the SHA-256 of the .gguf file and write it to sha256 in model.json.
+   {"name": "Qwen3.5-9B", "version": "Q4_K_M", "license": "Apache-2.0", "source_url": "<model repository address>", "sha256": "<64 characters>"}
+3. tar -cf model-pack.tar <model>.gguf model.json LICENSE.txt
+```
+
+#### External AI server
+If the customer has an internal AI server with GPUs, the administrator can register it under **External AI server** on the System page. This is optional and is not used together with the built-in AI.
+
+![External AI server](img/m-en/assist-cfg.png)
+
+| Item | Description |
+|---|---|
+| Server address | The address of an AI server with an OpenAI-compatible API |
+| Model name, API key | The values used by that server. The API key is not shown again after it is saved |
+| When connected | The AI model turns the same supporting data into sentences, shown above the supporting tables |
+| Data sent | The question and the supporting data (including device names, versions, and unpatched vulnerabilities). Register only a server that the customer manages |
+| When the server does not answer | Only the answer from the built-in data is shown |
+| Records | The audit log records that a question was asked, not its content |
 
 ## 11. Finish
 After you delivered the report and finished the reassessment, delete the customer data.
@@ -346,6 +569,9 @@ Then disable the assessment accounts or change their passwords. If you do not pl
 | Many items are Not collected | The account lacks privileges | Use an account with the Administrator role |
 | Only the login policy is Not collected | TCP 636 is blocked | Allow the port and run the assessment again |
 | Login is locked | Five failed attempts | Log in again after the time shown on the page |
+| The signature of an update file is invalid | The file is damaged, or it is a different kind of file | Get the file again and upload it. The baseline uses .vsb and the product upgrade uses .vup |
+| The file is not newer than the current baseline | The same or a newer baseline is already in use | No action. Check the baseline date on the System page |
+| The upgrade could not be applied | The new version did not start and the previous version was restored | You can keep using the previous version. Contact your product source with the reason shown on the page |
 
 ## 13. Cautions
 - Passing every item does not mean that there was no breach. If you suspect a breach, do not power off the device. Preserve it and investigate.

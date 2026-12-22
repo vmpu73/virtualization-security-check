@@ -10,7 +10,8 @@ KIND = {  # 종류: (화면 이름, 포트, 계정 예, 배포 기록에서 같�
     'logs': ('Operations for Logs(vRLI)', 9543, 'admin', r'log insight|operations for logs', 'Operations for Logs'),
     'networks': ('Operations for Networks(vRNI)', 443, 'admin@local', r'(operations for networks|network insight).*platform', 'Operations for Networks'),
     'vr': ('vSphere Replication', 443, 'admin', r'vsphere replication', 'SRM · Replication'),
-    'srm': ('Site Recovery Manager', 443, 'admin', r'site recovery manager', 'SRM · Replication')}
+    'srm': ('Site Recovery Manager', 443, 'admin', r'site recovery manager', 'SRM · Replication'),
+    'avi': ('Avi Load Balancer Controller', 443, 'admin', r'avi cloud controller|avi controller', 'Avi')}
 class Auth(Exception): pass
 def _login(c, path, body=None, headers=None):
     s, b = c.raw(path, 'POST', None if body is None else json.dumps(body), {'Content-Type': 'application/json', 'Accept': 'application/json', **(headers or {})})
@@ -27,7 +28,7 @@ def _ops(c, u, p):
     try:
         a = c.get('/suite-api/api/versions/current') or {}; g = c.get('/suite-api/api/deployment/config/globalsettings'); m = re.search(r'\d+(\.\d+)+', a.get('releaseName') or '')
         KEEP = ('SESSION_TIMEOUT_IN_MINUTES', 'ALLOW_CONCURRENT_LOGIN_SESSIONS', 'ENABLE_CERTIFICATE_VALIDATION_STANDARD_WAY', 'ACTIVATE_CREDENTIAL_OWNERSHIP', 'ALLOW_NON_IMPORTED_VIDM_USERS_ACCESS', 'ACTION_RETENTION_IN_DAYS', 'TELEMETRY_ENABLED')
-        return (m[0] + ('.%s' % a['buildNumber'] if a.get('buildNumber') and m[0].count('.') < 3 else '')) if m else '', {k['key']: (k.get('values') or [None])[0] for k in (g or {}).get('keyValues', []) if k['key'] in KEEP}
+        return (m[0] + '.0' * max(0, 2 - m[0].count('.')) + ('.%s' % a['buildNumber'] if a.get('buildNumber') and m[0].count('.') < 3 else '')) if m else '', {k['key']: (k.get('values') or [None])[0] for k in (g or {}).get('keyValues', []) if k['key'] in KEEP}
     finally: _bye(c, '/suite-api/api/auth/token/release', 'POST')
 def _logs(c, u, p):
     x = u.split('@', 1); r = _login(c, '/api/v2/sessions', dict(username=x[0], password=p, provider='Local' if len(x) == 1 else 'ActiveDirectory', **({'domain': x[1]} if len(x) == 2 else {}))); c.h['Authorization'] = 'Bearer ' + r['sessionId']
@@ -53,7 +54,23 @@ def _sddc(c, u, p):
         domains=None if dm is None else [dict(name=x['name'], type=x.get('type', ''), status=x.get('status', ''), sso=x.get('ssoName', ''), vc=[dict(host=v['fqdn'], ver=vc.get(v['fqdn'], '')) for v in x.get('vcenters') or []], nsx=(x.get('nsxtCluster') or {}).get('vipFqdn', ''), nsxver=nx.get((x.get('nsxtCluster') or {}).get('vipFqdn'), '')) for x in dm],
         backup=b and dict(on=bool(b.get('isConfigured')), to=['%s (%s)' % (z.get('server'), z.get('protocol')) for z in b.get('backupLocations') or []], plan=len(b.get('backupSchedules') or [])),
         ntp=nt and [z.get('ipAddress') for z in nt.get('ntpServers') or []], dns=dn and [z.get('ipAddress') for z in dn.get('dnsServers') or []], ceip=ce and ce.get('status'), certs=ct)
-RUN = dict(ops=_ops, logs=_logs, networks=_networks, vr=_dr, srm=_dr, sddc=_sddc)
+def _avi(c, u, p):
+    r = _login(c, '/login', dict(username=u, password=p)); ck = dict(v.split(';')[0].split('=', 1) for k, v in c.hd if k.lower() == 'set-cookie' and '=' in v); ver = r.get('version') or {}
+    c.h.update({'Cookie': '; '.join('%s=%s' % x for x in ck.items()), 'X-Avi-Version': ver.get('Version') or '20.1.1', 'Accept': 'application/json'})
+    try:
+        a = c.get('/api/cluster/version') or ver; s = c.get('/api/systemconfiguration'); po = (s or {}).get('portal_configuration'); L = lambda q: (lambda x: None if x is None else x.get('results') or [])(c.get(q))
+        up = L('/api/useraccountprofile'); bk = L('/api/backupconfiguration'); sc = L('/api/scheduler'); sy = L('/api/alertsyslogconfig'); d = next((x for x in up or [] if x.get('name') == 'Default-User-Account-Profile'), (up or [None])[0])
+        return (a.get('Version') or '') + ('-' + a['Patch'] if a.get('Patch') else ''), dict(
+            basic=po and bool(po.get('allow_basic_authentication')), http=po and bool(po.get('enable_http')) and not po.get('redirect_to_https'),
+            ntp=None if s is None else [str(((x.get('server') or {}).get('addr')) or '') for x in (s.get('ntp_configuration') or {}).get('ntp_servers') or []],
+            lock=None if up is None else ((d or {}).get('lockout_constraint') or {}).get('lockout_max_auth_failures', (d or {}).get('max_login_failure_count', 0)),
+            backup=None if sc is None or bk is None else dict(on=any(x.get('enabled') and x.get('scheduler_action') == 'SCHEDULER_ACTION_BACKUP' for x in sc), remote=[str(x.get('remote_hostname') or '') for x in bk if x.get('upload_to_remote_host')]),
+            syslog=None if sy is None else ['%s:%s' % (z.get('syslog_server'), z.get('syslog_server_port')) for x in sy for z in x.get('syslog_servers') or []])
+    finally: _bye(c, '/logout', 'POST', '') if not ck.get('csrftoken') else _bye2(c, ck)
+def _bye2(c, ck):
+    try: c.raw('/logout', 'POST', '', {'X-CSRFToken': ck['csrftoken'], 'Referer': 'https://%s/' % c.host})
+    except Exception: pass
+RUN = dict(ops=_ops, logs=_logs, networks=_networks, vr=_dr, srm=_dr, sddc=_sddc, avi=_avi)
 def read(m, pw):
     """제품 하나를 읽는다. 실패해도 예외를 올리지 않고 이유를 남겨 나머지 점검을 계속한다"""
     o = dict(k=m['k'], host=m['host'], ip='', ver='', v={}, err='')

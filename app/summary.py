@@ -17,7 +17,7 @@ def build(d, r):
     pt = []; seen = {}
     for f, n, v, b, how in A.targets(d): seen.setdefault((f, v, b), []).append(n)
     for (f, v, b), names in seen.items():
-        x = [q for q in V if q['comp'] == f and q['cur'].startswith(v)]; bad = [q for q in x if q['status'] == F]; c = [i for i in I if i['comp'] == ('VCF Operations' if f == 'Operations for Logs' else f)]
+        x = [q for q in V if q['comp'] == f and q['cur'] == v + (' (%d)' % b if b else '')]; bad = [q for q in x if q['status'] == F]; c = [i for i in I if i['comp'] == ('VCF Operations' if f == 'Operations for Logs' else f)]
         m = max(bad, key=lambda q: A.fixkey(f, q['fix'])) if bad else None; e = '.'.join(v.split('.')[:2])
         pt.append(dict(comp=f, ver=v + (' (%d)' % b if b else ''), n=len(names), names=names, fail=ids(bad), kev=ids([q for q in bad if q['kev']['on']]), ransom=ids([q for q in bad if q['kev']['ransom']]), review=ids([q for q in x if q['status'] == R]),
             fix=m['fix'] if m else '', end=rest.ENDLIFE.get(e, '') if f in ('ESX', 'vCenter') else '', sf=sum(i['status'] == F for i in c), sn=sum(i['status'] in (P, F) for i in c)))
@@ -50,7 +50,7 @@ def basis(d, r):
     src = [
      *([('vSphere Security Configuration Guide 8', 'Broadcom', '공식 보안 통제 %d개 전부' % len(scg8.ROW), scg8.VER, scg8.URL)] if b8 else []),
      ('VCF Security Configuration Guide 9.1', 'Broadcom', '공식 보안 통제 %d개 전부' % r['scgtotal'], '9.1', 'https://github.com/vmware/vcf-security-and-compliance-guidelines'),
-     ('VMware Security Advisory(VMSA)', 'Broadcom', '2020년 이후 권고 %d건 전부' % len(r['advs']), r['vmsadate'] + ' 수집', 'https://www.broadcom.com/support/vmware-security-advisories'),
+     ('VMware Security Advisory(VMSA)', 'Broadcom', '2020년 이후 발표된 권고 %d건' % len(r['advs']), r['vmsadate'] + ' 수집', 'https://www.broadcom.com/support/vmware-security-advisories'),
      ('Known Exploited Vulnerabilities Catalog', '미국 CISA', '실제 공격 · 랜섬웨어 악용 여부', r['kevdate'] + '판', 'https://www.cisa.gov/known-exploited-vulnerabilities-catalog'),
      ('vCenter Server 릴리스 노트', 'Broadcom', '패치 이름과 빌드 번호 대조', r['vmsadate'] + ' 수집', 'https://techdocs.broadcom.com/'),
      (kisa.SRC[0], kisa.SRC[1], '가상화 장비 HV-01~HV-25 전부', kisa.SRC[2], kisa.SRC[3]),
@@ -64,7 +64,7 @@ def basis(d, r):
     old = (datetime.date.fromisoformat(d['at'][:10]) - datetime.date.fromisoformat(r['vmsadate'][:10])).days
     if old > 30: lim.insert(0, '보안 권고 자료가 점검일보다 %d일 오래되었습니다. 그 뒤에 나온 권고는 대조하지 못했으므로 Broadcom 공지를 따로 확인해야 합니다.' % old)
     lim.append('KISA 기준과 Broadcom 공식 기준의 권장값이 다른 항목이 있습니다. 두 결과를 합치지 않고 따로 표시했습니다.')
-    if any(p['comp'] == 'Avi' for p in r['products']): lim.append('Avi Load Balancer는 공식 보안 구성 가이드에 통제가 없어 보안 권고만 대조했습니다.')
+    if any(p['comp'] == 'Avi' for p in r['products']): lim.append('Avi Load Balancer는 공식 보안 구성 가이드에 통제가 없습니다. 보안 권고를 대조했고, Controller를 관리 제품으로 등록한 경우에는 자체 기준 6개(백업, 원격 로그, 시간 서버, API 기본 인증, 관리 화면 암호화, 계정 잠금)를 함께 판정했습니다.')
     if b8: lim.insert(1, 'vSphere 8.0 공식 기준으로 판정했습니다. 8.0 기준에 없고 9.1 기준에 새로 들어간 통제도 함께 점검하며, 이 버전에 없는 설정은 해당 없음으로 표시했습니다.'); lim.insert(2, 'NSX와 관리 제품은 버전에 관계없이 9.1 기준으로 판정했습니다.')
     elif pre9: lim.insert(1, '이 환경은 %s 버전이지만 최신 공식 기준인 9.1로 판정했습니다. 이 버전에 없는 설정은 해당 없음으로 표시했습니다.' % '.'.join(d['version'].split('.')[:2]))
     if any(i['status'] == 'unread' for i in r['items']): lim.append('이번에 읽지 못한 항목 %d개는 충족으로 세지 않고 미수집으로 표시했습니다.' % sum(i['status'] == 'unread' for i in r['items']))

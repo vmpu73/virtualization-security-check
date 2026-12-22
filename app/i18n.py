@@ -14,7 +14,12 @@ def _tpl():
         for m in PH.finditer(k): p += re.escape(k[i:m.start()]) + {'%d': r'(-?[\d,]+)', '%s': '((?!— )(?:(?! — |: ).)+?)', '%%': '%'}[m[0]]; i = m.end()
         o.append((-len(H.findall(k)), re.compile(p + re.escape(k[i:]), re.S), k))
     return [(r, k) for _, r, k in sorted(o, key=lambda x: x[0])]
-TPL = _tpl(); SEP = re.compile(r' — |; |\n| · |\. |, |: | \(|(?<=[)\d%])(?= )'); SEG = re.compile('|'.join(re.escape(k) for k in sorted((k for k in EN if '%' not in k and len(k) > 1), key=len, reverse=True)))
+TPL = _tpl(); BASE = dict(EN); SEP = re.compile(r' — |; |\n| · |\. |, |: | \(|(?<=[)\d%])(?= )'); SEG = re.compile('|'.join(re.escape(k) for k in sorted((k for k in EN if '%' not in k and len(k) > 1), key=len, reverse=True)))
+def _seg(): return re.compile('|'.join(re.escape(k) for k in sorted((k for k in EN if '%' not in k and len(k) > 1), key=len, reverse=True)))
+def extend(d=None):
+    """점검 기준 갱신 파일에 든 영문(원문 → 영문)을 더한다. 제품에 포함된 문장은 바꾸지 않는다. 값을 주지 않으면 처음 상태로 되돌린다."""
+    global TPL, SEG
+    EN.clear(); EN.update(BASE); EN.update({k: v for k, v in (d or {}).items() if k not in BASE and '%' not in k}); TPL = _tpl(); SEG = _seg(); tr.cache_clear()
 def _fill(en, a):
     if re.search(r'%\d\$', en): return re.sub(r'%(\d)\$[ds]', lambda m: a[int(m[1]) - 1], en).replace('%%', '%')
     it = iter(a); return PH.sub(lambda m: '%' if m[0] == '%%' else next(it), en)

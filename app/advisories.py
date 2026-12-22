@@ -4,8 +4,12 @@
 import json, os, re
 import mgmt
 H = os.path.dirname(os.path.abspath(__file__)); L = lambda f: json.load(open(os.path.join(H, 'data', f), encoding='utf-8'))
-_k = L('kev.json'); KEV = {v['cveID']: v for v in _k['vulnerabilities']}; KEVDATE = _k['catalogVersion']
-DB = L('vmsa.json'); VC = DB['vc']
+def use(db=None, k=None):
+    """판정에 쓸 권고와 악용 목록을 정한다. 값을 주지 않으면 제품에 포함된 판을 쓴다."""
+    global KEV, KEVDATE, DB, VC
+    k = k or L('kev.json'); db = db or L('vmsa.json')
+    KEV, KEVDATE, DB, VC = {v['cveID']: v for v in k['vulnerabilities']}, k['catalogVersion'], db, db['vc']
+use(); BUILTIN = DB['made']
 U = 'https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/'
 P, F, R = 'pass', 'fail', 'review'
 NOFIX = re.compile(r'unaffect|unaffact|not impact|not affect', re.I)
@@ -27,7 +31,7 @@ def spec(ver, inst):
             if pad(a) <= pad(inst) and inst[:len(b)] <= b: best = max(best, len(b))
             continue
         t = [x for x in re.findall(r'\d+', p)]; n = tuple(int(x) for x in t)
-        if n and tuple(inst[:len(n)]) == n: best = max(best, len(n))
+        if n and pad(inst, len(n)) == n: best = max(best, len(n))      # 9.0.0 과 9.0.0.0 은 같은 버전
         elif n and 'prior' in ver and pad(inst) < pad(n): best = max(best, 1)
     return best
 def vckey(fix):
@@ -44,6 +48,7 @@ def judge(f, ver, build, fixes):
     if f == 'ESX':
         c = []
         for x in real:
+            if re.search(r'ESXi\d{3}-20\d{7}', x): continue      # 6.5 · 6.7 패치 이름의 숫자는 빌드가 아니라 날짜
             m = re.search(r'(\d)(\d)U(\d)\w*-(\d{7,8})', x) or re.search(r'(\d)\.(\d)\.(\d)\.[\d.]*?-?(\d{7,8})$', x) or re.search(r'(\d)\.(\d)\.(\d)-[\d.]+?\.(\d{7,8})', x) or re.search(r'(\d)(\d)()\w*-(\d{7,8})', x)
             if m: c.append(((int(m[1]), int(m[2]), int(m[3] or 0)), int(m[4]), x))
         if not c: return R, real[0], ''
@@ -57,7 +62,10 @@ def judge(f, ver, build, fixes):
         c = [(vckey(x), x) for x in real]; c = [(a[0], a[1], x) for a, x in c if a]
         if not c:
             if all(PEND.search(x) for x in real): return F, '공개된 수정 버전 없음 (8.0 이상으로 전환)', ''
-            return R, real[0], ''
+            q = [(int(m[1]), int(m[2]), int(m[3] or 0), x) for x in real for m in [re.search(r'(\d)\.(\d)(?:\.0)?\s*[Uu]?(\d)?[a-z]?\b', x)] if m]; t = pad(inst, 3); q = sorted(z for z in q if z[:2] == t[:2])
+            if q and t[2] < q[0][2]: return F, q[0][3], ''      # 빌드 표에 없는 오래된 수정판: Update 번호로 판정
+            if q and t[2] > q[-1][2]: return P, '', ''
+            return R, (q[0][3] if q else real[0]), '같은 Update 안의 패치 수준은 빌드 번호로 확인해야 합니다.' if q else ''
         t = pad(inst, 3); same = [z for z in c if z[1] == t]; up = [z for z in c if z[1] > t]
         if same: z = same[0]; return (P if build >= z[0] else F), z[2], ''
         if up: return F, min(up, key=lambda z: z[1])[2], ''

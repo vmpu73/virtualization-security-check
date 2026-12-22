@@ -1,0 +1,44 @@
+#!/usr/bin/python3
+# Applies a signed product upgrade file (.vup). Runs as root: started by vmsec-upgrade.path when the web console stages a file,
+# or by hand on the console:  sudo vmsec-upgrade /path/to/file.vup
+# The file comes from an unprivileged account, so everything is verified again here with the root-owned code in /opt/vmsec.
+import json, os, shutil, ssl, subprocess, sys, time, urllib.request
+T = os.environ if os.geteuid() else {}      # test overrides are honoured only when not root
+ROOT = T.get('VMSEC_ROOT', '/opt/vmsec'); DATA = T.get('VMSEC_DATA', '/var/lib/vmsec'); RUN = T.get('VMSEC_RUN', '/run/vmsec-upgrade'); HOOK = T.get('VMSEC_HOOK')
+PEND = os.path.join(DATA, 'upgrade', 'pending.vup'); sys.path.insert(0, ROOT + '/app'); sys.dont_write_bytecode = True
+import upgrade
+def out(**k):
+    os.makedirs(RUN, 0o755, exist_ok=True); t = RUN + '/result.json.new'
+    with open(t, 'w') as q: json.dump(dict(k, at=time.strftime('%Y-%m-%d %H:%M:%S')), q)
+    os.chmod(t, 0o644); os.replace(t, RUN + '/result.json')
+def restart():
+    if HOOK: return subprocess.call([HOOK, open(ROOT + '/VERSION').read().strip()]) == 0
+    subprocess.call(['systemctl', 'restart', 'vmsec']); c = ssl._create_unverified_context(); want = open(ROOT + '/VERSION').read().strip()
+    for _ in range(30):
+        time.sleep(2)
+        try:
+            if json.load(urllib.request.urlopen('https://127.0.0.1/api/me', context=c, timeout=5)).get('ver') == want: return True
+        except Exception: pass
+    return False
+def main():
+    src = sys.argv[1] if len(sys.argv) > 1 else PEND; cur = open(ROOT + '/VERSION').read().strip(); new, prev = ROOT + '.new', ROOT + '.prev'
+    try:
+        fd = os.open(src, os.O_RDONLY | os.O_NOFOLLOW)
+        with os.fdopen(fd, 'rb') as q:
+            if os.fstat(fd).st_size > 600 << 20: raise upgrade.Bad('The file is too large.')
+            raw = q.read()
+        man, p = upgrade.read(raw, cur)
+    except (OSError, upgrade.Bad) as x:
+        if src == PEND and os.path.lexists(PEND): os.unlink(PEND)
+        out(ok=False, frm=cur, msg='refused: %s' % x); print('Refused: %s' % x); return 1
+    out(ok=None, frm=cur, to=man['version'], msg='applying')
+    shutil.rmtree(new, ignore_errors=True); os.makedirs(new, 0o755); upgrade.extract(p, new)
+    bad = subprocess.call([sys.executable, '-S', '-c', 'import sys,glob\nfor f in glob.glob(sys.argv[1]+"/app/*.py"): compile(open(f,encoding="utf-8").read(),f,"exec")', new])
+    if bad: shutil.rmtree(new, ignore_errors=True); os.path.lexists(PEND) and src == PEND and os.unlink(PEND); out(ok=False, frm=cur, msg='refused: the new program does not load'); return 1
+    if os.path.exists(ROOT + '/packages.txt'): shutil.copy2(ROOT + '/packages.txt', new + '/packages.txt')
+    shutil.rmtree(prev, ignore_errors=True); os.rename(ROOT, prev); os.rename(new, ROOT)
+    if src == PEND and os.path.lexists(PEND): os.unlink(PEND)
+    if restart(): out(ok=True, frm=cur, to=man['version'], msg='upgraded'); print('Upgraded %s -> %s' % (cur, man['version'])); return 0
+    os.rename(ROOT, new); os.rename(prev, ROOT); shutil.rmtree(new, ignore_errors=True); restart()      # roll back to the previous program
+    out(ok=False, frm=cur, to=man['version'], msg='rolled back: the new version did not start'); print('Rolled back to %s' % cur); return 1
+if __name__ == '__main__': sys.exit(main())

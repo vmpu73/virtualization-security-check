@@ -13,6 +13,10 @@ A read-only appliance that checks vSphere, NSX, VCF, and the management products
 2. Deploy the OVA from vCenter and enter the network settings and passwords. See the [Installation Guide](docs/Installation-Guide.md).
 3. Register the environment and run an assessment. See the [User Guide](docs/User-Guide.md).
 
+Every account logs in with a password and a 6-digit code from an authenticator app (two-step verification). Besides the findings, the results include a security enhancement proposal: the adoption state of 51 VMware security capabilities, six recommended configurations, and a roadmap.
+
+Other functions: five report styles for the PDF cover and colors; a signed baseline update file (.vsb) that brings the advisories and the exploited-vulnerability list up to date without an internet connection; a signed upgrade file (.vup) that applies a new version while keeping the data and restores the previous version on failure; an Assistant that answers questions about advisories and results from the data on the appliance only, with an optional built-in AI model that runs on the appliance after a model pack is uploaded (Preview); and direct assessment of the Avi Load Balancer Controller.
+
 The appliance does not change any setting in the assessed environment. It needs no Internet connection, and the results stay on the appliance.
 
 ## What is assessed
@@ -22,7 +26,7 @@ The appliance does not change any setting in the assessed environment. It needs 
 | VCF Security Configuration Guide 9.1, for vSphere 9.x, NSX, vSAN, and management products | 260 |
 | vSphere Security Configuration Guide 8, for vSphere 8.x | 156 |
 | KISA (Korea Internet & Security Agency) guide, 2026 edition, virtualization section | 25 |
-| Own checks for signs of compromise, backup, distributed firewall, and VCF | 14 |
+| Own checks for signs of compromise, backup, distributed firewall, VCF, and Avi Load Balancer | 20 |
 
 The baseline is selected by the vCenter version, so one appliance can assess a site that runs several versions. Items that cannot be read are reported as not collected and are never counted as passed.
 

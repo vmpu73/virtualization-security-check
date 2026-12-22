@@ -4,7 +4,7 @@ H=os.path.dirname(os.path.abspath(__file__)); T=tempfile.mkdtemp(); PORT=18901; 
 def ok(t,c,x=''): n[0 if c else 1]+=1; print('PASS' if c else 'FAIL',t,'' if c else x)
 subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-keyout',T+'/k','-out',T+'/c','-days','2','-subj','/CN=t'],capture_output=True)
 sys.path.insert(0,H+'/../app'); import net
-sv=subprocess.Popen([sys.executable,H+'/../app/server.py'],env=dict(os.environ,SC_DATA=T+'/d',SC_PORT=str(PORT),SC_CERT=T+'/c',SC_KEY=T+'/k'))
+sv=subprocess.Popen([sys.executable,H+'/../app/server.py'],env=dict(os.environ,SC_DATA=T+'/d',SC_PORT=str(PORT),SC_CERT=T+'/c',SC_KEY=T+'/k',SC_MFA='0'))
 for _ in range(60):      # 서버가 뜰 때까지 기다린다. 새 VM의 첫 실행은 느리다
     try: http.client.HTTPSConnection('127.0.0.1',PORT,context=net.ctx(),timeout=5).request('GET','/'); break
     except OSError: time.sleep(.5)

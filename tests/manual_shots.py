@@ -42,7 +42,7 @@ def run(p, lg):
     nav('vuln'); shot('vuln', ['#body .fl', '#body tr.x'], h=640); g.click('#body tr.x >> nth=0'); shot('vuln-d', ['#dr'], h=760); g.keyboard.press('Escape')
     nav('items'); shot('items', ['#body .fl', '#body tr.x'], h=640); g.click('#body tr.x >> nth=0'); g.wait_for_timeout(300); shot('items-d', ['#dr .ex'], h=1100); g.keyboard.press('Escape')
     nav('kisa'); shot('kisa', ['#body tr.x'], h=640); nav('path'); shot('path', ['#body .card'], h=640); nav('asset'); g.click('#body tr.x >> nth=0'); shot('asset', ['#dr'], h=700); g.keyboard.press('Escape')
-    nav('ask'); shot('ask', ['#body .fl', '#body .q button', '#body .q input'], h=640); nav('plan'); g.click('[data-s="2"]'); shot('plan', ['#body [data-s="2"]'], h=700)
+    nav('ask'); shot('ask', ['#body .fl', '#body .q button', '#body .q textarea'], h=640); nav('plan'); g.click('[data-s="2"]'); shot('plan', ['#body [data-s="2"]'], h=700)
     nav('report'); V = dict(customer='예시 고객사' if ko else 'Example Corp', target='운영 환경' if ko else 'Production', org='점검 담당' if ko else 'Assessment team')
     for k, v in V.items(): g.fill('#f-' + k, v)
     shot('report', ['#f-customer', '#f-lang', '[data-rp=pdf]', '[data-rp=xlsx]'], h=960)

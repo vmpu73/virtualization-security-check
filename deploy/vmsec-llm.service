@@ -1,0 +1,60 @@
+# 내장 AI 실행기: llama.cpp llama-server(MIT). 이 VM 안에서만 접속할 수 있고(127.0.0.1:8081) 낮은 우선순위로 돈다.
+# 부팅할 때 시작하지 않는다. Assistant에 질문이 오면 제품(app/model.py)이 systemctl start 로 시작하고, 10분 동안 질문이 없거나
+# 내장 AI를 끄면 systemctl stop 으로 멈춘다. deploy/50-vmsec-llm.rules 가 서비스 계정 vmsec 에게 이 유닛의 시작과 중지만 허용한다.
+# 격리: 올린 모델 파일(신뢰할 수 없는 입력)을 해석하는 프로세스이므로 제품과 다른 계정 vmsec-llm 으로 돈다. 읽을 수 있는 곳은 모델 폴더
+# /var/lib/vmsec-models(소유자 vmsec, 그룹 vmsec-llm, 2750)뿐이고 제품 자료 /var/lib/vmsec, 설정 /etc/vmsec 은 보이지 않는다. 네트워크는 loopback만.
+# 자원: 권장 모델(Qwen3.5-9B Q4_K_M, 가중치 약 5.7 GB)에 문맥 8192 토큰 기준 약 7.5 GB(계산값). MemoryMax 를 넘으면 커널이 이 실행기만 끝낸다.
+# 스레드는 시작할 때마다 VM의 vCPU 수에서 정한다: vCPU - 2, 최대 16, 최소 1.
+# --reasoning-budget 0: 답 전에 생각하는 단계는 CPU에서 질문마다 10~20초를 더하므로 끈다.
+# --sleep-idle-seconds 는 쓰지 않는다(유휴 해제 뒤 요청 처리에 알려진 결함이 있다). 메모리는 유닛 전체를 멈춰서 돌려준다.
+[Unit]
+Description=VMware security assessment built-in AI runtime (llama.cpp llama-server)
+After=network-online.target vmsec-firstboot.service
+ConditionPathExists=/var/lib/vmsec-models/current.gguf
+ConditionPathExists=/opt/vmsec-llm/llama-server
+[Service]
+User=vmsec-llm
+Group=vmsec-llm
+ExecStart=/bin/sh -c 'N=$$(nproc); T=$$((N - 2)); [ "$$T" -gt 16 ] && T=16; [ "$$T" -lt 1 ] && T=1; exec /opt/vmsec-llm/llama-server -m /var/lib/vmsec-models/current.gguf --alias vmsec --host 127.0.0.1 --port 8081 --jinja --reasoning-budget 0 -c 8192 -np 1 --cache-ram 1024 --threads "$$T" --threads-batch "$$T" --no-webui'
+WorkingDirectory=/
+UMask=0077
+Nice=10
+CPUWeight=20
+IOWeight=20
+MemoryHigh=9G
+MemoryMax=10G
+OOMScoreAdjust=500
+TasksMax=64
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ReadOnlyPaths=/var/lib/vmsec-models
+InaccessiblePaths=-/var/lib/vmsec
+InaccessiblePaths=-/etc/vmsec
+InaccessiblePaths=-/var/cache/vmsec
+NoNewPrivileges=yes
+CapabilityBoundingSet=
+AmbientCapabilities=
+RestrictSUIDSGID=yes
+RemoveIPC=yes
+LockPersonality=yes
+RestrictRealtime=yes
+RestrictNamespaces=yes
+ProtectKernelTunables=yes
+ProtectKernelModules=yes
+ProtectKernelLogs=yes
+ProtectControlGroups=yes
+ProtectClock=yes
+ProtectHostname=yes
+ProtectProc=invisible
+SystemCallArchitectures=native
+SystemCallFilter=@system-service
+SystemCallFilter=~@privileged @mount @debug @cpu-emulation @obsolete @raw-io @reboot @swap @module
+SystemCallErrorNumber=EPERM
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+IPAddressDeny=any
+IPAddressAllow=localhost
+Restart=no
+TimeoutStartSec=300
+TimeoutStopSec=10

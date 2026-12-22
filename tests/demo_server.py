@@ -1,5 +1,6 @@
 """예시 데이터로 화면을 띄운다. 사용: python tests/demo_server.py [포트] — 관리자 암호는 README.md에 있는 예시 값"""
 import copy, json, os, sys, tempfile
+os.environ.setdefault('SC_MFA', '0')      # 예시 화면은 2단계 인증 없이 연다. 2단계 인증 시험은 tests/auth.py
 HERE = os.path.dirname(os.path.abspath(__file__)); D = os.environ.setdefault('SC_DATA', tempfile.mkdtemp(prefix='vmsec-demo-')); os.environ['SC_PORT'] = sys.argv[1] if len(sys.argv) > 1 else '8910'
 sys.path[:0] = [HERE + '/../app', HERE + '/../vendor']
 import rules, server as S
@@ -7,8 +8,9 @@ S.setpw('Demo-only-2026!'); d = json.load(open(HERE + '/../demo/demo.json', enco
 S.wr('envs.json', {k: dict(name='Production (example)', vc='vcenter.example.com', user='administrator@vsphere.local', nsx='nsx.example.com', nsxuser='audit', pin='ab' * 32, nsxpin='cd' * 32, ldappin='')})
 M = lambda t, h, u, v, x: dict(k=t, host=h, ip='', ver=v, err='', v=x)
 d['mg'] = [M('ops', 'operations.example.com', 'admin', '8.18.4.24871725', dict(SESSION_TIMEOUT_IN_MINUTES='30', ALLOW_CONCURRENT_LOGIN_SESSIONS='true', ENABLE_CERTIFICATE_VALIDATION_STANDARD_WAY='false', ACTIVATE_CREDENTIAL_OWNERSHIP='true', ALLOW_NON_IMPORTED_VIDM_USERS_ACCESS='true', ACTION_RETENTION_IN_DAYS='14', TELEMETRY_ENABLED='true')),
-    M('srm', 'srm.example.com', 'admin', '9.0.2.8714', dict(time=dict(mode='NTP', ntp=['192.0.2.10']), syslog=[]))]
-d['apps'] = [a for a in d['apps'] if a['vm'] not in ('operations01', 'srm01')]
+    M('srm', 'srm.example.com', 'admin', '9.0.2.8714', dict(time=dict(mode='NTP', ntp=['192.0.2.10']), syslog=[])),
+    M('avi', 'avi.example.com', 'admin', '30.2.2', dict(basic=True, http=False, ntp=['192.0.2.10', '192.0.2.11'], lock=5, backup=dict(on=True, remote=[]), syslog=[]))]
+d['apps'] = [a for a in d['apps'] if a['vm'] not in ('operations01', 'srm01') and 'avi' not in (a.get('product') or a.get('name') or '').lower()]
 def step(at, n):      # 조치 전 상태를 만들어 이력에 넣는다
     x = copy.deepcopy(d); x['at'] = at
     for i, h in enumerate(x['hosts']):
@@ -27,4 +29,4 @@ def vcf(k2, name, vc, nsx, n, mg):      # VCF 9.1.1 도메인 예시
 DM = lambda n, t, c: dict(name=n, type=t, status='ACTIVE', sso='vsphere.local', vc=[dict(host=c + '-vc01.example.com', ver='9.1.1.0100.25784172')], nsx=c + '-nsx.example.com', nsxver='9.1.1.0100.25762940')
 vcf('edemo00000002', 'Seoul VCF mgmt', 'm01-vc01.example.com', 'm01-nsx.example.com', 4, [M('sddc', 'sddc.example.com', 'admin@local', '9.1.1.0200.25801071', dict(domains=[DM('mgmt', 'MANAGEMENT', 'm01'), DM('wld01', 'VI', 'w01')], backup=dict(on=True, to=['sftp.example.com (SFTP)'], plan=0), ntp=['192.0.2.10', '192.0.2.11'], dns=['192.0.2.10'], ceip='DISABLED', certs=[dict(name='m01-vc01.example.com', type='VCENTER', end='2028-12-10'), dict(name='sddc.example.com', type='SDDC_MANAGER', end='2027-01-30')]))])
 vcf('edemo00000003', 'Seoul VCF wld01', 'w01-vc01.example.com', 'w01-nsx.example.com', 6, [])
-print('http://127.0.0.1:%s' % os.environ['SC_PORT'], [x['cnt']['fail'] for x in S.rd(k + '-history.json')], flush=True); S.Server(('127.0.0.1', int(os.environ['SC_PORT'])), S.H).serve_forever()
+print('http://127.0.0.1:%s' % os.environ['SC_PORT'], [x['cnt']['fail'] for x in S.rd(k + '-history.json')], flush=True); S.model.watch(); S.Server(('127.0.0.1', int(os.environ['SC_PORT'])), S.H).serve_forever()

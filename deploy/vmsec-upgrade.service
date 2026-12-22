@@ -1,0 +1,6 @@
+[Unit]
+Description=Apply a signed product upgrade file
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/vmsec-upgrade
+Environment=PYTHONDONTWRITEBYTECODE=1

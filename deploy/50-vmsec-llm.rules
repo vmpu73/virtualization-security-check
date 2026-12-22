@@ -1,0 +1,7 @@
+// 서비스 계정 vmsec 은 내장 AI 실행기 유닛의 시작과 중지만 할 수 있다. deploy/install.sh 가 /etc/polkit-1/rules.d/ 에 넣는다.
+polkit.addRule(function(action, subject) {
+    if (action.id == "org.freedesktop.systemd1.manage-units" && subject.user == "vmsec" &&
+        action.lookup("unit") == "vmsec-llm.service" && ["start", "stop"].indexOf(action.lookup("verb")) >= 0) {
+        return polkit.Result.YES;
+    }
+});

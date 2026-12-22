@@ -134,16 +134,25 @@ def result(i, d, SCG, vuln, S):
     c, k = i.split('-9.'); n = d.get('nsx') or {}; so = d.get('sso') or {}; pol = so.get('policy') or {}; vc = d['vc']; r = d.get('rest') or {}
     miss = (U, '이번 수집에서 읽지 않음', []); ask = (Q, '고객 확인 필요', [])
     if i in ('esx-9.forensic-snapshots','esx-9.memory-tiering-encryption','esx-9.vmotion-encryption-offload'): return (N, '이 버전에 없는 설정', []) if any(x in d['version'] for x in ('8.0','7.0')) or H and SCG[i]['config_parameter'] not in H[0]['adv'] and 'dcuiShell' in H[0] else miss
+    ended = lambda x: tup(x)[:2] < (6, 5) or (x in ENDLIFE and ENDLIFE[x] < d['at'][:10])      # 6.5보다 오래된 버전은 표에 없어도 지원 종료
+    def patched(comp):      # 미적용이 없어도 확인이 필요한 권고가 남았거나 대조한 권고가 없으면 충족으로 세지 않는다
+        x = [v for v in vuln if v['comp'] == comp]; b = sorted({v['id'] for v in x if v['status'] == F}); w = sorted({v['id'] for v in x if v['status'] == R})
+        if b: return F, '미적용 보안 권고 %d건' % len(b), b
+        if w: return R, '적용 여부 확인이 필요한 권고 %d건' % len(w), w
+        return (P, '확인한 권고 모두 적용', []) if x else (R, '이 버전에 대조할 권고가 없음. 지원 버전인지 확인 필요', [])
     hosts = lambda f, bad, good, s=F: ((s, '호스트 %d대 중 %d대 %s' % (len(H), len(f), bad), f) if f else (P, good, []))
     if i not in T and c in ('esx','vcenter','vm','nsx'):   # 전용 규칙이 있는데 값이 없었던 항목
-        if c == 'nsx' and ap is not None and not n and not have('nsx') and not d.get('nsxerr'): return N, 'NSX 없음', []
+        if c == 'nsx' and (d.get('nsxerr') or n.get('err')): return miss
+        if c == 'nsx' and ap is not None and not n and not have('nsx'): return N, 'NSX 없음', []
+        if c == 'vcenter' and not r: return miss      # vCenter 관리 화면(5480) API를 읽지 못했으면 대상 없음이 아니라 미수집
+        if c == 'esx' and not H: return miss
         return (N, '이 환경에 대상이 없거나 이 버전에 없는 설정', []) if H and 'dcuiShell' in H[0] else miss
     if c == 'esx':
+        if not H: return miss
         if k == 'supported' or k == 'updates':
-            if k == 'updates':
-                x = [v for v in vuln if v['comp'] == 'ESX']; b = {v['id'] for v in x if v['status'] == F}; return (F, '미적용 보안 권고 %d건' % len(b), sorted(b)) if b else (P, '확인한 권고 모두 적용', [])
-            e = {'.'.join(h['version'].split('.')[:2]) for h in H}; old = [x for x in e if x in ENDLIFE and ENDLIFE[x] < d['at'][:10]]
-            return (F, ', '.join('%s 지원 종료(%s)' % (x, ENDLIFE[x]) for x in old), []) if old else (P, ' · '.join('%s%s' % (x, ' — %s 종료 예정' % ENDLIFE[x] if x in ENDLIFE else '') for x in sorted(e)), [])
+            if k == 'updates': return patched('ESX')
+            e = {'.'.join(h['version'].split('.')[:2]) for h in H}; old = [x for x in e if ended(x)]
+            return (F, ', '.join('%s 지원 종료%s' % (x, '(%s)' % ENDLIFE[x] if x in ENDLIFE else '') for x in sorted(old)), []) if old else (P, ' · '.join('%s%s' % (x, ' — %s 종료 예정' % ENDLIFE[x] if x in ENDLIFE else '') for x in sorted(e)), [])
         if k == 'hardware-tpm':
             f = [h['name'] for h in H if str(h.get('tpm')).lower() != 'true' or (h.get('hw') and not str(h['hw'].get('tpmVer')).startswith('2'))]; return hosts(f, 'TPM 2.0 없음', '모두 있음')
         if k == 'hardware-secureboot': return hosts([h['name'] for h in H if str(h.get('secureBootCap')).lower() != 'true'], '지원 · 사용 안 함', '모두 지원')
@@ -173,11 +182,10 @@ def result(i, d, SCG, vuln, S):
     if c == 'vcenter':
         num = lambda a: int(pol[a]) if (pol.get(a) or '').isdigit() else None
         if k in ('supported', 'vami-updates'):
-            if k == 'vami-updates':
-                b = {v['id'] for v in vuln if v['comp'] == 'vCenter' and v['status'] == F}; return (F, '미적용 보안 권고 %d건' % len(b), sorted(b)) if b else (P, '확인한 권고 모두 적용', [])
-            e = '.'.join(d['version'].split('.')[:2]); x = ENDLIFE.get(e); return (F, '%s 지원 종료(%s)' % (e, x), []) if x and x < d['at'][:10] else (P, e + (' — %s 종료 예정' % x if x else ''), [])
+            if k == 'vami-updates': return patched('vCenter')
+            e = '.'.join(d['version'].split('.')[:2]); x = ENDLIFE.get(e); return (F, '%s 지원 종료%s' % (e, '(%s)' % x if x else ''), []) if ended(e) else (P, e + (' — %s 종료 예정' % x if x else ''), [])
         if k.startswith(('account-lockout', 'password-')) :
-            if not pol: return miss
+            if not pol or any(num(a) is None for a in {'account-lockout-duration': ['vmwPasswordChangeAutoUnlockIntervalSec'], 'account-lockout-max-attempts': ['vmwPasswordChangeMaxFailedAttempts'], 'account-lockout-reset': ['vmwPasswordChangeFailedAttemptIntervalSec'], 'password-history': ['vmwPasswordProhibitedPreviousCount'], 'password-max-age': ['vmwPasswordLifetimeDays']}.get(k, ['vmwPasswordMinLength'])): return miss
             if k == 'account-lockout-duration': v = num('vmwPasswordChangeAutoUnlockIntervalSec'); return P if v == 0 or v >= 300 else F, '%d초' % v, []
             if k == 'account-lockout-max-attempts': v = num('vmwPasswordChangeMaxFailedAttempts'); return P if 0 < v <= 5 else F, '%d회' % v, []
             if k == 'account-lockout-reset': v = num('vmwPasswordChangeFailedAttemptIntervalSec'); return P if v >= 900 else F, '%d초' % v, []
@@ -209,10 +217,11 @@ def result(i, d, SCG, vuln, S):
         if k == 'ft-encrypted': return (N, 'Fault Tolerance를 쓰는 VM 없음', []) if V and 'ft' in V[0] else miss
         b = ['%s — %s' % (v['name'], v['hw']) for v in V if tup(v['hw'])[:1] < (17,)]; return (F, 'VM %d대 중 %d대가 17 미만' % (len(V), len(b)), b) if b else (P, '모두 17 이상', [])
     if c == 'nsx':
+        if d.get('nsxerr') or n.get('err'): return miss
         if ap is not None and not n and not have('nsx'): return N, 'NSX 없음', []
         T0, T1 = n.get('t0'), n.get('t1')
         if T0 is None or T1 is None: return miss
-        if k == 'bgp-encryption': x = [(t['name'], b) for t in T0 for b in t.get('bgpnb') or []]; f = ['%s — %s' % (a, b['a']) for a, b in x if not b['pw']]; return (N, 'BGP 이웃 없음', []) if not x else (F, '이웃 %d개 중 %d개 인증 없음' % (len(x), len(f)), f) if f else (P, '모두 인증', [])
+        if k == 'bgp-encryption': x = [(t['name'], b) for t in T0 for b in t.get('bgpnb') or []]; f = ['%s — %s' % (a, b['a']) for a, b in x if b['pw'] is False or b['pw'] == '']; w = ['%s — %s' % (a, b['a']) for a, b in x if b['pw'] is None]; return (N, 'BGP 이웃 없음', []) if not x else (F, '이웃 %d개 중 %d개 인증 없음' % (len(x), len(f)), f) if f else (R, '이웃 %d개의 인증 설정을 읽지 못함. NSX 화면에서 확인 필요' % len(w), w) if w else (P, '모두 인증', [])
         if k == 'ibgp-source-loopback': x = [t for t in T0 if any(b['ras'] == (t.get('bgp') or {}).get('local_as_num') for b in t.get('bgpnb') or [])]; f = [t['name'] for t in x if not t['loop']]; return (N, 'iBGP 이웃 없음', []) if not x else (F, 'Loopback 없음', f) if f else (R, 'Loopback 있음 · 연결 주소 확인 필요', [])
         if k == 'ospf-encryption': x = [t for t in T0 if t.get('ospf')]; f = [t['name'] for t in x if not t['ospfa'] or any(m in (None, 'NONE') for m in t['ospfa'])]; return (N, 'OSPF를 쓰지 않음', []) if not x else (F, '인증 없음', f) if f else (P, '인증 사용', [])
         if k == 'routing-protocols-unused': f = ['%s — BGP가 켜져 있지만 이웃 없음' % t['name'] for t in T0 if (t.get('bgp') or {}).get('enabled') and not t.get('bgpnb')]; return (R, '%d개 확인 필요' % len(f), f) if f else (P, '쓰는 것만 켜짐', [])
@@ -221,6 +230,7 @@ def result(i, d, SCG, vuln, S):
         if k == 'multicast-disable' and not T0: return N, 'Tier-0 게이트웨이 없음', []
         if k == 'multicast-disable' and all(t.get('mcast') is None for t in T0): return miss
         if k == 'multicast-disable': x = [t['name'] for t in T0 if t.get('mcast')]; return (R, '%d개에서 사용 중' % len(x), x) if x else (P, '사용 안 함', [])
+        if k in ('t0-ipv6-hop-limit', 't1-ipv6-hop-limit') and n.get('hop') is None or k == 'log-level' and not n.get('svc'): return miss
         if k in ('t0-ipv6-hop-limit', 't1-ipv6-hop-limit'): x = ['%s — %s' % (a.rsplit('/', 1)[-1], v) for a, v in (n.get('hop') or {}).items() if v is not None and v < 32]; return (F, '32 미만 프로필 %d개' % len(x), x) if x else (P, '모두 32 이상', [])
         if k == 'log-level': x = ['%s — %s' % z for z in (n.get('svc') or {}).items() if z[1] and z[1].upper() != 'INFO']; return (F, 'INFO가 아닌 서비스 %d개' % len(x), x) if x else (P, 'INFO', [])
         if k == 't1-inactive-interfaces': x = [t['name'] for t in T1 if not t['linked']]; return (R, '외부 게이트웨이에 연결되지 않은 T1 %d개' % len(x), x) if x else (P, '모두 연결됨', [])
@@ -261,6 +271,8 @@ def complete(d, SCG, S, vuln):
     o = []
     for i, s in SCG.items():
         if i in S: continue
-        a, t, w = title(i); st, v, rows = result(i, d, SCG, vuln, S)
+        a, t, w = title(i)
+        try: st, v, rows = result(i, d, SCG, vuln, S)
+        except Exception: st, v, rows = U, '값을 판정하지 못함', []      # 한 통제의 예상 못 한 값 때문에 전체가 멈추지 않게 한다
         o.append((a, i, t, w, MAN if st in (Q, U, N, R) or a == HW else PART, '확인 위치: ' + s['setting_location'] if st == Q and s['setting_location'] not in ('', 'N/A') else HOW.get(i, '적용하기 전에 쓰는 곳이 있는지 확인합니다.'), st, v, rows))
     return o

@@ -28,7 +28,7 @@ class Client:
     def raw(self, path, m='GET', body=None, headers=None):
         c = Conn(self.host, self.pin, port=self.port)
         try:
-            c.request(m, path, body, {**self.h, **(headers or {})}); r = c.getresponse(); b = r.read(); self.last = r.status; return r.status, b
+            c.request(m, path, body, {**self.h, **(headers or {})}); r = c.getresponse(); b = r.read(); self.last = r.status; self.hd = r.getheaders(); return r.status, b
         finally: c.close()
     def get(self, path, m='GET'):
         """장비가 바쁘면 잠시 뒤 다시 읽는다. 세 번 안 되면 None"""

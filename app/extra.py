@@ -48,16 +48,17 @@ def nsx(host, pin, user, pw):
     v = call(b + '/api/v1/node/version', h)
     if not v: return {'err': 'NSX 사용자 이름 또는 암호가 맞지 않습니다.' if cli.last in (401, 403) else 'NSX에 접속하지 못했습니다.'}
     d = dict(version=v.get('product_version'), node=v.get('node_version'))
-    pol = (call(b + P + '/domains/default/security-policies?page_size=1000', h) or {}).get('results', [])
-    d['policies'] = [dict(name=p['display_name'], cat=p.get('category'), id=p['id'], disabled=False) for p in pol]
+    res = lambda p: (lambda x: x.get('results', []) if isinstance(x, dict) else None)(call(p, h))      # 호출이 실패하면 빈 목록이 아니라 None: 못 읽은 것을 없음으로 판정하지 않는다
+    pol = res(b + P + '/domains/default/security-policies?page_size=1000')
+    d['policies'] = None if pol is None else [dict(name=p['display_name'], cat=p.get('category'), id=p['id'], disabled=False) for p in pol]
     d['defrules'] = [dict(name=r['display_name'], action=r['action'], disabled=r.get('disabled', False), log=r.get('logged', False)) for r in (call(b + P + '/domains/default/security-policies/default-layer3-section/rules', h) or {}).get('results', [])]
-    m = next((p['id'] for p in pol if 'Malicious IP' in p['display_name']), None)
+    m = next((p['id'] for p in pol or [] if 'Malicious IP' in p['display_name']), None)
     d['malicious'] = [dict(action=r['action'], disabled=r.get('disabled', False)) for r in (call(b + P + '/domains/default/security-policies/%s/rules' % m, h) or {}).get('results', [])] if m else None
     d['exclude'] = (call(b + P + '/settings/firewall/security/exclude-list', h) or {}).get('members')
     d['idps'] = call(b + P + '/domains/default/intrusion-service-policies', h)
     d['backup'] = call(b + '/api/v1/cluster/backups/config', h); d['backup'] = d['backup'] and {'enabled': d['backup'].get('backup_enabled')}
     d['ssh'] = (call(b + '/api/v1/node/services/ssh', h) or {}).get('service_properties'); d['sshstate'] = (call(b + '/api/v1/node/services/ssh/status', h) or {}).get('runtime_state')
-    d['syslog'] = [x.get('server') for x in (call(b + '/api/v1/node/services/syslog/exporters', h) or {}).get('results', [])]
+    sl = res(b + '/api/v1/node/services/syslog/exporters'); d['syslog'] = None if sl is None else [x.get('server') for x in sl]
     d['auth'] = {k: v for k, v in (call(b + '/api/v1/node/aaa/auth-policy', h) or {}).items() if k in ('api_max_auth_failures', 'cli_max_auth_failures', 'minimum_password_length')}
     d['authall'] = {k: v for k, v in (call(b + '/api/v1/node/aaa/auth-policy', h) or {}).items() if not k.startswith('_')}
     a = call(b + '/api/v1/cluster/api-service', h); d['api'] = a and {k: a.get(k) for k in ('session_timeout', 'client_api_rate_limit', 'global_api_concurrency_limit', 'client_api_concurrency_limit', 'protocol_versions')}
@@ -66,15 +67,15 @@ def nsx(host, pin, user, pw):
     t = call(b + '/api/v1/telemetry/config', h); d['ceip'] = t and dict(on=t.get('ceip_acceptance'), sched=t.get('schedule_enabled'))
     d['lbfips'] = ((call(b + P + '/global-config', h) or {}).get('fips') or {}).get('lb_fips_enabled')
     d['users'] = [dict(name=u['username'], status=u.get('status')) for u in (call(b + '/api/v1/node/users', h) or {}).get('results', [])]
-    d['t0'] = []
-    for t in (call(b + P + '/tier-0s?page_size=1000', h) or {}).get('results', []):
+    t0 = res(b + P + '/tier-0s?page_size=1000'); d['t0'] = None if t0 is None else []
+    for t in t0 or []:
         for l in (call(b + P + '/tier-0s/%s/locale-services' % t['id'], h) or {}).get('results', []):
             q = b + P + '/tier-0s/%s/locale-services/%s' % (t['id'], l['id'])
             d['t0'].append(dict(name=t['display_name'], dhcp=bool(t.get('dhcp_config_paths')), rpf=[[i['display_name'], i.get('urpf_mode')] for i in (call(q + '/interfaces', h) or {}).get('results', [])],
-                bgpnb=[dict(a=n.get('neighbor_address'), pw=n.get('password_set'), ras=str(n.get('remote_as_num'))) for n in (call(q + '/bgp/neighbors', h) or {}).get('results', [])], bgp={k: v for k, v in (call(q + '/bgp', h) or {}).items() if k in ('enabled', 'local_as_num')}, ospf=(call(q + '/ospf', h) or {}).get('enabled'), ospfa=[a.get('authentication', {}).get('mode') for a in (call(q + '/ospf/areas', h) or {}).get('results', [])],
+                bgpnb=[dict(a=n.get('neighbor_address'), pw=n['password_set'] if 'password_set' in n else bool(n['password']) if 'password' in n else None, ras=str(n.get('remote_as_num'))) for n in (call(q + '/bgp/neighbors', h) or {}).get('results', [])], bgp={k: v for k, v in (call(q + '/bgp', h) or {}).items() if k in ('enabled', 'local_as_num')}, ospf=(call(q + '/ospf', h) or {}).get('enabled'), ospfa=[a.get('authentication', {}).get('mode') for a in (call(q + '/ospf/areas', h) or {}).get('results', [])],
                 loop=any(i.get('type') == 'LOOPBACK' for i in (call(q + '/interfaces', h) or {}).get('results', [])), maxr=[[n['display_name'], all(f.get('maximum_routes') for f in n.get('route_filtering') or [{}])] for n in (call(q + '/bgp/neighbors', h) or {}).get('results', [])], mcast=(call(q + '/multicast', h) or ({'enabled': False} if cli.last == 404 else {})).get('enabled')))
-    d['t1'] = [dict(name=t['display_name'], dhcp=bool(t.get('dhcp_config_paths')), linked=bool(t.get('tier0_path')), nd=t.get('ipv6_profile_paths') or []) for t in (call(b + P + '/tier-1s?page_size=1000', h) or {}).get('results', [])]
-    d['hop'] = {p['path']: (p.get('ra_config') or {}).get('hop_limit') for p in (call(b + P + '/ipv6-ndra-profiles', h) or {}).get('results', [])}
-    d['nodes'] = len((call(b + '/api/v1/cluster/nodes', h) or {}).get('results', [])); d['svc'] = {x['service_name']: (x.get('service_properties') or {}).get('logging_level') for x in (call(b + '/api/v1/node/services', h) or {}).get('results', [])}
+    t1 = res(b + P + '/tier-1s?page_size=1000'); d['t1'] = None if t1 is None else [dict(name=t['display_name'], dhcp=bool(t.get('dhcp_config_paths')), linked=bool(t.get('tier0_path')), nd=t.get('ipv6_profile_paths') or []) for t in t1]
+    hp = res(b + P + '/ipv6-ndra-profiles'); d['hop'] = None if hp is None else {p['path']: (p.get('ra_config') or {}).get('hop_limit') for p in hp}
+    d['nodes'] = len((call(b + '/api/v1/cluster/nodes', h) or {}).get('results', [])); sv = res(b + '/api/v1/node/services'); d['svc'] = None if sv is None else {x['service_name']: (x.get('service_properties') or {}).get('logging_level') for x in sv}
     d['roles'] = [dict(name=r.get('display_name'), type=r.get('type'), roles=[q['role'] for q in r.get('roles', [])]) for r in (call(b + '/policy/api/v1/aaa/role-bindings', h) or {}).get('results', [])]
     return d

@@ -1,10 +1,10 @@
 # -*- coding: utf-8 -*-
 """진단 규칙. 출처 '공식' = SCG 9.1 통제 ID · 권장값 그대로, '자체' = 공식 기준이 없어 설계한 점검."""
 import csv, datetime as dt, os, re
-import advisories, kisa, mgmt, more, rest, scg8, summary, ko
+import advisories, kisa, mgmt, more, rest, scg8, propose, summary, ko, adopt
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCG = {r['id']: r for r in csv.DictReader(open(os.path.join(HERE, 'data/controls.csv'), encoding='utf-8-sig'))}
-P, F, N, R = 'pass', 'fail', 'na', 'review'
+P, F, N, R, U = 'pass', 'fail', 'na', 'review', 'unread'
 
 def adv(key, ok, show=lambda v: v or '(비어 있음)'):
     def f(h):
@@ -36,7 +36,8 @@ def admgrp(h):
     s = v or '(비어 있음)'
     return (F if v.strip().lower() == 'esx admins' else P), s + (' · AD 가입: ' + h['adDomain'] if h.get('adDomain') else ' · AD 미가입')
 def scratch(h):
-    v = h['adv'].get('ScratchConfig.CurrentScratchLocation', '')
+    v = h['adv'].get('ScratchConfig.CurrentScratchLocation')
+    if v is None: return N, '값을 읽지 못함'
     return (F if v.startswith('/tmp') or not v else P), v or '(비어 있음)'
 def lockdown(h):
     v = h.get('lockdown', '')
@@ -48,9 +49,9 @@ def accept(h):
     return (F if v == 'CommunitySupported' else P), v
 def fwopen(h):
     e = set(h.get('enabledRulesets') or []); o = [x for x in (h.get('openRulesets') or []) if x in e]
-    if not e: return N, '값을 읽지 못함'
+    if not e or h.get('openRulesets') is None: return N, '값을 읽지 못함'      # 허용 주소 목록을 못 읽었으면 충족으로 세지 않는다
     k = [x for x in o if x in ('sshServer', 'webAccess', 'vSphereClient', 'CIMSLP', 'NFC')]
-    return (F if k else P), '모든 IP 허용 %d개%s' % (len(o), ' (' + ', '.join(k) + ' 포함)' if k else '')
+    return (F if k else R if o else P), '모든 IP 허용 %d개%s' % (len(o), ' (' + ', '.join(k if k else o[:6]) + (' 포함' if k else '') + ')' if o else '')
 def ntp(h):
     n = h.get('ntp') or []
     return (P if len(n) >= 2 else R if n else F), ', '.join(n) or '(없음)'
@@ -103,13 +104,16 @@ SIMPLE = [  # (영역, SCG ID, 한글 제목, 왜, 조치 유형, 조치할 때)
  (C,'esx-9.log-forwarding-tls-x509','원격 로그 인증서 엄격 검사','공식 문서끼리 권고가 다릅니다. 보안 가이드는 켜라고 하고, 제품 문서는 인증 목적 외에는 켜지 말라고 합니다.',MAN,'로그가 끊길 수 있으니 시험 뒤 결정합니다.'),
  (C,'esx-9.log-level','로그 상세 수준','너무 낮으면 침해 흔적이 남지 않습니다.',AUTO,'업무 영향이 없습니다.'),
 ]
+# 숫자 기준의 방향. le: 0이 아니면서 기준 이하(시간 제한, 실패 횟수), ge: 기준 이상(잠금 시간, 암호 이력, 저장 용량)
+DIR = {'esx-9.shell-interactive-timeout': 'le', 'esx-9.shell-timeout': 'le', 'esx-9.account-lockout-max-attempts': 'le', 'esx-9.ad-admin-validate-interval': 'le', 'esx-9.api-soap-timeout': 'le', 'esx-9.dcui-timeout': 'le', 'esx-9.session-timeout': 'le',
+       'esx-9.account-lockout-duration': 'ge', 'esx-9.account-password-history': 'ge', 'esx-9.log-audit-local-capacity': 'ge'}
 def simple(rid):
     want = SCG[rid]['suggested_value'].strip()
     def f(h):
         v = h['adv'].get(SCG[rid]['config_parameter'])
         if v is None: return N, '이 버전에 없는 설정'
-        ok = v.strip().lower() == want.lower()
-        if rid == 'esx-9.log-audit-local-capacity': ok = num(v) >= int(want)
+        ok = v.strip().lower() == want.lower(); dr = DIR.get(rid)
+        if dr and num(v) >= 0: ok = 0 < num(v) <= int(want) if dr == 'le' else num(v) >= int(want)      # 기준보다 더 엄격한 값도 충족
         return (P if ok else R if rid == 'esx-9.log-forwarding-tls-x509' else F), YN.get(v.lower(), v) or '(비어 있음)'
     return f
 HOST += [(a, i, t, w, k, how, simple(i)) for a, i, t, w, k, how in SIMPLE]
@@ -138,63 +142,86 @@ def vc_rules(d):
     add(G,'RW.admin-count','vCenter 관리자 권한 보유자','관리자 권한이 직접 부여된 대상이 많을수록 뚫릴 곳이 많습니다. 서비스 계정도 포함됩니다.',MAN,'쓰지 않는 계정을 회수합니다. 제품이 만든 서비스 계정은 두고 확인만 합니다.',(R,'%d건 (개별 계정 %d건)' % (len(ad),len(us))),ad)
     try: ex = int(d['vc'].get('VirtualCenter.VimPasswordExpirationInDays') or -1)
     except ValueError: ex = -1
-    add(G,'vcenter-9.vpxuser-rotation','호스트 관리 계정(vpxuser) 암호 교체 주기','vCenter가 호스트를 관리할 때 쓰는 계정입니다.',AUTO,'업무 영향이 없습니다.',(N,'값을 읽지 못함') if ex < 0 else ((P if ex <= 30 else F),'%d일' % ex),[])
+    add(G,'vcenter-9.vpxuser-rotation','호스트 관리 계정(vpxuser) 암호 교체 주기','vCenter가 호스트를 관리할 때 쓰는 계정입니다.',AUTO,'업무 영향이 없습니다.',(U,'값을 읽지 못함') if ex < 0 else ((P if ex <= 30 else F),'%d일' % ex),[])
     for k, rid, t in (('ha','vcenter-9.service-resilience-ha','클러스터 HA'),('drs','vcenter-9.drs','클러스터 DRS')):
         b = [c['name'] for c in d['clusters'] if c[k] != 'True']
         add(G,rid,t,'장애가 나거나 호스트를 비워 패치할 때 필요합니다.',AUTO if k=='ha' else PART,'설정 전에 여유 자원을 확인합니다.',one(b,'%d개 클러스터 꺼짐','모두 켜짐',F) if d['clusters'] else (N,'클러스터 없음'),b)
     r = d.get('rest') or {}
     if r:
-        add(A,'vcenter-9.ssh','vCenter SSH','공격자는 vCenter에 SSH로 들어와 원격 제어 도구를 설치합니다.',AUTO,'업무 영향이 없습니다. 필요할 때만 활성화합니다.',(N,'값을 읽지 못함') if r.get('ssh') is None else (F,'켜짐') if r['ssh'] else (P,'꺼짐'),[])
-        add(A,'vcenter-9.vami-firewall-restrict-access','vCenter 관리 접근 제한','허용 규칙이 없으면 vCenter에 닿는 모든 PC에서 인증 우회 취약점을 노릴 수 있습니다.',PART,'관리 PC 대역을 먼저 허용하고 접속을 확인합니다.',(N,'값을 읽지 못함') if r.get('fw') is None else (P,'규칙 %d개' % len(r['fw'])) if r['fw'] else (F,'규칙 없음 (모두 허용)'),[])
+        add(A,'vcenter-9.ssh','vCenter SSH','공격자는 vCenter에 SSH로 들어와 원격 제어 도구를 설치합니다.',AUTO,'업무 영향이 없습니다. 필요할 때만 활성화합니다.',(U,'값을 읽지 못함') if r.get('ssh') is None else (F,'켜짐') if r['ssh'] else (P,'꺼짐'),[])
+        add(A,'vcenter-9.vami-firewall-restrict-access','vCenter 관리 접근 제한','허용 규칙이 없으면 vCenter에 닿는 모든 PC에서 인증 우회 취약점을 노릴 수 있습니다.',PART,'관리 PC 대역을 먼저 허용하고 접속을 확인합니다.',vamifw(r.get('fw')),[])
         sl = r.get('syslog')
-        add(C,'vcenter-9.log-forwarding','vCenter 원격 로그','vCenter가 장악되면 안의 기록은 믿을 수 없습니다.',AUTO,'로그 서버 주소가 필요합니다.',(N,'값을 읽지 못함') if sl is None else (P,', '.join(x['hostname']+' '+x['protocol'] for x in sl)) if sl else (F,'없음'),[])
+        add(C,'vcenter-9.log-forwarding','vCenter 원격 로그','vCenter가 장악되면 안의 기록은 믿을 수 없습니다.',AUTO,'로그 서버 주소가 필요합니다.',(U,'값을 읽지 못함') if sl is None else (P,', '.join(x['hostname']+' '+x['protocol'] for x in sl)) if sl else (F,'없음'),[])
         nt = r.get('ntp')
-        add(C,'vcenter-9.time','vCenter 시간 서버','시간이 어긋나면 사건 순서를 맞출 수 없습니다. 2대 이상은 자체 기준입니다.',AUTO,'업무 영향이 없습니다.',(N,'값을 읽지 못함') if nt is None else ((P if len(nt)>1 else R if nt else F), ', '.join(nt) or '없음'),[])
+        add(C,'vcenter-9.time','vCenter 시간 서버','시간이 어긋나면 사건 순서를 맞출 수 없습니다. 2대 이상은 자체 기준입니다.',AUTO,'업무 영향이 없습니다.',(U,'값을 읽지 못함') if nt is None else ((P if len(nt)>1 else R if nt else F), ', '.join(nt) or '없음'),[])
         bk = r.get('backup')
-        add(BK,'RW.vc-backup','vCenter 정기 백업','vCenter가 파괴되면 이 백업이 없을 때 전체 구성을 다시 만들어야 합니다.',AUTO,'백업 서버가 필요합니다. 쓰기 권한은 백업 계정에만 줍니다(VMSA-2026-0012 권고).',(N,'값을 읽지 못함') if bk is None else (P,'일정 %d개' % len(bk)) if bk else (F,'일정 없음'),[])
+        add(BK,'RW.vc-backup','vCenter 정기 백업','vCenter가 파괴되면 이 백업이 없을 때 전체 구성을 다시 만들어야 합니다.',AUTO,'백업 서버가 필요합니다. 쓰기 권한은 백업 계정에만 줍니다(VMSA-2026-0012 권고).',(U,'값을 읽지 못함') if bk is None else (P,'일정 %d개' % len(bk)) if bk else (F,'일정 없음'),[])
     n = d.get('nsx') or {}
     if n:
         df = [x for x in n['defrules'] if x['name'] not in ('Default Rule NDP','Default Rule DHCP')]
         op = [x for x in df if x['action'] == 'ALLOW' and not x['disabled']]
-        add(NS,'RW.dfw-default','분산 방화벽 기본 규칙','모두 허용이면 감염된 VM 한 대가 옆 VM으로 바로 번집니다. 차단이 목표입니다.',MAN,'허용할 통신을 먼저 파악한 뒤 바꿉니다. 바로 차단하면 업무가 멈춥니다.',(N,'값을 읽지 못함') if not df else (F,'모두 허용') if op else (P,'차단'),[])
-        qs = [p['name'] for p in n['policies'] if re.search('quarantine|isolat|격리',p['name'],re.I)]
-        add(NS,'RW.quarantine','감염 VM 격리 정책','감염된 VM에 태그 하나를 붙여 바로 끊을 수 있어야 합니다. 정책 이름으로 찾은 결과입니다.',AUTO,'태그를 붙이기 전에는 영향이 없습니다.',(P,', '.join(qs)) if qs else (F,'없음'),[])
+        add(NS,'RW.dfw-default','분산 방화벽 기본 규칙','모두 허용이면 감염된 VM 한 대가 옆 VM으로 바로 번집니다. 차단이 목표입니다.',MAN,'허용할 통신을 먼저 파악한 뒤 바꿉니다. 바로 차단하면 업무가 멈춥니다.',(U,'값을 읽지 못함') if not df else (F,'모두 허용') if op else (P,'차단'),[])
+        qs = [p['name'] for p in n.get('policies') or [] if re.search('quarantine|isolat|격리',p['name'],re.I)]
+        add(NS,'RW.quarantine','감염 VM 격리 정책','감염된 VM에 태그 하나를 붙여 바로 끊을 수 있어야 합니다. 정책 이름으로 찾은 결과입니다.',AUTO,'태그를 붙이기 전에는 영향이 없습니다.',(U,'값을 읽지 못함') if n.get('policies') is None else (P,', '.join(qs)) if qs else (F,'없음'),[])
         ex = n.get('exclude')
-        add(NS,'RW.dfw-exclude','방화벽 제외 목록','이 목록의 VM은 분산 방화벽이 보호하지 않습니다.',PART,'꼭 필요한 대상만 남깁니다.',(N,'값을 읽지 못함') if ex is None else one([e.rsplit('/',1)[-1] for e in ex],'%d개 그룹','없음'),[e.rsplit('/',1)[-1] for e in ex or []])
+        add(NS,'RW.dfw-exclude','방화벽 제외 목록','이 목록의 VM은 분산 방화벽이 보호하지 않습니다.',PART,'꼭 필요한 대상만 남깁니다.',(U,'값을 읽지 못함') if ex is None else one([e.rsplit('/',1)[-1] for e in ex],'%d개 그룹','없음'),[e.rsplit('/',1)[-1] for e in ex or []])
         ml = n.get('malicious')
-        add(NS,'RW.malicious-ip','알려진 악성 IP 차단','공격자 서버와의 통신을 막는 기본 제공 규칙입니다.',PART,'IP 목록 자동 갱신이 되는지도 확인합니다.',(N,'규칙 없음') if ml is None else (P,'켜짐') if any(not x['disabled'] and x['action'] != 'ALLOW' for x in ml) else (F,'꺼짐'),[])
+        add(NS,'RW.malicious-ip','알려진 악성 IP 차단','공격자 서버와의 통신을 막는 기본 제공 규칙입니다.',PART,'IP 목록 자동 갱신이 되는지도 확인합니다.',(U,'값을 읽지 못함') if n.get('policies') is None else (N,'규칙 없음') if ml is None else (P,'켜짐') if any(not x['disabled'] and x['action'] != 'ALLOW' for x in ml) else (F,'꺼짐'),[])
         ip = (n.get('idps') or {}).get('result_count')
-        add(NS,'RW.idps','침입 탐지 · 차단(IDS/IPS)','패치가 늦은 서버로 들어오는 공격을 잡습니다. 별도 라이선스가 필요합니다.',PART,'탐지로 먼저 돌려 False Positive를 확인한 뒤 차단으로 바꿉니다.',(N,'값을 읽지 못함') if ip is None else (P,'정책 %d개' % ip) if ip else (F,'정책 없음'),[])
+        add(NS,'RW.idps','침입 탐지 · 차단(IDS/IPS)','패치가 늦은 서버로 들어오는 공격을 잡습니다. 별도 라이선스가 필요합니다.',PART,'탐지로 먼저 돌려 False Positive를 확인한 뒤 차단으로 바꿉니다.',(U,'값을 읽지 못함') if ip is None else (P,'정책 %d개' % ip) if ip else (F,'정책 없음'),[])
         nb = n.get('backup')
-        add(BK,'nsx-9.backup','NSX 정기 백업','방화벽 정책과 네트워크 구성을 되살릴 유일한 수단입니다.',AUTO,'SFTP 서버가 필요합니다.',(N,'값을 읽지 못함') if not nb else (P,'켜짐') if nb['enabled'] else (F,'꺼짐'),[])
+        add(BK,'nsx-9.backup','NSX 정기 백업','방화벽 정책과 네트워크 구성을 되살릴 유일한 수단입니다.',AUTO,'SFTP 서버가 필요합니다.',(U,'값을 읽지 못함') if not nb else (P,'켜짐') if nb['enabled'] else (F,'꺼짐'),[])
         if n.get('ssh'): add(A,'nsx-9.ssh','NSX Manager SSH · root 로그인','네트워크 보안을 관리하는 장비에 직접 들어가는 통로입니다.',AUTO,'업무 영향이 없습니다.',(P if n['ssh'].get('start_on_boot') is False and not n['ssh'].get('root_login') else F,'부팅 시 시작 %s · root 로그인 %s' % ('켜짐' if n['ssh'].get('start_on_boot') else '꺼짐','허용' if n['ssh'].get('root_login') else '차단')),[])
-        add(C,'RW.nsx-syslog','NSX 원격 로그','방화벽 변경 기록을 장비 밖에 남깁니다.',AUTO,'로그 서버 주소가 필요합니다.',(P,', '.join(n['syslog'])) if n.get('syslog') else (F,'없음'),[])
+        add(C,'RW.nsx-syslog','NSX 원격 로그','방화벽 변경 기록을 장비 밖에 남깁니다.',AUTO,'로그 서버 주소가 필요합니다.',(U,'값을 읽지 못함') if n.get('syslog') is None else (P,', '.join(n['syslog'])) if n['syslog'] else (F,'없음'),[])
     if any('e3d' in v for v in V):
         g3 = [v['name'] for v in V if v['e3d']]
         add(D,'vm-9.deactivate-non-essential-3d-features','VM 3D 그래픽','켜진 VM은 호스트 탈출 취약점(CVE-2026-149556)의 통로가 됩니다.',PART,'화면이 필요 없는 서버 VM은 끕니다. VM을 꺼야 합니다.',one(g3,'%d대 켜짐','모두 꺼짐',F),g3)
     for m in mgmt.ok(d, 'sddc'):
         v = m['v']; b = v.get('backup'); c = v.get('certs'); nt = v.get('ntp'); lim = (dt.date.fromisoformat(d['at'][:10]) + dt.timedelta(days=60)).isoformat()
-        add(BK,'RW.vcf-backup','SDDC Manager 백업','VCF 구성 정보와 관리 계정을 되살릴 수단입니다. 없으면 장애 뒤 VCF를 다시 구성해야 합니다.',AUTO,'외부 SFTP 서버를 등록하고 정기 일정을 만듭니다.',(N,'값을 읽지 못함') if b is None else (F,'백업 서버 없음') if not b['on'] else (P,'일정 %d개' % b['plan']) if b['plan'] else (F,'백업 서버는 있지만 정기 일정 없음'),b['to'] if b else [])
+        add(BK,'RW.vcf-backup','SDDC Manager 백업','VCF 구성 정보와 관리 계정을 되살릴 수단입니다. 없으면 장애 뒤 VCF를 다시 구성해야 합니다.',AUTO,'외부 SFTP 서버를 등록하고 정기 일정을 만듭니다.',(U,'값을 읽지 못함') if b is None else (F,'백업 서버 없음') if not b['on'] else (P,'일정 %d개' % b['plan']) if b['plan'] else (F,'백업 서버는 있지만 정기 일정 없음'),b['to'] if b else [])
         x = ['%s — %s' % (q['name'], q['end']) for q in c or [] if q['end'] and q['end'] < lim]
-        add(rest.MG,'RW.vcf-certs','VCF 인증서 만료일','인증서가 만료되면 제품 사이 연결과 로그인이 끊깁니다. 60일은 자체 판정선입니다.',PART,'만료 전에 교체 일정을 잡습니다.',(N,'값을 읽지 못함') if c is None else (F,'60일 안에 만료 %d개' % len(x)) if x else (P,'인증서 %d개 모두 60일 넘게 남음' % len(c)),x)
-        add(rest.MG,'RW.vcf-time','SDDC Manager 시간 서버','시간이 어긋나면 인증과 작업이 실패하고 사건 순서를 맞출 수 없습니다. 2대 이상은 자체 기준입니다.',AUTO,'업무 영향이 없습니다.',(N,'값을 읽지 못함') if nt is None else ((P if len(nt) > 1 else R if nt else F), ', '.join(nt) or '없음'),[])
+        add(rest.MG,'RW.vcf-certs','VCF 인증서 만료일','인증서가 만료되면 제품 사이 연결과 로그인이 끊깁니다. 60일은 자체 판정선입니다.',PART,'만료 전에 교체 일정을 잡습니다.',(U,'값을 읽지 못함') if c is None else (F,'60일 안에 만료 %d개' % len(x)) if x else (P,'인증서 %d개 모두 60일 넘게 남음' % len(c)),x)
+        add(rest.MG,'RW.vcf-time','SDDC Manager 시간 서버','시간이 어긋나면 인증과 작업이 실패하고 사건 순서를 맞출 수 없습니다. 2대 이상은 자체 기준입니다.',AUTO,'업무 영향이 없습니다.',(U,'값을 읽지 못함') if nt is None else ((P if len(nt) > 1 else R if nt else F), ', '.join(nt) or '없음'),[])
         break
+    for m in mgmt.ok(d, 'avi'):      # Avi Load Balancer는 공식 보안 구성 가이드에 통제가 없어 자체 기준으로 본다
+        v = m['v']; b = v.get('backup'); nt = v.get('ntp'); sy = v.get('syslog'); lk = v.get('lock'); h = [m['host']]; un = (U, '값을 읽지 못함')
+        add(BK,'RW.avi-backup','Avi Controller 정기 백업','가상 서비스, 인증서, 정책을 되살릴 수단입니다. 컨트롤러 안에만 두면 컨트롤러와 함께 잃습니다.',AUTO,'원격 백업 서버(SCP 또는 SFTP)를 등록하고 정기 일정을 켭니다.',un if b is None else (F,'정기 백업 꺼짐') if not b['on'] else (P,'정기 백업 켜짐, 원격 저장 ' + ', '.join(b['remote'])) if b['remote'] else (R,'정기 백업 켜짐, 컨트롤러 안에만 저장'),h)
+        add(C,'RW.avi-syslog','Avi Controller 원격 로그','설정 변경과 로그인 기록을 장비 밖에 남깁니다.',AUTO,'로그 서버 주소가 필요합니다.',un if sy is None else (P,', '.join(sy)) if sy else (F,'없음'),h)
+        add(rest.MG,'RW.avi-time','Avi Controller 시간 서버','시간이 어긋나면 인증이 실패하고 사건 순서를 맞출 수 없습니다. 2대 이상은 자체 기준입니다.',AUTO,'업무 영향이 없습니다.',un if nt is None else ((P if len(nt) > 1 else R if nt else F), ', '.join(nt) or '없음'),h)
+        add(A,'RW.avi-basic-auth','Avi Controller API 기본 인증','기본 인증을 켜면 요청마다 암호가 실려 가고 세션 제한을 받지 않습니다.',AUTO,'기본 인증을 쓰는 자동화가 있으면 세션 인증으로 바꿉니다.',un if v.get('basic') is None else (F,'허용') if v['basic'] else (P,'차단'),h)
+        add(A,'RW.avi-https','Avi Controller 관리 화면 암호화','암호화하지 않은 접속으로 관리자 암호가 노출될 수 있습니다.',AUTO,'업무 영향이 없습니다.',un if v.get('http') is None else (F,'HTTP 접속 허용') if v['http'] else (P,'HTTPS만 사용'),h)
+        add(A,'RW.avi-lockout','Avi Controller 계정 잠금','암호를 계속 대입하는 공격을 막습니다. 5회 이하는 자체 기준입니다.',AUTO,'업무 영향이 없습니다.',un if lk is None else (P,'%d회 실패 시 잠금' % lk) if 0 < lk <= 5 else (F,'%d회' % lk if lk else '잠금 없음'),h)
     return o
 
+def vamifw(fw):
+    """vCenter 관리 방화벽. 규칙이 있다는 것만으로는 제한이 아니다: 전체 주소를 막는 규칙이 있고, 전체 주소를 허용하는 규칙이 없어야 충족"""
+    if fw is None: return U, '값을 읽지 못함'
+    if not fw: return F, '규칙 없음 (모두 허용)'
+    pol = lambda x: str(x.get('policy', '')).upper(); every = lambda x: str(x.get('prefix', '')) == '0' or str(x.get('address', '')) in ('0.0.0.0', '::')
+    if any('policy' not in x for x in fw): return R, '규칙 %d개. 내용을 읽지 못해 확인 필요' % len(fw)
+    if any(pol(x) == 'ACCEPT' and every(x) for x in fw): return F, '모든 주소를 허용하는 규칙 있음'
+    if not any(pol(x) in ('REJECT', 'IGNORE') and every(x) for x in fw): return F, '규칙 %d개. 나머지 주소를 막는 규칙 없음' % len(fw)
+    return P, '허용 %d개, 나머지 차단' % sum(pol(x) == 'ACCEPT' for x in fw)
+def safe(fn, h):      # 호스트 한 대의 예상 못 한 값 때문에 전체 판정이 멈추지 않게 한다
+    try: return fn(h)
+    except Exception: return N, '값을 판정하지 못함'
 def evaluate(d, ans=None):
     ans = ans or {}
-    hosts = [h for h in d['hosts'] if 'adv' in h]; out = []
+    hosts = [h for h in d['hosts'] if 'adv' in h]; out = []; skipped = len(d['hosts']) - len(hosts)
     def rec(area, rid, t, why, tier, how, st, val, rows, scope):
         s = SCG.get(rid)
         out.append(dict(area=area, id=rid, title=t, why=why, tier=tier, how=how, status=st, value=val, rows=rows, scope=scope,
             origin='공식' if s else '자체', prio=s['priority_base'] if s else '', want=ko.want(rid, s['suggested_value']) if s else '', want_en=s['suggested_value'] if s else '', url=s['source_url'] if s else '',
             otitle=s['title'] if s else '', where=(s['setting_location'] if s else ''), impact=(s['functional_impact'] if s else ''), feature=(s['component'] + ' · ' + s['feature'] if s else ''), cmd=(s['remediate_cmd'] if s and s['remediate_cmd'] != 'N/A' and 'No public API' not in s['remediate_cmd'] else '')))
     for area, rid, t, why, tier, how, fn in HOST:
-        rs = [(h['name'],) + fn(h) for h in hosts]
+        rs = [(h['name'],) + safe(fn, h) for h in hosts]
         c = {k: sum(1 for x in rs if x[1] == k) for k in (P, F, N, R)}
         if c[N] == len(rs) and rid in MORE: continue   # 이 환경에서 읽지 않은 추가 항목은 빼고 센다
         st = F if c[F] else R if c[R] else P if c[P] else N
         val = ('호스트 %d대 중 %d대 미충족' % (len(rs), c[F])) if c[F] else ('%d대 — %s' % (c[R], '; '.join(sorted({str(x[2]) for x in rs if x[1] == R})[:3]))) if c[R] else ('%d대 모두 충족' % c[P]) if c[P] else '해당 없음'
+        if not rs: st, val = U, '읽은 호스트 없음'
+        elif skipped and st == P: st, val = R, '읽은 %d대는 충족, %d대는 읽지 못해 확인 필요' % (c[P], skipped)      # 일부만 읽고 전체 충족이라고 하지 않는다
+        elif skipped and st == F: val += ', %d대는 읽지 못함' % skipped
         rec(area, rid, t, why, tier, how, st, val, [list(x) for x in rs], '호스트')
     for area, rid, t, why, tier, how, (st, val), det in vc_rules(d) + more.global_rules(d, SCG):
         rec(area, rid, t, why, tier, how, st, val, [[x, st, ''] for x in det], 'vCenter · VM')
@@ -209,9 +236,11 @@ def evaluate(d, ans=None):
         if not a: continue
         i['ans'] = a
         if i['status'] in ('ask', 'unread', R) and a.get('s') in (P, F, N): i['auto'] = i['status']; i['seen'] = i['value']; i['status'] = a['s']; i['value'] = '고객 답변' + (' — ' + a['note'] if a.get('note') else '')
+    for i in out:      # 8.0 기준 통제를 포함해 호스트 범위 전체: 못 읽은 호스트가 있으면 충족으로 세지 않는다
+        if i['scope'] == '호스트' and i['status'] == P and (skipped or not hosts) and '읽지 못' not in i['value']: i['status'], i['value'] = (U, '읽은 호스트 없음') if not hosts else (R, '읽은 %d대는 충족, %d대는 읽지 못해 확인 필요' % (len(hosts), skipped))
     S = {i['id']: i for i in out}; res = dict(advs=advisories.coverage(vuln), kevdate=advisories.KEVDATE, vmsadate=advisories.DB['made'], bridge=more.bridge(d), vuln=vuln, path=path(S, vuln), checklist=checklist(S, vuln, d, ans), nsx=bool(d.get('nsx')), scgtotal=len(SCG), base='8.0' if scg8.on(d) else '9.1', server=d['server'], version=d['version'], build=d['build'], at=d['at'], hosts=len(d['hosts']), read=len(hosts), vms=len(d['vms']), hostver=bv, items=out)
     res['kisa'] = kisa.evaluate(d, S, vuln, ans)
-    res.update(summary.build(d, res)); return res
+    res.update(summary.build(d, res)); res['propose'] = propose.build(d, res); res['boost'] = adopt.build(d, res); return res
 
 # 전략 문서 7.1절 시나리오 1(헬프데스크 사칭 → vCenter 장악 → 전체 암호화)의 단계별로, 막는 설정이 있는지 본다
 STEPS = [
@@ -233,7 +262,7 @@ def path(S, vuln):
                 if x: c.append(dict(id=i, t=i[1:] + ' 보안 패치', s=F if b else R if any(v['status'] == R for v in x) else P, v=('미적용 권고 %d건, 실제 악용 %d건' % (len({v['id'] for v in b}), len({v['id'] for v in k}))) if b else '확인 필요' if any(v['status'] == R for v in x) else '적용됨'))
             elif i in S: c.append(dict(id=i, t=S[i]['title'], s=S[i]['status'], v=S[i]['value']))
         f = sum(x['s'] == F for x in c); p = sum(x['s'] == P for x in c)
-        o.append(dict(t=t, d=d, note=note, checks=c, s=N if not (f or p) else F if not p else P if not f else R))
+        w = sum(x['s'] == R for x in c); o.append(dict(t=t, d=d, note=note, checks=c, s=N if not (f or p or w) else F if f and not (p or w) else P if p and not (f or w) else R))      # 확인 필요가 섞이면 막음으로 세지 않는다
     return o
 # 전략 문서 10장 자가 점검표. 규칙이 있으면 자동, 없으면 고객 답변
 CL = [
@@ -270,7 +299,7 @@ def checklist(S, vuln, d, ans):
     o = []
     for no, (a, t, k) in enumerate(CL, 1):
         if k == 'ad':
-            j = [h['name'] for h in d['hosts'] if h.get('adDomain')]; s, v = (F, 'AD 가입 호스트 %d대' % len(j)) if j else (P, 'AD 가입 호스트 없음')
+            j = [h['name'] for h in d['hosts'] if h.get('adDomain')]; z = sum('adv' not in h for h in d['hosts']); s, v = (F, 'AD 가입 호스트 %d대' % len(j)) if j else (R, '읽은 호스트에는 AD 가입 없음, %d대는 읽지 못함' % z) if z else (P, 'AD 가입 호스트 없음')
         elif k == 'patch':
             n = len({x['id'] for x in vuln if x['status'] == F and x['comp'] in ('ESX', 'vCenter')}); s, v = (F, '미적용 권고 %d건' % n) if n else (R, '미적용 권고 없음. 적용 기한은 고객 확인')
         else:

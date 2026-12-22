@@ -3,6 +3,7 @@ import collections, json, os, re, sys
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path[:0] = [R + '/app', R + '/vendor']
 import rules
 dm = json.load(open(R + '/demo/demo.json', encoding='utf-8')); dm['mg'] = [dict(k='sddc', host='sddc.example.com', ip='', ver='9.1.1.0200', err='', v=dict(domains=[], backup=dict(on=True, to=[], plan=0), ntp=[], dns=[], ceip='DISABLED', certs=[]))]      # 8.0 기준이라 두 판의 통제가 모두 나온다
+dm['mg'].append(dict(k='avi', host='avi.example.com', ip='', ver='30.2.2', err='', v=dict(basic=True, http=False, ntp=['192.0.2.10', '192.0.2.11'], lock=5, backup=dict(on=True, remote=[]), syslog=[])))
 r = rules.evaluate(dm); N8 = len(json.load(open(R + '/app/data/scg8.json', encoding='utf-8'))); I, A, K = r['items'], r['advs'], r['kisa']; C = collections.Counter
 E = lambda s: str(s if s not in (None, '') else '-').replace(' — ', ': ').replace('|', '\\|').replace('\n', ' '); PR = {'P0': '최우선', 'P1': '권장', 'P2': '선택'}
 def tab(h, rows): return '| %s |\n|%s\n%s\n' % (' | '.join(h), '---|' * len(h), '\n'.join('| %s |' % ' | '.join(map(E, x)) for x in rows))
@@ -80,11 +81,27 @@ t += '''
 - Tanzu 제품에만 해당하는 권고 3건(VMSA-2021-0026, VMSA-2022-0010, VMSA-2023-0016)은 포함하지 않았습니다.
 - 보안 권고로 발표되지 않고 KB나 릴리스 노트에만 있는 취약점은 확인하지 않습니다.
 - 관리 제품은 API로 읽을 수 있는 설정만 직접 판정합니다. API가 값을 제공하지 않는 항목은 고객 확인으로 표시합니다.
-- Avi Load Balancer는 공식 보안 구성 가이드에 통제가 없어 보안 권고만 대조합니다.
+- Avi Load Balancer는 공식 보안 구성 가이드에 통제가 없습니다. 보안 권고를 대조하고, Controller를 관리 제품으로 등록하면 자체 기준 6개(정기 백업, 원격 로그, 시간 서버, API 기본 인증, 관리 화면 암호화, 계정 잠금)를 함께 판정합니다.
 - 등록하지 않은 관리 제품의 버전은 배포할 때 vCenter에 기록된 값입니다. 이후 올렸다면 실제 버전과 다를 수 있습니다.
-- 수집한 날짜 이후에 발표된 권고는 결과에 나오지 않습니다. 점검 기준 메뉴에서 날짜를 확인합니다.
+- 수집한 날짜 이후에 발표된 권고는 결과에 나오지 않습니다. 점검 기준 메뉴에서 날짜를 확인하고, 점검 기준 갱신 파일(.vsb)을 올려 최신 권고를 반영합니다.
+- 일부 호스트나 일부 API를 읽지 못한 경우, 읽은 대상이 모두 충족이어도 충족으로 세지 않고 확인 필요 또는 미수집으로 표시합니다.
+- 숫자 기준은 방향으로 판정합니다. 시간 제한과 실패 횟수는 0이 아니면서 권장값 이하이면, 잠금 시간, 암호 이력, 저장 용량은 권장값 이상이면 충족입니다.
+- NSX의 감염 VM 격리 정책은 정책 이름으로 찾습니다. 정책의 규칙 내용은 확인하지 않습니다.
 
-## 부록 A. 보안 설정 전체 목록
+## 9. 보안 강화 제안
+점검 결과와 별도로, 공격을 더 어렵게 만드는 VMware 보안 기능을 권장 구성 6가지로 묶어 제안합니다. 이 내용은 충족, 미충족 개수에 포함하지 않습니다. 지원 버전과 라이선스 구분은 2026년 12월 기준 Broadcom 공개 문서를 따랐으며, 도입 전에 계약 내용과 버전을 다시 확인합니다.
+
+| 적용 상태 | 판정 방법 |
+|---|---|
+| 사용 중, 일부 사용 | 관련 점검 항목이 충족이거나 일부 대상만 충족 |
+| 바로 사용 가능 | 현재 버전에서 지원하고 추가 제품이 필요 없음 |
+| 준비 필요 | 버전 업그레이드나 하드웨어 조건이 먼저 필요 |
+| 별도 라이선스 | 추가 제품이나 서비스가 필요 |
+| 확인 필요 | 점검에서 읽을 수 없어 담당자 확인이 필요 |
+
+'''
+for b in r['boost']['bps']: t += '### 권장 구성 %s. %s (%d개)\n%s\n\n' % (b['id'], b['t'], b['n'], b['lead']) + tab(['번호', '기능', '하는 일', '지원 버전', '라이선스', '공식 문서'], [['%s-%d' % (c['bp'], c['n']), c['t'], c['what'], c['ver'], c['lt'], '[문서](%s)' % c['src']] for c in r['boost']['caps'] if c['bp'] == b['id']]) + '\n'
+t += '''## 부록 A. 보안 설정 전체 목록
 '''
 for c in CP:
     l = [i for i in I if i['comp'] == c]; t += '### %s (%d개)\n' % (NM.get(c, c), len(l)) + tab(['점검 항목', '확인하는 이유', '권장값', '중요도', '통제 번호(9.1)', '통제 번호(8.0)'], [[i['title'], i['why'], i['want'] or '자체 기준', PR.get(i['prio'], '-'), '자체' if i['origin'] != '공식' else '-' if i in O8 else i['id'], i.get('id8') or '-'] for i in l]) + '\n'

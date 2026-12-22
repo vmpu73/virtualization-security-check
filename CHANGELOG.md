@@ -3,14 +3,29 @@
 ## 1.0.0 (2026-12)
 첫 판입니다.
 
+- Assistant: 점검 결과와 보안 권고, 화면 설명과 용어(제품에 포함된 설명서와 용어 풀이), 일반 질문에 답함. 내장 AI(모델 팩) 또는 외부 AI 서버 사용 시 문장으로 답하고 대화를 이어감
+- Assistant 창을 화면의 왼쪽, 위, 아래, 오른쪽에 붙이거나 떼어서 띄우거나 브라우저의 별도 창으로 분리할 수 있고, 크기를 조절할 수 있음. 위치와 크기는 브라우저에 기억됨
+- 화면 공통: 모든 표의 CSV 내려받기, 표시 건수와 필터 지우기, 표 머리글 고정, 맨 위로 이동, 상세 창 폭 조절과 넓게 보기, 이전과 다음 항목 이동, 상세 내용과 그림(PNG) 내려받기, Assistant 대화 내려받기
+- 주소에 검색 조건과 열어 둔 상세 항목을 담아 전달 가능. 뒤로 가기와 새로 고침에서 화면 상태 유지
+- 고객 확인: 질문 목록 CSV 내려받기와 답변 파일 올리기, 여러 줄 메모
+- 키보드: 상세 창과 메뉴의 초점 이동, Escape로 닫기
 - vCenter, ESX, 가상 머신, vSAN, NSX의 설정과 버전을 읽기 전용으로 수집
-- SDDC Manager, VCF Operations, Operations for Logs, Operations for Networks, vSphere Replication, Site Recovery Manager를 직접 조회
+- SDDC Manager, VCF Operations, Operations for Logs, Operations for Networks, vSphere Replication, Site Recovery Manager, Avi Load Balancer를 직접 조회
 - SDDC Manager만 입력하여 VCF 도메인을 환경으로 등록
 - 버전이 다른 여러 환경의 비교 화면과 통합 보고서
-- Broadcom 보안 권고 141건, VCF Security Configuration Guide 9.1 통제 260개, vSphere Security Configuration Guide 8 통제 156개, KISA 가상화 장비 25개, 자체 점검 14개 판정. 공식 통제는 환경의 버전에 따라 선택
+- Broadcom 보안 권고 141건, VCF Security Configuration Guide 9.1 통제 260개, vSphere Security Configuration Guide 8 통제 156개, KISA 가상화 장비 25개, 자체 점검 20개 판정. 공식 통제는 환경의 버전에 따라 선택
 - 실제 악용 여부를 미국 CISA 목록으로 표시
 - 종합 현황, 공격 시나리오 7단계, 대상별 보기, 4단계 조치 계획
 - 고객 확인 답변과 예외 사유 기록
 - 최근 20번의 점검 이력과 두 점검의 비교
 - 화면, PDF 보고서, 조치 목록 Excel을 영문(기본값)과 한국어로 제공
 - 인증서 지문 고정, 관리자 암호 잠금, 감사 기록
+- 2단계 인증(TOTP): 모든 계정이 암호와 인증 앱의 6자리 코드로 로그인. QR 코드 등록, 사용한 코드 재사용 차단, 콘솔 초기화 명령(vmsec-reset-2fa)
+- 로컬 사용자: 기본 계정은 관리자(admin) 하나이며, 필요할 때 점검 담당자 계정을 20명까지 추가. 처음 로그인할 때 암호 변경과 2단계 인증 등록
+- 보안 강화 제안: VMware 보안 기능 51개를 권장 구성 6가지(하이퍼바이저 보호, 관리 영역 보호, 내부 확산 차단, 공개 서비스 보호, 데이터 보호와 복구, 탐지와 상시 점검)로 묶어 이 환경의 적용 상태, 지원 버전, 라이선스 구분과 함께 그림으로 제시. 화면, PDF 보고서 9장, Excel "보안 기능" 시트에 포함
+- 점검 기준 갱신: 서명된 갱신 파일(.vsb)을 화면에서 올려 Broadcom 보안 권고와 CISA 실제 악용 목록을 최신으로 교체. 저장된 결과를 새 기준으로 다시 판정, 60일이 지나면 갱신 권고, 제품에 포함된 판으로 되돌리기
+- 제품 업그레이드: 서명된 업그레이드 파일(.vup)을 화면 또는 콘솔(vmsec-upgrade)에서 적용. 데이터 유지, 새 버전이 시작되지 않으면 이전 버전으로 자동 복구
+- Avi Load Balancer Controller 직접 조회: 버전을 보안 권고와 대조하고 정기 백업, 원격 로그, 시간 서버, API 기본 인증, 관리 화면 암호화, 계정 잠금 6개 항목 판정
+- 보고서 스타일 5가지(Classic Navy, Executive Slate, Modern Teal, Minimal Mono, Burgundy): PDF 표지와 색, Excel 제목 색에 적용
+- Assistant: 보안 권고 번호, CVE 번호, 제품, 호스트, 설정 이름으로 질문하면 어플라이언스 안의 보안 권고와 점검 결과만으로 답변. 모델 팩을 올리면 어플라이언스 안에서 AI 모델(llama.cpp)이 같은 근거를 문장으로 정리(Preview, 외부 전송 없음). OpenAI 호환 API의 사내 AI 서버 연결도 선택 가능
+- 판정 정확도: 읽지 못한 값을 충족이나 해당 없음으로 세지 않고 미수집 또는 확인 필요로 표시. 기준보다 엄격한 값은 충족으로 판정. vCenter 관리 방화벽은 규칙 내용까지 확인. 지원 종료 버전과 패치 판정 보강

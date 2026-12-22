@@ -1,0 +1,3 @@
+#!/bin/sh
+# Lost phone: clear the two-step verification registration of an account (default: admin). Run on the appliance console as root.
+exec runuser -u vmsec -- env SC_DATA=/var/lib/vmsec PYTHONDONTWRITEBYTECODE=1 /usr/bin/python3 /opt/vmsec/app/server.py reset-2fa "$@"

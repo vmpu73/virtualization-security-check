@@ -53,7 +53,7 @@ def evaluate(d, S, vuln, ans):
     def put(i, rows, extra=(), note=''):
         """extra: vCenter 쪽 [대상, 상태, 값]. 하나라도 미충족이면 미충족, 못 읽은 것이 있으면 충족으로 세지 않는다"""
         a = rows + [list(x) for x in extra]; c = {k: [x for x in a if x[1] == k] for k in (P, F, N, R, U)}
-        s = F if c[F] else R if c[R] else U if c[U] else P if c[P] else N; x = c[s]; hs = [y for y in x if y in rows]; ot = [y for y in x if y not in rows]
+        s = F if c[F] else R if c[R] else U if c[U] else P if c[P] else N; x = c[s]; ri = {id(y) for y in rows}; hs = [y for y in x if id(y) in ri]; ot = [y for y in x if id(y) not in ri]
         t = ([('%s %d대 중 %d대%s' % (unit[i in (18, 19, 20, 21)], len(rows), len(hs), '' if len({y[2] for y in hs}) > 1 or not hs[0][2] else ' — ' + hs[0][2]))] if hs else []) + ['%s — %s' % (y[0], y[2]) for y in ot[:3]] + (['그 밖에 %d개' % (len(ot) - 3)] if len(ot) > 3 else [])
         o[i] = dict(s=s, v=', '.join(t) or '대상 없음', rows=a, note=note)
     unit = {False: '호스트', True: 'VM'}; adv = lambda h, k: h['adv'].get(k)
@@ -75,7 +75,7 @@ def evaluate(d, S, vuln, ans):
     put(7, each(lambda h: (0 < n(adv(h, 'Security.AccountLockFailures')) <= 5 and n(adv(h, 'Security.AccountUnlockTime')) >= 600, '%s회 · %s초' % (adv(h, 'Security.AccountLockFailures'), adv(h, 'Security.AccountUnlockTime')))), [['vCenter 잠금 정책', (P if 0 < A <= 5 and (B == 0 or B >= 600) else F) if pol else U, '%d회 · %d초' % (A, B) if pol else '읽지 못함']], '공식 권장값은 vCenter 잠금 유지 300초 이상입니다. KISA는 600초 이상을 예로 듭니다.' if pol else '')
     iss = vc.get('etc.issue', ''); ver = lambda s: bool(re.search(r'\d+\.\d+\.\d+', s))
     put(8, each(lambda h: (lambda w: (bool(w.strip()) and not ver(w), '없음' if not w.strip() else '버전 정보 노출' if ver(w) else '설정됨'))(adv(h, 'Annotations.WelcomeMessage') or '')), [['vCenter 콘솔 문구', F if not iss.strip() or ver(iss) else P, '버전 정보 노출' if ver(iss) else '없음' if not iss.strip() else '설정됨'], ['vCenter 로그인 메시지', R, 'vSphere Client 화면에서 확인']])
-    nt = rest.get('ntp'); put(9, each(lambda h: (bool(h.get('ntp')) and (h['svc'].get('ntpd') or h['svc'].get('ptpd') or ['False'])[0] == 'True', ', '.join(h.get('ntp') or []) or '서버 없음')), [['vCenter', U if nt is None else P if nt else F, ', '.join(nt or []) or ('읽지 못함' if nt is None else '없음')]])
+    nt = rest.get('ntp'); put(9, each(lambda h: (bool(h.get('ntp')) and any((h['svc'].get(q) or ['False'])[0] == 'True' for q in ('ntpd', 'ptpd')), ', '.join(h.get('ntp') or []) or '서버 없음')), [['vCenter', U if nt is None else P if nt else F, ', '.join(nt or []) or ('읽지 못함' if nt is None else '없음')]])
     def snmp(h):
         if h.get('snmpOn') == 'false': return [h['name'], N, 'SNMP 사용 안 함']
         if not h.get('snmpOn'): return [h['name'], U, '읽지 못함']

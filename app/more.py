@@ -33,6 +33,8 @@ VMEC = [  # (ID, 키, 제목, 왜, 방식) T=미설정이면 충족, X=값이 �
 ]
 def cnt(bad, total, good, unit='대'): return (F, '%d%s 중 %d%s 미충족' % (total, unit, len(bad), unit)) if bad else (P, good)
 
+DIR = {'esx-9.shell-interactive-timeout': 'le', 'esx-9.shell-timeout': 'le', 'esx-9.account-lockout-max-attempts': 'le', 'esx-9.ad-admin-validate-interval': 'le', 'esx-9.api-soap-timeout': 'le', 'esx-9.dcui-timeout': 'le', 'esx-9.session-timeout': 'le', 'esx-9.account-lockout-duration': 'ge', 'esx-9.account-password-history': 'ge'}
+VDIR = {'log.keepOld': 'ge', 'log.rotateSize': 'le', 'tools.setInfo.sizeLimit': 'le'}      # VM 고급 설정의 숫자 기준 방향
 def host_rules(SCG, num):
     """rules.HOST 와 같은 형식. 값이 없으면 (N, …) 를 주고, 전 호스트가 N 이면 evaluate 가 뺀다."""
     def adv(rid):
@@ -40,7 +42,9 @@ def host_rules(SCG, num):
         def f(h):
             v = h['adv'].get(k)
             if v is None: return N, '이 버전에 없거나 읽지 못한 설정'
-            return (P if v.strip().lower() == w.lower() else F), v or '(비어 있음)'
+            ok = v.strip().lower() == w.lower(); dr = DIR.get(rid)
+            if dr and num(v) >= 0 and w.isdigit(): ok = 0 < num(v) <= int(w) if dr == 'le' else num(v) >= int(w)
+            return (P if ok else F), v or '(비어 있음)'
         return f
     def val(key, ok, show=str, none='값을 읽지 못함'):
         def f(h):
@@ -70,8 +74,10 @@ def host_rules(SCG, num):
     def mgmt(h):
         v = h.get('vmk')
         if not v: return N, '값을 읽지 못함'
-        net = lambda x: ipaddress.ip_interface(x['ip'] + '/' + x['mask']).network if x['ip'] else None
-        m = [x for x in v if x['mgmt']]; o = [x for x in v if not x['mgmt'] and x['ip'] and net(x) in [net(y) for y in m]]; mix = [x['name'] for x in m if x['vmotion'] or x['vsan']]
+        def net(x):
+            try: return ipaddress.ip_interface('%s/%s' % (x['ip'], x['mask'])).network if x.get('ip') and x.get('mask') else None
+            except ValueError: return None
+        m = [x for x in v if x['mgmt']]; o = [x for x in v if not x['mgmt'] and x['ip'] and net(x) is not None and net(x) in [net(y) for y in m]]; mix = [x['name'] for x in m if x['vmotion'] or x['vsan']]
         if mix: return F, '관리와 다른 용도를 함께 씀: ' + ', '.join(mix)
         return (R, '관리망과 같은 대역: ' + ', '.join(x['name'] for x in o)) if o else (P, ', '.join('%s %s' % (x['name'], x['ip']) for x in m))
     def vmo(h):
@@ -106,7 +112,8 @@ def global_rules(d, SCG):
     if V:
         for rid, t, why, m in VMEC:
             k, w = SCG[rid]['config_parameter'], SCG[rid]['suggested_value'].split(' or ')[0].strip()
-            b = [v['name'] + ' — ' + (v['ec'].get(k) or '설정 없음') for v in V if (v['ec'].get(k, w) if m == 'T' else v['ec'].get(k, '')).lower() != w.lower()]
+            dr = VDIR.get(k); good = lambda x: x.lower() == w.lower() or bool(dr and x.isdigit() and w.isdigit() and (int(x) >= int(w) if dr == 'ge' else 0 < int(x) <= int(w)))
+            b = [v['name'] + ' — ' + (v['ec'].get(k) or '설정 없음') for v in V if not good(v['ec'].get(k, w) if m == 'T' else v['ec'].get(k, ''))]
             add(D, rid, t, why, PART, 'VM 고급 설정을 바꾸고 VM을 껐다 켜야 반영됩니다.', cnt(b, len(V), '모두 충족'), b)
         for rid, t, why, f, how in [
          ('vm-9.dvfilter','VM 통신 가로채기 필터','VM의 통신을 중간에서 보는 필터가 붙어 있는지 확인합니다.',lambda v:any('.filter' in k for k in v['ec']),'보안 제품이 붙인 것이면 예외로 기록합니다.'),
@@ -143,7 +150,7 @@ def global_rules(d, SCG):
     q = vc.get('vpxd.event.syslog.enabled'); 
     if q: add(C,'vcenter-9.events-remote-logging','vCenter 이벤트 원격 전송','로그인과 설정 변경 이벤트를 밖에 남깁니다.',AUTO,OK,(P,'켜짐') if q.lower()=='true' else (F,'꺼짐'))
     q = vc.get('config.log.level')
-    if q: add(C,'vcenter-9.logs-level-global','vCenter 로그 상세 수준','너무 낮으면 침해 흔적이 남지 않습니다.',AUTO,OK,(P if q=='info' else F,q))
+    if q: add(C,'vcenter-9.logs-level-global','vCenter 로그 상세 수준','너무 낮으면 침해 흔적이 남지 않습니다.',AUTO,OK,(P if q.lower() in ('info','verbose','trivia') else F,q))
     if 'snmpRecv' in d: add(A,'vcenter-9.snmp','vCenter SNMP v1 · v2c 수신자','암호화하지 않는 옛 감시 방식입니다.',PART,'감시 시스템을 SNMPv3로 바꾼 뒤 끕니다.',(F,'%d개 켜짐'%len(d['snmpRecv'])) if d['snmpRecv'] else (P,'꺼짐'),d['snmpRecv'])
     r = d.get('rest') or {}
     t = (r.get('tls') or {}).get('profile')
@@ -185,11 +192,13 @@ def global_rules(d, SCG):
 def bridge(d):
     """패치 전까지 버티는 수단을 쓸 수 있는 상태인지. 조건은 2026-12 제품 소개 자료(HyperArmor · vSphere Live Patch · Virtual Patching) 기준."""
     ver = lambda h: tuple(int(x) for x in h['version'].split('.')[:3]); H = [h for h in d['hosts'] if 'version' in h]
-    okv = [h for h in H if ver(h) >= (8,0,3)]; allv = len(okv) == len(H); o = []
+    okv = [h for h in H if ver(h) >= (8,0,3)]; allv = bool(H) and len(okv) == len(H); o = []
     im = (d.get('rest') or {}).get('image'); names = {c['name']: c for c in d['clusters'] if 'drsLevel' in c}
-    o.append(dict(t='HyperArmor — 허용된 프로그램만 실행, SSH 2차 인증', need=[['ESX 8.0 U3 ~ 9.1.x', P if allv else F, '%d대 중 %d대 충족' % (len(H), len(okv))]],
+    o.append(dict(t='HyperArmor — 허용된 프로그램만 실행, SSH 2차 인증', need=[['ESX 8.0 U3 이상', P if allv else R if all(ver(h)[0] >= 8 for h in H) else F, '%d대 중 %d대 충족' % (len(H), len(okv)) + ('' if allv or not all(ver(h)[0] >= 8 for h in H) else '. 8.0 U2 이하는 지원 여부 확인 필요')]],
         note='이미 침해된 vCenter 자체는 보호하지 못합니다. 별도 라이선스와 관리 콘솔(16 vCPU · 32 GB)이 필요합니다. 처음에는 기록만 하는 모드로 시작합니다.'))
     lp = [['ESX 8.0 U3 이상', P if allv else F, '%d대 중 %d대 충족' % (len(H), len(okv))]]
+    tp = [h['name'] for h in H if h.get('tpm') == 'True' and ver(h) < (9,0,0)]
+    if tp: lp.append(['TPM 장착 호스트', F, '%d대는 VCF 9.1에서 지원' % len(tp)])
     if im is not None: k = [x['name'] for x in im if x['image'] is False]; lp.append(['클러스터 단일 이미지 관리', F if k else R if any(x['image'] is None for x in im) else P, ('전환 필요: ' + ', '.join(k)) if k else '모두 전환됨' if all(x['image'] for x in im) else '일부 값을 읽지 못함'])
     if names: k = [n for n, c in names.items() if c['drs'] != 'True' or c['drsLevel'] != 'FullyAutomated']; lp.append(['DRS 완전 자동', F if k else P, '아님: ' + ', '.join(k) if k else '모두 충족'])
     V = [v for v in d['vms'] if 'ft' in v]
