@@ -239,9 +239,30 @@ Expected result: the last assessed time changes on the Overview page. If a devic
 ## 6. Review the results
 ### 6-1. Overview
 1. The first sentence is the most urgent problem. The button on the right opens the related page.
-2. The four cards show the current status. Click a card to open its details.
+2. Check the security score and grade. The number in the ring is the score out of 100, and the black mark is the target of 90.
+3. The six cards next to the score show failed items by priority. Click a card to open the list.
+4. In Compliance by area, find the areas with low compliance and click a row to see the failed items in that area.
+5. In Mapping to the check categories of the FSC reform plan, check compliance and the number of highest-priority failed items for each category.
+6. In Projected score by remediation stage, check the score after each stage of the remediation plan.
+7. The four cards below show advisories, settings, the KISA baseline, and customer checks. Click a card to open its details.
 
 ![Overview](img/m-en/home.png)
+
+![Compliance by area and mapping to the FSC check categories](img/m-en/score.png)
+
+![Failed items in an area](img/m-en/score-d.png)
+
+The security score is calculated only from items that were evaluated automatically.
+
+| Item | Rule |
+|---|---|
+| Formula | Sum of weights of passed items ÷ sum of weights of evaluated items × 100 |
+| Weights | Highest 5, Recommended 3, Optional 1. Security advisory status and support period of each product count as highest-priority items |
+| Excluded | Needs review, Customer check, Not collected, Not applicable. Answers to customer checks are included in the score |
+| Grades | A at 90 or higher, B at 80 or higher, C at 60 or higher, D at 40 or higher, E below 40 |
+| End of support notice | Shown under the score when a product is past end of general support or reaches it within one year |
+
+The mapping table relates the results of this assessment to the five vulnerability check categories (exposure minimization, authentication and authorization, input validation, security patches, detection and blocking) in the "Plan to Reform the Security Framework of the Entire Financial Sector against Intrusion Threats in the AI Era" announced by the Financial Services Commission of Korea on November 5, 2026. The categories in the plan cover all information systems of a financial company; this table shows only the VMware virtualization area.
 
 | Label | Meaning |
 |---|---|
@@ -352,7 +373,10 @@ If customer check items are unanswered, the cover is marked Interim and the rema
 
 | File | Reader | How to use |
 |---|---|---|
-| PDF report | Decision makers and owners | Explain the status with section 1 and agree on the schedule with section 7 |
+| PDF report | Decision makers and owners | Explain the status with section 1 (security score, compliance by area, mapping to the FSC check categories), agree on the schedule with section 7, and discuss next steps with the action plan at the end of section 9 |
+
+![Example pages of the action plan](img/m-en/pdf-plan.png)
+
 | Action list (Excel) | Remediation owners | Fill in the owner, target date, and status. The target list sheet shows the devices to change |
 
 ### 8-2. Compare environments and create a site report
@@ -416,7 +440,13 @@ Read the adoption states as follows.
 | Separate license | An additional product or service is needed |
 | Needs review | The assessment could not read it, so an owner must confirm |
 
-The same content is in chapter "9. Security enhancement proposal" of the PDF report and in the Excel sheets for capabilities and measures. Supported versions and licensing follow Broadcom public documentation as of December 2026, so confirm your contract and version before adoption.
+The **Action plan** tab shows the six-step adoption review process and the proof-of-concept (PoC) plans, ordered by the number of failed findings in this environment; the first three are marked as priority. Click a row to see the purpose, scope, success criteria, customer preparation, common questions, and the decision after the PoC. Durations and success criteria are proposals and are fixed for the customer environment in the result briefing and the workshop.
+
+![Action plan](img/m-en/boost-poc.png)
+
+![PoC plan details](img/m-en/boost-poc-d.png)
+
+The same content is in chapter "9. Security enhancement proposal" of the PDF report and in the Excel sheets for capabilities, measures, PoC plans, and the adoption process. Supported versions and licensing follow Broadcom public documentation as of December 2026, so confirm your contract and version before adoption.
 
 ### 9-3. Compare after reassessment
 After remediation, run the assessment again as described in section 5 and compare in **History**.

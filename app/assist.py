@@ -120,7 +120,7 @@ def _answer(q, r):
     if has('sum', q) or not ws:
         v, c = r['vcnt'], r['cnt']
         return [dict(h=L('점검 결과 요약'), p=[F('vCenter %s, ESX %d대, VM %d대. 마지막 점검 %s', r['version'], r['hosts'], r['vms'], r['at'].replace('T', ' ')[:16]), F('미적용 보안 권고 %d건, 이 가운데 실제 공격에 쓰인 것 %d건, 랜섬웨어에 쓰인 것 %d건', v['fail'], v['kev'], v['ransom']),
-                F('보안 설정은 충족 %d개, 미충족 %d개, 확인 필요 %d개, 고객 확인 %d개', c['pass'], c['fail'], c['review'], c['ask']), F('점검 기준일은 %s입니다.', r['vmsadate'])], go=[(L('종합 현황 화면에서 보기'), 'home', ''), (L('조치 계획 화면에서 보기'), 'plan', '')])]
+                F('보안 점수는 %s점(%s)이고 목표는 %d점입니다. 최우선 미충족 %d개', '%.1f' % r['score']['score'], '%s등급' % r['score']['grade'], r['score']['target'], r['score']['pc']['P0']['fail']), F('보안 설정은 충족 %d개, 미충족 %d개, 확인 필요 %d개, 고객 확인 %d개', c['pass'], c['fail'], c['review'], c['ask']), F('점검 기준일은 %s입니다.', r['vmsadate'])], go=[(L('종합 현황 화면에서 보기'), 'home', ''), (L('조치 계획 화면에서 보기'), 'plan', '')])]
     P = guide(q, getattr(_tl, 'en', False), getattr(_tl, 'tab', ''))
     if P and not GREET.search(q): return _gblk(P)
     if GREET.search(q): return [dict(talk=1, p=[L('안녕하십니까. 보안 권고, CVE, 패치, 호스트, 보안 설정에 대해 물어보십시오.'), L('예: VMSA-2026-0006, vCenter 패치, 랜섬웨어, 무엇부터, esx01, Lockdown Mode')])]

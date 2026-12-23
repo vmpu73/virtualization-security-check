@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """진단 규칙. 출처 '공식' = SCG 9.1 통제 ID · 권장값 그대로, '자체' = 공식 기준이 없어 설계한 점검."""
 import csv, datetime as dt, os, re
-import advisories, kisa, mgmt, more, rest, scg8, propose, summary, ko, adopt
+import advisories, kisa, mgmt, more, rest, scg8, propose, summary, ko, adopt, score, engage
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCG = {r['id']: r for r in csv.DictReader(open(os.path.join(HERE, 'data/controls.csv'), encoding='utf-8-sig'))}
 P, F, N, R, U = 'pass', 'fail', 'na', 'review', 'unread'
@@ -240,7 +240,7 @@ def evaluate(d, ans=None):
         if i['scope'] == '호스트' and i['status'] == P and (skipped or not hosts) and '읽지 못' not in i['value']: i['status'], i['value'] = (U, '읽은 호스트 없음') if not hosts else (R, '읽은 %d대는 충족, %d대는 읽지 못해 확인 필요' % (len(hosts), skipped))
     S = {i['id']: i for i in out}; res = dict(advs=advisories.coverage(vuln), kevdate=advisories.KEVDATE, vmsadate=advisories.DB['made'], bridge=more.bridge(d), vuln=vuln, path=path(S, vuln), checklist=checklist(S, vuln, d, ans), nsx=bool(d.get('nsx')), scgtotal=len(SCG), base='8.0' if scg8.on(d) else '9.1', server=d['server'], version=d['version'], build=d['build'], at=d['at'], hosts=len(d['hosts']), read=len(hosts), vms=len(d['vms']), hostver=bv, items=out)
     res['kisa'] = kisa.evaluate(d, S, vuln, ans)
-    res.update(summary.build(d, res)); res['propose'] = propose.build(d, res); res['boost'] = adopt.build(d, res); return res
+    res.update(summary.build(d, res)); res['propose'] = propose.build(d, res); res['boost'] = adopt.build(d, res); res['score'] = score.build(d, res); res['engage'] = engage.build(d, res); return res
 
 # 전략 문서 7.1절 시나리오 1(헬프데스크 사칭 → vCenter 장악 → 전체 암호화)의 단계별로, 막는 설정이 있는지 본다
 STEPS = [

@@ -101,7 +101,7 @@ def tr_of(k, r, *more):
 STEPS = ('vCenter에 접속', '가상 머신 목록', 'ESX 호스트', '권한과 이벤트', 'vCenter 설정', 'vCenter 관리 화면(5480)', 'NSX 설정', '관리 제품')
 def steps(e): return [s for s in STEPS if (s != 'NSX 설정' or e.get('nsx')) and (s != '관리 제품' or e.get('mg'))]
 def snap(r):      # 점검 이력 한 건: 항목마다 결과만 남긴다(장비 값과 대상 이름은 남기지 않는다)
-    return dict(at=r['at'], version=r['version'], build=r['build'], hosts=r['hosts'], vms=r['vms'], cnt=r['cnt'], vcnt=r['vcnt'], kcnt=r['kcnt'],
+    return dict(at=r['at'], version=r['version'], build=r['build'], hosts=r['hosts'], vms=r['vms'], cnt=r['cnt'], vcnt=r['vcnt'], kcnt=r['kcnt'], score=(lambda z: dict(s=z['score'], g=z['grade'], p0=z['pc']['P0']['fail']) if z else None)(r.get('score')),
         st={i['id']: i['status'] for i in r['items']}, vs={a['id']: a['s'] for a in r['advs']}, ks={x['code']: x['s'] for x in r['kisa']})
 def keep(k):      # 최근 20번까지 보관
     r = result(k)

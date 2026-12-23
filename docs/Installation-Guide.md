@@ -5,8 +5,9 @@ Deploy the OVA and log in for the first time
 ### 1-1. Files
 | File | Purpose |
 |---|---|
-| VMware-Security-Assessment-1.0.0.ova | Appliance image |
-| VMware-Security-Assessment-1.0.0.ova.sha256 | Integrity check of the image |
+| VMware-Security-Assessment-1.1.0.ova | Appliance image |
+| VMware-Security-Assessment-1.1.0.ova.sha256 | Integrity check of the image |
+| VMware-Security-Assessment-1.1.0-Upgrade.vup | Upgrade file that brings an installed 1.0.0 to 1.1.0. Not needed for a new installation (User Guide, section 10-4) |
 | Installation Guide, User Guide | Installation and assessment procedures |
 
 ### 1-2. VM resources
@@ -46,8 +47,8 @@ Create dedicated accounts for the assessment, and disable them or change their p
 Check that the result of the command matches the value in the .sha256 file.
 
 ```
-Windows   certutil -hashfile VMware-Security-Assessment-1.0.0.ova SHA256
-Linux     sha256sum VMware-Security-Assessment-1.0.0.ova
+Windows   certutil -hashfile VMware-Security-Assessment-1.1.0.ova SHA256
+Linux     sha256sum VMware-Security-Assessment-1.1.0.ova
 ```
 
 ## 2. Deploy the OVA
@@ -92,7 +93,7 @@ At the first login, the console and SSH account `secadmin` must enter the curren
 ## 5. Verify the installation
 | Check | Expected result |
 |---|---|
-| Web access | Version 1.0.0 is shown at the bottom of the login page |
+| Web access | Version 1.1.0 is shown at the bottom of the login page |
 | Environment registration | The environment is listed and shows Not assessed |
 | Assessment | All phases complete and the Overview page shows results |
 | Audit log | Login, environment changes, and assessments are recorded |

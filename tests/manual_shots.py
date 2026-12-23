@@ -38,7 +38,8 @@ def run(p, lg):
     g.click('#go'); g.wait_for_selector('#s-pw'); g.fill('#s-pw', 'x' * 12); g.fill('#s-nsx', 'x' * 12); g.fill('#s-m0', 'x' * 12); shot('scan-1', ['#s-pw', '#s-nsx', '#s-m0', '#s-m1', '#dk'], '#dg')
     S = ['vCenter에 접속', '가상 머신 목록', 'ESX 호스트', '권한과 이벤트', 'vCenter 설정', 'vCenter 관리 화면(5480)', 'NSX 설정', '관리 제품']; sys.path.insert(0, R + '/app'); import i18n; tr = (lambda x: x) if ko else i18n.tr
     st['job'] = dict(run=True, msg=tr('ESX 호스트 10대를 읽는 중'), warn='', no=2, steps=[tr(x) for x in S]); g.click('#dk'); g.wait_for_selector('.steps'); g.wait_for_timeout(1200); shot('scan-2', ['.steps', '[data-stop]'], h=440); st['job'] = None; g.reload(); g.wait_for_selector('#nav [data-t=home]'); g.wait_for_timeout(800)
-    nav('home'); shot('home', ['#body .bd > *:first-child', '#body .g4, #body .kc'], h=900)
+    nav('home'); shot('home', ['#body .bd > *:first-child', '#body .scv'], h=900); shot('score', ['#body .sdm', '#body table.fsc', '#body .spj'], h=1320); g.click('.sdm button >> nth=2'); g.wait_for_timeout(300); shot('score-d', ['#dr'], h=760); g.keyboard.press('Escape')
+    nav('boost'); g.click('.tabs [data-sub=poc]'); g.wait_for_timeout(300); shot('boost-poc', ['#body .stp', '#body tr.x'], h=1100); g.click('#body tr.x >> nth=0'); g.wait_for_timeout(300); shot('boost-poc-d', ['#dr'], h=900); g.keyboard.press('Escape')
     nav('vuln'); shot('vuln', ['#body .fl', '#body tr.x'], h=640); g.click('#body tr.x >> nth=0'); shot('vuln-d', ['#dr'], h=760); g.keyboard.press('Escape')
     nav('items'); shot('items', ['#body .fl', '#body tr.x'], h=640); g.click('#body tr.x >> nth=0'); g.wait_for_timeout(300); shot('items-d', ['#dr .ex'], h=1100); g.keyboard.press('Escape')
     nav('kisa'); shot('kisa', ['#body tr.x'], h=640); nav('path'); shot('path', ['#body .card'], h=640); nav('asset'); g.click('#body tr.x >> nth=0'); shot('asset', ['#dr'], h=700); g.keyboard.press('Escape')
@@ -60,6 +61,6 @@ def run(p, lg):
         d = pymupdf.open(src); P = [Image.open(io.BytesIO(d[i].get_pixmap(dpi=110).tobytes())).convert('RGB') for i in pages if i < len(d)]; w, h = P[0].size; im = Image.new('RGB', (len(P) * (w + 24) + 24, h + 48), '#d9dee3')
         for i, q in enumerate(P): im.paste(q, (24 + i * (w + 24), 24))
         im.resize((1700, im.height * 1700 // im.width), Image.LANCZOS).quantize(128, dither=0).save('%s/%s.png' % (out, n), optimize=True)
-    sheet(R + '/dist/_m-%s.pdf' % lg, (0, 2, 4), 'pdf'); sheet(R + '/dist/_m-%s-site.pdf' % lg, (0, 1, 3), 'site-2')
+    sheet(R + '/dist/_m-%s.pdf' % lg, (0, 2, 3), 'pdf'); k = next(i for i, q in enumerate(pymupdf.open(R + '/dist/_m-%s.pdf' % lg)) if ('제안 실행 계획' if ko else 'Action plan for the proposals') in q.get_text()); sheet(R + '/dist/_m-%s.pdf' % lg, (k, k + 1, k + 2), 'pdf-plan'); sheet(R + '/dist/_m-%s-site.pdf' % lg, (0, 1, 3), 'site-2')
 with sync_playwright() as p:
     for lg in sys.argv[1:] or ('ko', 'en'): run(p, lg)

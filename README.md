@@ -17,6 +17,8 @@ Every account logs in with a password and a 6-digit code from an authenticator a
 
 Other functions: five report styles for the PDF cover and colors; a signed baseline update file (.vsb) that brings the advisories and the exploited-vulnerability list up to date without an internet connection; a signed upgrade file (.vup) that applies a new version while keeping the data and restores the previous version on failure; an Assistant that answers questions about advisories and results from the data on the appliance only, with an optional built-in AI model that runs on the appliance after a model pack is uploaded (Preview); and direct assessment of the Avi Load Balancer Controller.
 
+Version 1.1.0 adds a security score out of 100 with a grade, compliance for seven security areas, a mapping to the five check categories of the Korean Financial Services Commission reform plan (November 2026), a projected score for each remediation stage, and an action plan with an adoption review process and proof-of-concept plans. For a new installation, download the OVA. To bring an installed 1.0.0 to 1.1.0, download the upgrade file (.vup) and apply it on the System page.
+
 The appliance does not change any setting in the assessed environment. It needs no Internet connection, and the results stay on the appliance.
 
 ## What is assessed
