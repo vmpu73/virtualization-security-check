@@ -54,7 +54,7 @@ def build(d, r):
         D.append(dict(k=k, t=t, what=what, n=len(x), fail=len(bad), p0=sum(q['prio'] == 'P0' for q in bad), score=calc(x), bad=[q['t'] for q in bad[:5]], ids=[q['id'] for q in bad if q['id'][0] != '@']))
     X = []
     for no, t, src, m, ks in FSC:
-        x = [q for q in L if q['dom'] in ks]; X.append(dict(no=no, t=t, src=src, map=m, n=len(x), fail=sum(q['s'] == F for q in x), p0=sum(q['s'] == F and q['prio'] == 'P0' for q in x), score=calc(x)))
+        x = [q for q in L if q['dom'] in ks]; X.append(dict(no=no, t=t, src=src, map=m, ks=list(ks), ids=[q['id'] for q in sorted((q for q in x if q['s'] == F), key=lambda q: q['prio']) if q['id'][0] != '@'], n=len(x), fail=sum(q['s'] == F for q in x), p0=sum(q['s'] == F and q['prio'] == 'P0' for q in x), score=calc(x)))
     proj = [dict(t='현재', s=s, g=g)]
     for n, t in ((1, '1단계 보안 패치 뒤'), (2, '2단계 설정 조치 뒤'), (3, '3단계 설정 조치 뒤')):
         v = calc([dict(q, s=P) if q['s'] == F and q['stage'] <= n else q for q in L]) or 0.0; proj.append(dict(t=t, s=v, g=grade(v)[0]))

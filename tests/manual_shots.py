@@ -39,10 +39,11 @@ def run(p, lg):
     S = ['vCenter에 접속', '가상 머신 목록', 'ESX 호스트', '권한과 이벤트', 'vCenter 설정', 'vCenter 관리 화면(5480)', 'NSX 설정', '관리 제품']; sys.path.insert(0, R + '/app'); import i18n; tr = (lambda x: x) if ko else i18n.tr
     st['job'] = dict(run=True, msg=tr('ESX 호스트 10대를 읽는 중'), warn='', no=2, steps=[tr(x) for x in S]); g.click('#dk'); g.wait_for_selector('.steps'); g.wait_for_timeout(1200); shot('scan-2', ['.steps', '[data-stop]'], h=440); st['job'] = None; g.reload(); g.wait_for_selector('#nav [data-t=home]'); g.wait_for_timeout(800)
     nav('home'); shot('home', ['#body .bd > *:first-child', '#body .scv'], h=900); shot('score', ['#body .sdm', '#body table.fsc', '#body .spj'], h=1320); g.click('.sdm button >> nth=2'); g.wait_for_timeout(300); shot('score-d', ['#dr'], h=760); g.keyboard.press('Escape')
+    nav('boost'); g.click('.tabs [data-sub=sol]'); g.wait_for_timeout(400); shot('boost-sol', ['#body .card'], h=1500); g.click('.tabs [data-sub=pqc]'); g.wait_for_timeout(300); shot('boost-pqc', ['#body .card'], h=1000)
     nav('boost'); g.click('.tabs [data-sub=poc]'); g.wait_for_timeout(300); shot('boost-poc', ['#body .stp', '#body tr.x'], h=1100); g.click('#body tr.x >> nth=0'); g.wait_for_timeout(300); shot('boost-poc-d', ['#dr'], h=900); g.keyboard.press('Escape')
     nav('vuln'); shot('vuln', ['#body .fl', '#body tr.x'], h=640); g.click('#body tr.x >> nth=0'); shot('vuln-d', ['#dr'], h=760); g.keyboard.press('Escape')
     nav('items'); shot('items', ['#body .fl', '#body tr.x'], h=640); g.click('#body tr.x >> nth=0'); g.wait_for_timeout(300); shot('items-d', ['#dr .ex'], h=1100); g.keyboard.press('Escape')
-    nav('kisa'); shot('kisa', ['#body tr.x'], h=640); nav('path'); shot('path', ['#body .card'], h=640); nav('asset'); g.click('#body tr.x >> nth=0'); shot('asset', ['#dr'], h=700); g.keyboard.press('Escape')
+    nav('kisa'); shot('kisa', ['#body tr.x'], h=640); nav('path'); g.wait_for_timeout(5200); shot('sim', ['#body .smk', '#smv'], h=1250); g.click('[role=tab][data-sub=chain]'); shot('path', ['#body .card'], h=640); nav('asset'); g.click('#body tr.x >> nth=0'); shot('asset', ['#dr'], h=700); g.keyboard.press('Escape')
     nav('ask'); shot('ask', ['#body .fl', '#body .q button', '#body .q textarea'], h=640); nav('plan'); g.click('[data-s="2"]'); shot('plan', ['#body [data-s="2"]'], h=700)
     nav('report'); V = dict(customer='예시 고객사' if ko else 'Example Corp', target='운영 환경' if ko else 'Production', org='점검 담당' if ko else 'Assessment team')
     for k, v in V.items(): g.fill('#f-' + k, v)

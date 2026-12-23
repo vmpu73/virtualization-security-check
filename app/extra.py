@@ -2,6 +2,34 @@
 """vCenter 관리 API · NSX Policy API 읽기 수집. GET만 쓴다(vCenter 로그인 · 로그아웃 제외)."""
 import re, ssl
 import net
+def certend(pem):
+    """PEM 인증서의 만료일(YYYY-MM-DD). 읽지 못하면 빈 문자열"""
+    try:
+        der = ssl.PEM_cert_to_DER_cert(pem.strip().split('-----END CERTIFICATE-----')[0] + '-----END CERTIFICATE-----\n')
+        def tlv(i):
+            t, n = der[i], der[i + 1]; i += 2
+            if n & 0x80: k = n & 0x7f; n = int.from_bytes(der[i:i + k], 'big'); i += k
+            return t, i, i + n
+        _, i, _ = tlv(0); _, i, _ = tlv(i); t, a, e = tlv(i)
+        if t == 0xA0: t, a, e = tlv(e)          # 버전 다음이 일련번호
+        _, _, e = tlv(e); _, _, e = tlv(e); _, a, _ = tlv(e); _, _, e = tlv(a); t, a, e = tlv(e)      # 서명 알고리즘, 발급자, 유효 기간의 끝 날짜
+        x = der[a:e].decode(); x = ('20' if x[:2] < '50' else '19') + x if t == 0x17 else x
+        return '%s-%s-%s' % (x[:4], x[4:6], x[6:8])
+    except Exception: return ''
+def wcp(call, b):
+    """vSphere Supervisor와 vSphere Namespace 설정(조회만). Supervisor를 쓰지 않으면 빈 목록, 읽지 못하면 None"""
+    cl = call(b + 'vcenter/namespace-management/clusters')
+    if cl is None: return None
+    sw = {x.get('cluster'): x for x in call(b + 'vcenter/namespace-management/software/clusters') or []}; S = []; NSL = []
+    for x in cl:
+        i = x.get('cluster'); q = call(b + 'vcenter/namespace-management/clusters/' + str(i)) or {}; w = sw.get(i) or {}
+        S.append(dict(id=i, name=x.get('cluster_name') or str(i), cfg=x.get('config_status'), k8s=x.get('kubernetes_status'), ver=w.get('current_version') or '', avail=w.get('available_versions') or [], read=bool(q),
+            ntp=q.get('master_NTP_servers') or [], banner=bool(q.get('login_banner')), cert=certend(q.get('tls_endpoint_certificate') or ''), mcert=certend(q.get('tls_management_endpoint_certificate') or ''), net=q.get('network_provider') or '', pods=q.get('vsphere_pods_enabled')))
+    for x in (call(b + 'vcenter/namespaces/instances') or []) if cl else []:
+        n = x.get('namespace'); q = call(b + 'vcenter/namespaces/instances/' + str(n)) or {}; rs = q.get('resource_spec') or {}
+        NSL.append(dict(name=n, cluster=x.get('cluster'), st=x.get('config_status'), read=bool(q), acc=[dict(t=a.get('subject_type'), s=a.get('subject'), d=a.get('domain'), r=a.get('role')) for a in q.get('access_list') or []],
+            cpu=rs.get('cpu_limit'), mem=rs.get('memory_limit'), sto=[dict(p=y.get('policy'), lim=y.get('limit')) for y in q.get('storage_specs') or []], self=bool(q.get('self_service_namespace'))))
+    return dict(sup=S, ns=NSL)
 def vcenter(host, pin, user, pw):
     cli = net.Client(host, pin, net.basic(user, pw)); b = '/api/'; t = cli.get(b + 'session', 'POST')
     if not t: return {}
@@ -16,6 +44,7 @@ def vcenter(host, pin, user, pw):
         for i in li or []:
             q = call(b + 'content/local-library/' + i, h) or {}; pi = q.get('publish_info') or {}
             if q: o['libs'].append(dict(name=q.get('name'), published=bool(pi.get('published')), auth=pi.get('authentication_method'), ovf=bool(q.get('security_policy_id'))))
+        o['wcp'] = wcp(call, b)
         return o
     finally: call(b + 'session', h, 'DELETE')
 def sso(host, user, pw, pin=None):

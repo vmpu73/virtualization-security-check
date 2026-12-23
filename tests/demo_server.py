@@ -9,7 +9,10 @@ S.wr('envs.json', {k: dict(name='Production (example)', vc='vcenter.example.com'
 M = lambda t, h, u, v, x: dict(k=t, host=h, ip='', ver=v, err='', v=x)
 d['mg'] = [M('ops', 'operations.example.com', 'admin', '8.18.4.24871725', dict(SESSION_TIMEOUT_IN_MINUTES='30', ALLOW_CONCURRENT_LOGIN_SESSIONS='true', ENABLE_CERTIFICATE_VALIDATION_STANDARD_WAY='false', ACTIVATE_CREDENTIAL_OWNERSHIP='true', ALLOW_NON_IMPORTED_VIDM_USERS_ACCESS='true', ACTION_RETENTION_IN_DAYS='14', TELEMETRY_ENABLED='true')),
     M('srm', 'srm.example.com', 'admin', '9.0.2.8714', dict(time=dict(mode='NTP', ntp=['192.0.2.10']), syslog=[])),
-    M('avi', 'avi.example.com', 'admin', '30.2.2', dict(basic=True, http=False, ntp=['192.0.2.10', '192.0.2.11'], lock=5, backup=dict(on=True, remote=[]), syslog=[]))]
+    M('avi', 'avi.example.com', 'admin', '31.2.1', dict(basic=True, http=False, ntp=['192.0.2.10', '192.0.2.11'], lock=5, backup=dict(on=True, remote=[]), syslog=[], tls=dict(
+        prof={'p1': dict(name='System-Standard', ver=['TLS 1.2'], curve='auto'), 'p2': dict(name='legacy-compat', ver=['TLS 1.0', 'TLS 1.1', 'TLS 1.2'], curve='auto'), 'p3': dict(name='pqc-hybrid', ver=['TLS 1.2', 'TLS 1.3'], curve='X25519MLKEM768:SecP256r1MLKEM768:X25519:P-256:P-384')},
+        vs=[dict(name='vs-trading-web', on=True, ssl=True, prof='p3', waf=True, cert=['c1']), dict(name='vs-customer-portal', on=True, ssl=True, prof='p1', waf=False, cert=['c1']), dict(name='vs-partner-api', on=True, ssl=True, prof='p2', waf=False, cert=['c2']), dict(name='vs-internal-batch', on=True, ssl=False, prof='', waf=False, cert=[])],
+        cert=[dict(id='c1', name='wildcard-example-com', kind='SSL_CERTIFICATE_TYPE_VIRTUALSERVICE', alg='RSA', end='2027-08-30'), dict(id='c2', name='partner-api', kind='SSL_CERTIFICATE_TYPE_VIRTUALSERVICE', alg='EC', end='2027-01-19')])))]
 d['apps'] = [a for a in d['apps'] if a['vm'] not in ('operations01', 'srm01') and 'avi' not in (a.get('product') or a.get('name') or '').lower()]
 def step(at, n):      # 조치 전 상태를 만들어 이력에 넣는다
     x = copy.deepcopy(d); x['at'] = at

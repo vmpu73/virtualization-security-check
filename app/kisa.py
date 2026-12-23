@@ -6,22 +6,22 @@ P, F, N, R, U = 'pass', 'fail', 'na', 'review', 'unread'
 SRC = ('주요정보통신기반시설 기술적 취약점 분석·평가 방법 상세가이드', '한국인터넷진흥원(KISA)', '2026판', 'https://www.kisa.or.kr/2060204/form?page=1&postSeq=22')
 G1, G2, G3, G4 = '계정 관리', '시스템 서비스 관리', '가상 머신 관리', '가상 네트워크 관리'
 T = {  # 코드: (분류, 중요도, 항목, 양호 기준, 조치)
- 1: (G1, '상', '계정 로그오프 · 세션 관리', '웹 콘솔과 Shell 세션을 600초 안에 종료', 'UserVars.HostClientSessionTimeout을 600 이하로 설정합니다.'),
+ 1: (G1, '상', '계정 로그오프 · 세션 관리', '웹 콘솔과 Shell 세션을 600초 안에 종료', 'ESX Advanced System Settings에서 UserVars.HostClientSessionTimeout을 600 이하로 설정합니다. vSphere Client는 Administration > Deployment > Client Configuration에서 Session Timeout을 10분 이하로 설정합니다. ESX Shell 세션은 HV-13에서 다룹니다.'),
  2: (G1, '상', '가상화 장비 외부접속 차단', '허용한 IP에서만 관리 콘솔과 원격 접속 가능', 'ESX 방화벽과 vCenter 관리 화면에 관리 대역만 허용합니다. 관리 대역을 먼저 등록해야 접속이 끊기지 않습니다.'),
  3: (G1, '상', '가상화 장비 루트 계정 관리', '별도 관리자 계정을 만들어 관리', '관리자마다 계정을 만들고, 평소에는 root와 기본 관리자 계정을 쓰지 않습니다.'),
  4: (G1, '상', '가상화 장비 계정 관리', '불필요한 공용 계정과 퇴사자 계정이 없음', '쓰지 않는 계정을 제거합니다.'),
  5: (G1, '상', '계정별 권한 관리', '계정에 불필요한 권한이 없음', '관리자 역할을 업무에 필요한 역할로 바꿉니다.'),
- 6: (G1, '상', '비밀번호 관리정책', '2종 조합 10자 이상 또는 3종 조합 8자 이상, 90일 이내 변경', 'ESX의 Security.PasswordQualityControl · Security.PasswordMaxDays와 vCenter 암호 정책을 맞춥니다.'),
+ 6: (G1, '상', '비밀번호 관리정책', '2종 조합 10자 이상 또는 3종 조합 8자 이상, 90일 이내 변경', 'ESX 8에서는 Security.PasswordQualityControl, ESX 9에서는 Security.PasswordQualityControlPwquality로 암호 복잡도를 설정하고, Security.PasswordMaxDays로 변경 주기를 설정합니다. vCenter는 SSO 구성의 Password Policy에서 설정합니다.'),
  7: (G1, '상', '계정 잠금 임계값', '5회 이하 실패 시 잠금, 600초 이상 유지', 'ESX의 Security.AccountLockFailures · AccountUnlockTime과 vCenter 잠금 정책을 맞춥니다.'),
  8: (G2, '중', '시스템 사용 주의사항 출력', '주의사항을 출력하고 버전 정보를 노출하지 않음', 'Annotations.WelcomeMessage와 vCenter 로그인 메시지를 설정합니다.'),
  9: (G2, '중', 'NTP와 시각 동기화', 'NTP 서버와 시간 동기화', 'NTP 서버를 등록하고 서비스를 시작합니다.'),
  10: (G2, '중', 'SNMP Community String 복잡성', '추측하기 어려운 문자열 사용', 'SNMP를 쓰지 않으면 끄고, 써야 하면 SNMPv3로 바꿉니다.'),
- 11: (G2, '상', 'MOB 서비스 비활성화', 'ESX와 vCenter의 MOB 비활성화', 'ESX의 Config.HostAgent.plugins.solo.enableMob과 vCenter의 config.vpxd.enableDebugBrowse를 false로 설정합니다.'),
+ 11: (G2, '상', 'MOB 서비스 비활성화', 'ESX와 vCenter의 MOB 비활성화', 'ESX는 Advanced System Settings에서 Config.HostAgent.plugins.solo.enableMob을 false로 설정합니다. vCenter 7 · 8은 /etc/vmware-vpx/vpxd.cfg의 vpxd 구역에 enableDebugBrowse 값 false를 추가하고 vmware-vpxd 서비스를 다시 시작합니다(Broadcom KB 320012). VCF 9.0 이상의 vCenter는 기본값이 비활성입니다.'),
  12: (G2, '상', 'ESX Shell · SSH 비활성화', 'TSM · TSM-SSH 서비스 중지', '서비스를 중지하고 시작 정책을 수동으로 바꿉니다.'),
  13: (G2, '상', 'ESX Shell 세션 종료 시간', '1~600초', 'UserVars.ESXiShellInteractiveTimeOut을 600으로 설정합니다. 600은 공식 권장값(900초 이하)도 충족합니다.'),
  14: (G2, '중', '원격 로그 서버 이용', '원격 로그 서버로 전송', 'ESX와 vCenter의 원격 로그 서버를 설정합니다.'),
- 15: (G2, '상', '시스템 주요 이벤트 로그', '내부 정책에 맞는 로그 수준', '로그 수준을 info 이상으로 유지합니다.'),
- 16: (G2, '상', '비휘발성 경로에 로그 저장', '재부팅해도 지워지지 않는 경로', '로그 경로를 데이터스토어로 지정합니다.'),
+ 15: (G2, '상', '시스템 주요 이벤트 로그', '내부 정책에 맞는 로그 수준', 'ESX는 Config.HostAgent.log.level, vCenter는 config.log.level을 info로 유지합니다.'),
+ 16: (G2, '상', '비휘발성 경로에 로그 저장', '재부팅해도 지워지지 않는 경로', 'ESX Advanced System Settings에서 Syslog.global.logDir을 [데이터스토어 이름] 경로 형식의 영구 저장소 경로로 지정합니다. 감사 기록은 Syslog.global.auditRecord.storageDirectory로 지정하며, 감사 기록 저장이 켜져 있는 동안에는 경로를 바꿀 수 없습니다.'),
  17: (G3, '상', '코어 덤프 수집', '코어 덤프 수집 활성화', '덤프 파일 또는 네트워크 덤프를 설정합니다.'),
  18: (G3, '상', '가상 머신 장치 변경 제한', '장치 변경 방지 설정이 TRUE', 'isolation.device.edit.disable과 isolation.device.connectable.disable을 TRUE로 추가합니다. VM을 끄고 적용합니다.'),
  19: (G3, '상', '가상 머신의 불필요한 장치 제거', 'USB · CD/DVD · 플로피 · 병렬 · 직렬 장치 미연결', '연결을 해제하거나 장치를 제거합니다.'),
@@ -66,13 +66,13 @@ def evaluate(d, S, vuln, ans):
     us = [u for u in sso.get('users') or [] if u.lower() != 'administrator']; put(4, [], [[x.split(' — ')[0], R, x.split(' — ', 1)[1]] for x in ex] + ([['vCenter 로컬 계정', R, ', '.join(us) or '기본 계정만 있음']] if 'users' in sso else [['vCenter 로컬 계정', U, '읽지 못함']]))
     ref(5, 'RW.admin-count')
     def pw(h):
-        q, m = adv(h, 'Security.PasswordQualityControl'), n(adv(h, 'Security.PasswordMaxDays')); k = None if q is None else quality(q)
+        q, m = adv(h, 'Security.PasswordQualityControlPwquality') or adv(h, 'Security.PasswordQualityControl'), n(adv(h, 'Security.PasswordMaxDays')); k = None if q is None else quality(q)
         return None if k is None else k and 0 < m <= 90, '복잡도 %s, 변경 주기 %s' % ('충족' if k else '해석 못 함' if k is None else '미충족', '%d일' % m if 0 < m < 9999 else '제한 없음')
     kd = sum(n(pol.get('vmwPasswordMin%sCount' % x)) > 0 for x in ('UpperCase', 'LowerCase', 'Numeric', 'SpecialChar')); L, D = n(pol.get('vmwPasswordMinLength')), n(pol.get('vmwPasswordLifetimeDays'))
     put(6, each(pw), [['vCenter 암호 정책', (P if (L >= 8 and kd >= 3 or L >= 10 and kd >= 2) and 0 < D <= 90 else F) if pol else U, '최소 %d자 · %d종, 변경 주기 %s' % (L, kd, '%d일' % D if 0 < D < 9999 else '제한 없음') if pol else '읽지 못함']],
         'Broadcom 공식 가이드는 정기 변경을 강제하지 말라고 권고합니다. 국내 기준을 따를지 기관 정책으로 정하고, 한쪽은 예외로 기록합니다.')
     A, B = n(pol.get('vmwPasswordChangeMaxFailedAttempts')), n(pol.get('vmwPasswordChangeAutoUnlockIntervalSec'))
-    put(7, each(lambda h: (0 < n(adv(h, 'Security.AccountLockFailures')) <= 5 and n(adv(h, 'Security.AccountUnlockTime')) >= 600, '%s회 · %s초' % (adv(h, 'Security.AccountLockFailures'), adv(h, 'Security.AccountUnlockTime')))), [['vCenter 잠금 정책', (P if 0 < A <= 5 and (B == 0 or B >= 600) else F) if pol else U, '%d회 · %d초' % (A, B) if pol else '읽지 못함']], '공식 권장값은 vCenter 잠금 유지 300초 이상입니다. KISA는 600초 이상을 예로 듭니다.' if pol else '')
+    put(7, each(lambda h: (0 < n(adv(h, 'Security.AccountLockFailures')) <= 5 and n(adv(h, 'Security.AccountUnlockTime')) >= 600, '%s회 · %s초' % (adv(h, 'Security.AccountLockFailures'), adv(h, 'Security.AccountUnlockTime')))), [['vCenter 잠금 정책', (P if 0 < A <= 5 and (B == 0 or B >= 600) else F) if pol else U, '%d회 · %d초' % (A, B) if pol else '읽지 못함']], '공식 권장값은 VCF 9.1 기준 vCenter 잠금 유지 300초, vSphere 8.0 기준 0(자동 해제 없음)입니다. KISA는 600초 이상을 예로 듭니다. 600초 이상 또는 0으로 설정하면 KISA 기준을 충족합니다.' if pol else '')
     iss = vc.get('etc.issue', ''); ver = lambda s: bool(re.search(r'\d+\.\d+\.\d+', s))
     put(8, each(lambda h: (lambda w: (bool(w.strip()) and not ver(w), '없음' if not w.strip() else '버전 정보 노출' if ver(w) else '설정됨'))(adv(h, 'Annotations.WelcomeMessage') or '')), [['vCenter 콘솔 문구', F if not iss.strip() or ver(iss) else P, '버전 정보 노출' if ver(iss) else '없음' if not iss.strip() else '설정됨'], ['vCenter 로그인 메시지', R, 'vSphere Client 화면에서 확인']])
     nt = rest.get('ntp'); put(9, each(lambda h: (bool(h.get('ntp')) and any((h['svc'].get(q) or ['False'])[0] == 'True' for q in ('ntpd', 'ptpd')), ', '.join(h.get('ntp') or []) or '서버 없음')), [['vCenter', U if nt is None else P if nt else F, ', '.join(nt or []) or ('읽지 못함' if nt is None else '없음')]])

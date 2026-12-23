@@ -197,8 +197,8 @@ def bridge(d):
     o.append(dict(t='HyperArmor — 허용된 프로그램만 실행, SSH 2차 인증', need=[['ESX 8.0 U3 이상', P if allv else R if all(ver(h)[0] >= 8 for h in H) else F, '%d대 중 %d대 충족' % (len(H), len(okv)) + ('' if allv or not all(ver(h)[0] >= 8 for h in H) else '. 8.0 U2 이하는 지원 여부 확인 필요')]],
         note='이미 침해된 vCenter 자체는 보호하지 못합니다. 별도 라이선스와 관리 콘솔(16 vCPU · 32 GB)이 필요합니다. 처음에는 기록만 하는 모드로 시작합니다.'))
     lp = [['ESX 8.0 U3 이상', P if allv else F, '%d대 중 %d대 충족' % (len(H), len(okv))]]
-    tp = [h['name'] for h in H if h.get('tpm') == 'True' and ver(h) < (9,0,0)]
-    if tp: lp.append(['TPM 장착 호스트', F, '%d대는 VCF 9.1에서 지원' % len(tp)])
+    tp = [h['name'] for h in H if h.get('tpm') == 'True' and ver(h) < (9,1,0)]
+    if tp: lp.append(['TPM 장착 호스트', F, '%d대 — TPM 장착 호스트의 Live Patch는 vSphere 9.1부터 지원' % len(tp)])
     if im is not None: k = [x['name'] for x in im if x['image'] is False]; lp.append(['클러스터 단일 이미지 관리', F if k else R if any(x['image'] is None for x in im) else P, ('전환 필요: ' + ', '.join(k)) if k else '모두 전환됨' if all(x['image'] for x in im) else '일부 값을 읽지 못함'])
     if names: k = [n for n, c in names.items() if c['drs'] != 'True' or c['drsLevel'] != 'FullyAutomated']; lp.append(['DRS 완전 자동', F if k else P, '아님: ' + ', '.join(k) if k else '모두 충족'])
     V = [v for v in d['vms'] if 'ft' in v]

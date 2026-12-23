@@ -40,7 +40,7 @@ def build(d, r):
         ev('CL-10', 'CL-20', 'CL-28'), [], ['사고 지휘자, 증거 담당, 복구 시점 승인자를 정하고 연락처를 시스템 밖에 보관합니다.', '서비스별 복구 순서와 목표 시간(RTO, RPO)을 문서로 만듭니다.', '의사결정 훈련과 기술 훈련(비상 로그인, VM 격리, 격리 복원)을 정기적으로 실시합니다.'], '침해를 가정한 훈련은 운영과 분리된 환경에서 진행합니다.', use=met('CL-10', 'CL-20', 'CL-28'))
     # 2. 3~6개월: 구조 개선
     hv = ge(8, 0, 3); h8 = ge(8, 0, 0); add('hyper', '플랫폼', 2, 'add', 'VMware HyperArmor로 하이퍼바이저 보호', '패치 전에도 취약점 악용을 막는 가상 패치, 허용한 프로그램만 실행하는 통제, SSH 다중 인증을 ESX 호스트에 더합니다.', [3, 6],
-        ev('@ESX', 'esx-9.vib-trusted-binaries', 'esx-9.ssh', 'CL-09'), [('ESX 8.0 U3 이상', P if n and hv == n else R if h8 else F, '%d대 중 %d대 충족' % (n, hv) + ('. 8.0 U2 이하는 지원 여부 확인 필요' if h8 > hv else ''))], ['시험 클러스터에 먼저 적용합니다.', '감시 모드로 정상 프로그램 목록을 만들고 업무 영향을 확인합니다.', '핵심 클러스터부터 차단 모드로 바꾸고 이벤트를 로그 서버로 보냅니다.'], '정기 패치를 대신하지 않습니다. 지원 버전, 관리 콘솔 자원, 라이선스를 도입 전에 Broadcom 담당자와 확인합니다.', use=met('CL-09'))
+        ev('@ESX', 'esx-9.vib-trusted-binaries', 'esx-9.ssh', 'CL-09'), [('ESX 8.0 U3 이상', P if n and hv == n else R if h8 else F, '%d대 중 %d대 충족' % (n, hv) + ('. 8.0 U2 이하는 지원 여부 확인 필요' if h8 > hv else ''))], ['시험 클러스터에 먼저 적용합니다.', '감시 모드(Monitor)로 정상 프로그램 목록을 만들고 업무 영향을 확인합니다.', '핵심 클러스터부터 차단 모드(Enforce)로 바꾸고, 이벤트를 Management Console에서 검토하며 Syslog로 로그 서버에 보냅니다.'], '정기 패치를 대신하지 않습니다. 지원 버전, 관리 콘솔 자원, 라이선스를 도입 전에 Broadcom 담당자와 확인합니다.', use=met('CL-09'))
     lp = [('ESX 8.0 U3 이상', P if n and hv == n else F, '%d대 중 %d대 충족' % (n, hv))]
     for q in BR.get('vSphere Live Patch — 재부팅 없는 ESX 패치', [])[1:]: lp.append(tuple(q))
     add('patch', '플랫폼', 2, 'base', '재부팅 없는 패치 체계', '패치 때문에 업무를 멈추는 시간을 줄여, 보안 권고가 나온 뒤 적용까지 걸리는 기간을 줄입니다.', [2, 3], ev('@vCenter', '@ESX', 'CL-08'), lp,

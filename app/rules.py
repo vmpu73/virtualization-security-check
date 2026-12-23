@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """진단 규칙. 출처 '공식' = SCG 9.1 통제 ID · 권장값 그대로, '자체' = 공식 기준이 없어 설계한 점검."""
 import csv, datetime as dt, os, re
-import advisories, kisa, mgmt, more, rest, scg8, propose, summary, ko, adopt, score, engage
+import advisories, kisa, mgmt, more, rest, scg8, propose, summary, ko, adopt, score, engage, offer, sim, pqc
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCG = {r['id']: r for r in csv.DictReader(open(os.path.join(HERE, 'data/controls.csv'), encoding='utf-8-sig'))}
 P, F, N, R, U = 'pass', 'fail', 'na', 'review', 'unread'
@@ -96,7 +96,7 @@ SIMPLE = [  # (영역, SCG ID, 한글 제목, 왜, 조치 유형, 조치할 때)
  (A,'esx-9.shell-warning','SSH · Shell 켜짐 경고','경고를 숨기면 SSH가 켜진 것을 알아채지 못합니다.',AUTO,'업무 영향이 없습니다.'),
  (A,'esx-9.hardware-virtual-nic','서버 관리 보드(BMC) 가상 네트워크','BMC를 장악한 공격자가 호스트로 넘어오는 내부 통로입니다.',PART,'제조사 관리 도구가 쓰는지 확인합니다.'),
  (B,'esx-9.deactivate-mob','관리 객체 브라우저(MOB)','호스트 내부 정보를 웹으로 보여 주는 개발자용 기능입니다.',AUTO,'업무 영향이 없습니다.'),
- (B,'esx-9.memeagerzero','VM 메모리 초기화','VM이 쓰던 메모리 내용이 남아 새는 것을 막습니다.',PART,'큰 VM의 시작이 느려질 수 있습니다.'),
+ (B,'esx-9.memeagerzero','VM 메모리 초기화','VM이 쓰던 메모리 내용이 남아 새는 것을 막습니다.',PART,'ESX Advanced System Settings에서 Mem.MemEagerZero를 1로 설정합니다. VM과 프로세스의 종료 시간이 할당했던 메모리 크기에 비례해 늘어납니다.'),
  (B,'esx-9.transparent-page-sharing','VM 사이 메모리 공유 제한','다른 VM의 메모리를 추측하는 공격을 막습니다.',AUTO,'업무 영향이 없습니다.'),
  (B,'esx-9.network-bpdu','VM이 보내는 BPDU 차단','VM이 물리 스위치 경로를 흔드는 것을 막습니다.',AUTO,'업무 영향이 없습니다.'),
  (C,'esx-9.log-audit-local-capacity','감사 기록 저장 용량','작으면 공격자가 기록을 밀어내 지울 수 있습니다.',PART,'한 번 늘리면 줄일 수 없습니다.'),
@@ -166,12 +166,12 @@ def vc_rules(d):
         ex = n.get('exclude')
         add(NS,'RW.dfw-exclude','방화벽 제외 목록','이 목록의 VM은 분산 방화벽이 보호하지 않습니다.',PART,'꼭 필요한 대상만 남깁니다.',(U,'값을 읽지 못함') if ex is None else one([e.rsplit('/',1)[-1] for e in ex],'%d개 그룹','없음'),[e.rsplit('/',1)[-1] for e in ex or []])
         ml = n.get('malicious')
-        add(NS,'RW.malicious-ip','알려진 악성 IP 차단','공격자 서버와의 통신을 막는 기본 제공 규칙입니다.',PART,'IP 목록 자동 갱신이 되는지도 확인합니다.',(U,'값을 읽지 못함') if n.get('policies') is None else (N,'규칙 없음') if ml is None else (P,'켜짐') if any(not x['disabled'] and x['action'] != 'ALLOW' for x in ml) else (F,'꺼짐'),[])
+        add(NS,'RW.malicious-ip','알려진 악성 IP 차단','공격자 서버와의 통신을 막는 기본 제공 규칙입니다.',PART,'NSX Manager의 Security > Distributed Firewall > Settings > Malicious IP Feeds에서 Auto Update를 On으로 설정합니다(NSX 4.1 문서 기준 경로이며 버전에 따라 메뉴 위치가 다를 수 있습니다). vDefend Firewall 라이선스가 필요합니다.',(U,'값을 읽지 못함') if n.get('policies') is None else (N,'규칙 없음') if ml is None else (P,'켜짐') if any(not x['disabled'] and x['action'] != 'ALLOW' for x in ml) else (F,'꺼짐'),[])
         ip = (n.get('idps') or {}).get('result_count')
         add(NS,'RW.idps','침입 탐지 · 차단(IDS/IPS)','패치가 늦은 서버로 들어오는 공격을 잡습니다. 별도 라이선스가 필요합니다.',PART,'탐지로 먼저 돌려 False Positive를 확인한 뒤 차단으로 바꿉니다.',(U,'값을 읽지 못함') if ip is None else (P,'정책 %d개' % ip) if ip else (F,'정책 없음'),[])
         nb = n.get('backup')
         add(BK,'nsx-9.backup','NSX 정기 백업','방화벽 정책과 네트워크 구성을 되살릴 유일한 수단입니다.',AUTO,'SFTP 서버가 필요합니다.',(U,'값을 읽지 못함') if not nb else (P,'켜짐') if nb['enabled'] else (F,'꺼짐'),[])
-        if n.get('ssh'): add(A,'nsx-9.ssh','NSX Manager SSH · root 로그인','네트워크 보안을 관리하는 장비에 직접 들어가는 통로입니다.',AUTO,'업무 영향이 없습니다.',(P if n['ssh'].get('start_on_boot') is False and not n['ssh'].get('root_login') else F,'부팅 시 시작 %s · root 로그인 %s' % ('켜짐' if n['ssh'].get('start_on_boot') else '꺼짐','허용' if n['ssh'].get('root_login') else '차단')),[])
+        if n.get('ssh'): add(A,'nsx-9.ssh','NSX Manager SSH · root 로그인','네트워크 보안을 관리하는 장비에 직접 들어가는 통로입니다.',AUTO,'NSX Manager Shell에서 stop service ssh, clear service ssh start-on-boot, clear ssh root-login 명령을 실행합니다. 진단할 때만 임시로 시작합니다.',(P if n['ssh'].get('start_on_boot') is False and not n['ssh'].get('root_login') and n.get('sshstate') != 'running' else F,'서비스 %s · 부팅 시 시작 %s · root 로그인 %s' % ('실행 중' if n.get('sshstate') == 'running' else '중지' if n.get('sshstate') else '확인 불가','켜짐' if n['ssh'].get('start_on_boot') else '꺼짐','허용' if n['ssh'].get('root_login') else '차단')),[])
         add(C,'RW.nsx-syslog','NSX 원격 로그','방화벽 변경 기록을 장비 밖에 남깁니다.',AUTO,'로그 서버 주소가 필요합니다.',(U,'값을 읽지 못함') if n.get('syslog') is None else (P,', '.join(n['syslog'])) if n['syslog'] else (F,'없음'),[])
     if any('e3d' in v for v in V):
         g3 = [v['name'] for v in V if v['e3d']]
@@ -183,6 +183,24 @@ def vc_rules(d):
         add(rest.MG,'RW.vcf-certs','VCF 인증서 만료일','인증서가 만료되면 제품 사이 연결과 로그인이 끊깁니다. 60일은 자체 판정선입니다.',PART,'만료 전에 교체 일정을 잡습니다.',(U,'값을 읽지 못함') if c is None else (F,'60일 안에 만료 %d개' % len(x)) if x else (P,'인증서 %d개 모두 60일 넘게 남음' % len(c)),x)
         add(rest.MG,'RW.vcf-time','SDDC Manager 시간 서버','시간이 어긋나면 인증과 작업이 실패하고 사건 순서를 맞출 수 없습니다. 2대 이상은 자체 기준입니다.',AUTO,'업무 영향이 없습니다.',(U,'값을 읽지 못함') if nt is None else ((P if len(nt) > 1 else R if nt else F), ', '.join(nt) or '없음'),[])
         break
+    W = (d.get('rest') or {}).get('wcp') or {}      # vSphere Supervisor(VKS). 공식 보안 구성 가이드에 통제가 없어 자체 기준으로 본다
+    if W.get('sup'):
+        SP = W['sup']; NSP = W.get('ns') or []; lim = (dt.date.fromisoformat(d['at'][:10]) + dt.timedelta(days=60)).isoformat(); rd = [x for x in SP if x.get('read')]
+        x = ['%s — 구성 %s, Kubernetes %s' % (q['name'], q['cfg'], q['k8s']) for q in SP if q['cfg'] != 'RUNNING' or q['k8s'] != 'READY']
+        add(G,'RW.k8s-health','Supervisor 상태','Supervisor의 제어 영역이 비정상이면 그 위의 Kubernetes 클러스터와 서비스를 관리할 수 없고, 업데이트와 인증서 갱신도 멈춥니다.',MAN,'vSphere Client의 Workload Management에서 해당 Supervisor의 상태 메시지를 확인하고 원인을 해결합니다.',(F,'Supervisor %d개 중 %d개 비정상' % (len(SP), len(x))) if x else (P,'Supervisor %d개 모두 정상' % len(SP)),x)
+        x = ['%s — 현재 %s, 적용할 수 있는 버전 %d개' % (q['name'], q['ver'] or '확인 불가', len(q['avail'])) for q in SP if q['avail']]
+        add(rest.MG,'RW.k8s-update','Supervisor 업데이트','Supervisor의 Kubernetes 버전에는 지원 기간이 있습니다. 새 버전을 적용하지 않으면 보안 수정이 빠지고, 지원 범위를 벗어나면 한 번에 업데이트할 수 없습니다.',PART,'vSphere Client의 Workload Management에서 Updates를 열어 Supervisor를 업데이트합니다. 업데이트 전에 VKS 클러스터의 Kubernetes 버전 호환성을 확인합니다.',(R,'적용할 수 있는 새 버전이 있는 Supervisor %d개' % len(x)) if x else (P,'적용할 새 버전 없음 (%s)' % ', '.join(sorted({q['ver'] for q in SP if q['ver']})) if any(q['ver'] for q in SP) else '적용할 새 버전 없음'),x)
+        cs = [(q['name'], t, e) for q in rd for t, e in (('API 인증서', q['cert']), ('관리 인증서', q['mcert'])) if e]; x = ['%s %s — %s' % c for c in cs if c[2] < lim]
+        add(rest.MG,'RW.k8s-certs','Supervisor API 인증서 만료일','인증서가 만료되면 kubectl 로그인과 클러스터 관리가 끊깁니다. 60일은 자체 판정선입니다.',PART,'만료 전에 Supervisor의 인증서를 교체합니다. 교체 절차는 vSphere Supervisor 문서의 인증서 교체 절을 따릅니다.',(U,'값을 읽지 못함') if not cs else (F,'60일 안에 만료 %d개' % len(x)) if x else (P,'인증서 %d개 모두 60일 넘게 남음' % len(cs)),x)
+        x = ['%s — %s' % (q['name'], ', '.join(q['ntp']) or '없음') for q in rd if len(q['ntp']) < 2]
+        add(rest.MG,'RW.k8s-time','Supervisor 시간 서버','시간이 어긋나면 인증서와 토큰 검증이 실패하고 사건 순서를 맞출 수 없습니다. 2대 이상은 자체 기준입니다.',PART,'Supervisor의 관리 네트워크 설정에서 NTP 서버를 2대 이상 지정합니다.',(U,'값을 읽지 못함') if not rd else ((F if any(not q['ntp'] for q in rd) else R), 'NTP 서버가 2대 미만인 Supervisor %d개' % len(x)) if x else (P,'모두 2대 이상'),x)
+        if NSP:
+            nr = [q for q in NSP if q.get('read')]; ed = [(q['name'], a) for q in nr for a in q['acc'] if a['r'] in ('OWNER', 'EDIT')]; us = ['%s — %s %s@%s (%s)' % (n, '개인 계정' if a['t'] == 'USER' else '그룹', a['s'], a['d'], '소유자' if a['r'] == 'OWNER' else '편집') for n, a in ed]
+            add(A,'RW.k8s-ns-admin','vSphere Namespace 편집 권한 보유자','vSphere Namespace의 편집 권한은 그 Namespace에 만든 모든 Kubernetes 클러스터의 최고 관리자 권한(cluster-admin)과 같습니다. 필요한 사람에게만 주어야 합니다.',MAN,'vSphere Client의 Workload Management에서 Namespace를 선택하고 Permissions에서 필요하지 않은 계정을 빼거나 보기 권한으로 낮춥니다. 개인 계정 대신 관리되는 그룹에 권한을 줍니다.',(U,'값을 읽지 못함') if not nr else (R,'편집 · 소유 권한 %d건 (개인 계정 %d건)' % (len(ed), sum(a['t'] == 'USER' for _, a in ed))) if ed else (P,'편집 권한 보유자 없음'),us)
+            x = ['%s — CPU %s, 메모리 %s' % (q['name'], '한도 있음' if q['cpu'] else '한도 없음', '한도 있음' if q['mem'] else '한도 없음') for q in nr if not (q['cpu'] and q['mem'])]
+            add(G,'RW.k8s-ns-limit','vSphere Namespace 자원 한도','한도가 없으면 한 Namespace의 워크로드가 CPU와 메모리를 모두 차지해 같은 클러스터의 다른 업무를 멈출 수 있습니다.',PART,'Namespace의 Capacity and Usage에서 Edit Limits를 눌러 CPU와 메모리 한도를 정합니다. 현재 사용량을 확인한 뒤 여유를 두고 정합니다.',(U,'값을 읽지 못함') if not nr else (F,'Namespace %d개 중 %d개 한도 없음' % (len(nr), len(x))) if x else (P,'Namespace %d개 모두 한도 있음' % len(nr)),x)
+            x = ['%s — 저장소 정책 %d개 중 %d개 한도 없음' % (q['name'], len(q['sto']), sum(not y['lim'] for y in q['sto'])) for q in nr if any(not y['lim'] for y in q['sto'])]
+            add(G,'RW.k8s-ns-storage','vSphere Namespace 저장 공간 한도','한도가 없으면 한 Namespace가 데이터스토어를 가득 채워 같은 저장소를 쓰는 VM이 멈출 수 있습니다.',PART,'Namespace의 Capacity and Usage에서 Edit Limits를 눌러 저장소 정책마다 한도를 정합니다.',(U,'값을 읽지 못함') if not nr else (F,'Namespace %d개 한도 없음' % len(x)) if x else (P,'모두 한도 있음'),x)
     for m in mgmt.ok(d, 'avi'):      # Avi Load Balancer는 공식 보안 구성 가이드에 통제가 없어 자체 기준으로 본다
         v = m['v']; b = v.get('backup'); nt = v.get('ntp'); sy = v.get('syslog'); lk = v.get('lock'); h = [m['host']]; un = (U, '값을 읽지 못함')
         add(BK,'RW.avi-backup','Avi Controller 정기 백업','가상 서비스, 인증서, 정책을 되살릴 수단입니다. 컨트롤러 안에만 두면 컨트롤러와 함께 잃습니다.',AUTO,'원격 백업 서버(SCP 또는 SFTP)를 등록하고 정기 일정을 켭니다.',un if b is None else (F,'정기 백업 꺼짐') if not b['on'] else (P,'정기 백업 켜짐, 원격 저장 ' + ', '.join(b['remote'])) if b['remote'] else (R,'정기 백업 켜짐, 컨트롤러 안에만 저장'),h)
@@ -191,6 +209,18 @@ def vc_rules(d):
         add(A,'RW.avi-basic-auth','Avi Controller API 기본 인증','기본 인증을 켜면 요청마다 암호가 실려 가고 세션 제한을 받지 않습니다.',AUTO,'기본 인증을 쓰는 자동화가 있으면 세션 인증으로 바꿉니다.',un if v.get('basic') is None else (F,'허용') if v['basic'] else (P,'차단'),h)
         add(A,'RW.avi-https','Avi Controller 관리 화면 암호화','암호화하지 않은 접속으로 관리자 암호가 노출될 수 있습니다.',AUTO,'업무 영향이 없습니다.',un if v.get('http') is None else (F,'HTTP 접속 허용') if v['http'] else (P,'HTTPS만 사용'),h)
         add(A,'RW.avi-lockout','Avi Controller 계정 잠금','암호를 계속 대입하는 공격을 막습니다. 5회 이하는 자체 기준입니다.',AUTO,'업무 영향이 없습니다.',un if lk is None else (P,'%d회 실패 시 잠금' % lk) if 0 < lk <= 5 else (F,'%d회' % lk if lk else '잠금 없음'),h)
+        tl = v.get('tls')
+        if tl is not None:
+            SV = [q for q in tl['vs'] if q['ssl'] and q['on']]; PR_ = tl['prof']; pf = lambda q: PR_.get(q['prof']) or {}; lim2 = (dt.date.fromisoformat(d['at'][:10]) + dt.timedelta(days=60)).isoformat()
+            x = ['%s — %s (%s)' % (q['name'], ', '.join(pf(q).get('ver') or []) or '확인 불가', pf(q).get('name') or '-') for q in SV if any(z in ('TLS 1.0', 'TLS 1.1', 'SSL3.0') for z in pf(q).get('ver') or [])]
+            add(A,'RW.avi-tls-old','가상 서비스의 옛 TLS 버전','TLS 1.0과 1.1은 알려진 약점이 있어 통신 내용이 노출될 수 있습니다. TLS 1.2 이상만 허용하는 것은 자체 기준입니다.',PART,'Avi Controller의 Templates에서 Security의 SSL/TLS Profile을 열어 Accepted Versions에서 TLS 1.0과 1.1을 뺍니다. 먼저 Application Log에서 옛 버전으로 접속하는 클라이언트가 있는지 확인합니다.',(N,'TLS를 쓰는 가상 서비스 없음') if not SV else (F,'가상 서비스 %d개 중 %d개가 TLS 1.0 또는 1.1 허용' % (len(SV), len(x))) if x else (P,'가상 서비스 %d개 모두 TLS 1.2 이상' % len(SV)),x)
+            ok31 = advisories.tup(m['ver'].split('-')[0]) >= advisories.tup('31.2.1') if m.get('ver') else None
+            pq = [q for q in SV if 'TLS 1.3' in (pf(q).get('ver') or []) and 'MLKEM' in (pf(q).get('curve') or '').upper()]; x = ['%s — %s, 키 교환 그룹 %s' % (q['name'], 'TLS 1.3 사용' if 'TLS 1.3' in (pf(q).get('ver') or []) else 'TLS 1.3 꺼짐', pf(q).get('curve') or '기본값') for q in SV if q not in pq]
+            add(A,'RW.avi-pqc','가상 서비스의 양자내성 키 교환','지금 가로챈 암호화 통신을 보관했다가 양자컴퓨터가 나온 뒤에 해독하는 공격에 대비합니다. 기존 방식과 ML-KEM을 함께 쓰는 하이브리드 키 교환을 적용하면 오래 보호해야 하는 데이터의 통신이 보호됩니다. 공식 기준에 없는 권장 사항입니다.',PART,'Avi Load Balancer 31.2.1 이상에서 SSL/TLS Profile의 Accepted Versions에 TLS 1.3을 켜고 EC Named Curve에 X25519MLKEM768:SecP256r1MLKEM768:X25519:P-256:P-384를 지정합니다. 기존 방식 그룹을 함께 두어 ML-KEM을 지원하지 않는 클라이언트의 접속을 유지합니다. FIPS 모드와 Intel QAT를 쓰는 환경에서는 지원하지 않습니다.',(N,'TLS를 쓰는 가상 서비스 없음') if not SV else (R,'현재 버전 %s, 31.2.1 이상에서 지원' % m['ver']) if ok31 is False else (P,'가상 서비스 %d개 모두 적용' % len(SV)) if len(pq) == len(SV) else (R,'가상 서비스 %d개 중 %d개 적용' % (len(SV), len(pq))),x)
+            HV = [q for q in tl['vs'] if q['on']]; x = [q['name'] for q in HV if not q['waf']]
+            add(NS,'RW.avi-waf','가상 서비스의 WAF 적용','WAF Policy를 연결하지 않은 가상 서비스는 조작된 웹 요청을 걸러 내지 못합니다. 인터넷에 공개한 웹과 API가 대상입니다.',MAN,'공개 서비스의 가상 서비스에 WAF Policy를 연결합니다. Detection 모드로 운영해 정상 요청이 걸리는 규칙을 정리한 뒤 Enforcement 모드로 바꿉니다. WAF를 포함하는 라이선스가 필요합니다.',(N,'가상 서비스 없음') if not HV else (R,'가상 서비스 %d개 중 %d개에 WAF 연결' % (len(HV), len(HV) - len(x))) if x else (P,'가상 서비스 %d개 모두 WAF 연결' % len(HV)),x)
+            used = {u for q in tl['vs'] for u in q['cert']}; x = ['%s — %s' % (q['name'], q['end']) for q in tl['cert'] if q['end'] and q['end'] < lim2 and (q['id'] in used or 'SYSTEM' in q['kind'])]
+            add(rest.MG,'RW.avi-certs','Avi 인증서 만료일','인증서가 만료되면 서비스 접속이 끊기거나 브라우저 경고가 나타납니다. 60일은 자체 판정선입니다.',PART,'만료 전에 새 인증서를 등록하고 가상 서비스의 인증서를 바꿉니다.',(U,'값을 읽지 못함') if not tl['cert'] else (F,'60일 안에 만료 %d개' % len(x)) if x else (P,'사용 중인 인증서 모두 60일 넘게 남음'),x)
     return o
 
 def vamifw(fw):
@@ -212,7 +242,7 @@ def evaluate(d, ans=None):
         s = SCG.get(rid)
         out.append(dict(area=area, id=rid, title=t, why=why, tier=tier, how=how, status=st, value=val, rows=rows, scope=scope,
             origin='공식' if s else '자체', prio=s['priority_base'] if s else '', want=ko.want(rid, s['suggested_value']) if s else '', want_en=s['suggested_value'] if s else '', url=s['source_url'] if s else '',
-            otitle=s['title'] if s else '', where=(s['setting_location'] if s else ''), impact=(s['functional_impact'] if s else ''), feature=(s['component'] + ' · ' + s['feature'] if s else ''), cmd=(s['remediate_cmd'] if s and s['remediate_cmd'] != 'N/A' and 'No public API' not in s['remediate_cmd'] else '')))
+            otitle=s['title'] if s else '', where=(s['setting_location'] if s else ''), impact=(s['functional_impact'] if s else ''), feature=(s['component'] + ' · ' + s['feature'] if s else ''), cmd=(s['remediate_cmd'] if s and s['remediate_cmd'] != 'N/A' and 'No public API' not in s['remediate_cmd'] else s['config_parameter'] if s and rid in CFGCMD else '')))
     for area, rid, t, why, tier, how, fn in HOST:
         rs = [(h['name'],) + safe(fn, h) for h in hosts]
         c = {k: sum(1 for x in rs if x[1] == k) for k in (P, F, N, R)}
@@ -240,7 +270,7 @@ def evaluate(d, ans=None):
         if i['scope'] == '호스트' and i['status'] == P and (skipped or not hosts) and '읽지 못' not in i['value']: i['status'], i['value'] = (U, '읽은 호스트 없음') if not hosts else (R, '읽은 %d대는 충족, %d대는 읽지 못해 확인 필요' % (len(hosts), skipped))
     S = {i['id']: i for i in out}; res = dict(advs=advisories.coverage(vuln), kevdate=advisories.KEVDATE, vmsadate=advisories.DB['made'], bridge=more.bridge(d), vuln=vuln, path=path(S, vuln), checklist=checklist(S, vuln, d, ans), nsx=bool(d.get('nsx')), scgtotal=len(SCG), base='8.0' if scg8.on(d) else '9.1', server=d['server'], version=d['version'], build=d['build'], at=d['at'], hosts=len(d['hosts']), read=len(hosts), vms=len(d['vms']), hostver=bv, items=out)
     res['kisa'] = kisa.evaluate(d, S, vuln, ans)
-    res.update(summary.build(d, res)); res['propose'] = propose.build(d, res); res['boost'] = adopt.build(d, res); res['score'] = score.build(d, res); res['engage'] = engage.build(d, res); return res
+    res.update(summary.build(d, res)); res['propose'] = propose.build(d, res); res['boost'] = adopt.build(d, res); res['score'] = score.build(d, res); res['engage'] = engage.build(d, res); res['offer'] = offer.build(d, res); res['sim'] = sim.build(res); res['pqc'] = pqc.build(d, res); return res
 
 # 전략 문서 7.1절 시나리오 1(헬프데스크 사칭 → vCenter 장악 → 전체 암호화)의 단계별로, 막는 설정이 있는지 본다
 STEPS = [
@@ -311,4 +341,5 @@ def checklist(S, vuln, d, ans):
         o.append(dict(id='CL-%02d' % no, area=a, t=t, s=s, v=v, ans=q, open=s in ('ask', R) or bool(q)))
     return o
 
-IDS = {'HV-%02d' % i for i in kisa.T} | set(SCG) | scg8.IDS | {h[1] for h in HOST} | {'RW.old-snapshot', 'RW.clone-delete', 'RW.admin-count', 'RW.vc-backup', 'RW.dfw-default', 'RW.quarantine', 'RW.dfw-exclude', 'RW.malicious-ip', 'RW.idps', 'RW.nsx-syslog', 'RW.vcf-backup', 'RW.vcf-certs', 'RW.vcf-time'}
+CFGCMD = {'nsx-9.account-lockout-max-attempts', 'nsx-9.api-rate-limits', 'nsx-9.backup', 'nsx-9.load-balancer-fips', 'nsx-9.log-level', 'nsx-9.password-complexity', 'nsx-9.session-timeout', 'nsx-9.snmp', 'nsx-9.ssh', 'nsx-9.timezone-utc', 'nsx-9.tls-ciphers', 'sddc-9.api-admin', 'sddc-9.basic-auth-disable', 'vcenter-9.snmp3'}      # 공식 조치 절차가 설정 이름 칸에 적힌 통제
+IDS = {'HV-%02d' % i for i in kisa.T} | set(SCG) | scg8.IDS | {h[1] for h in HOST} | {'RW.old-snapshot', 'RW.clone-delete', 'RW.admin-count', 'RW.vc-backup', 'RW.dfw-default', 'RW.quarantine', 'RW.dfw-exclude', 'RW.malicious-ip', 'RW.idps', 'RW.nsx-syslog', 'RW.vcf-backup', 'RW.vcf-certs', 'RW.vcf-time', 'RW.k8s-health', 'RW.k8s-update', 'RW.k8s-certs', 'RW.k8s-time', 'RW.k8s-ns-admin', 'RW.k8s-ns-limit', 'RW.k8s-ns-storage', 'RW.avi-tls-old', 'RW.avi-pqc', 'RW.avi-waf', 'RW.avi-certs'}

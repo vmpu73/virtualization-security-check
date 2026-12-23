@@ -304,9 +304,26 @@ The details show the reason, the remediation steps, the official command, and th
 This is the Korean government baseline for critical infrastructure. Some recommended values differ from the Broadcom baseline. For example, the session timeout is 900 seconds in the Broadcom baseline and 600 seconds in the KISA baseline. The two results are shown separately, and your organization decides which one to follow.
 
 ### 6-5. Attack scenario
-1. Click a step to see the settings that block it and their current state. If several steps in a row are not blocked, start there.
+Check how far each of nine attack scenarios would progress in this environment. The result is calculated from the settings read during the assessment. Nothing is sent to the devices.
 
-![Attack scenario](img/m-en/path.png)
+1. Select **Attack scenario** in the left menu. The **Attack simulation** tab opens.
+2. Select a scenario card. The mark on the card is the result with the current settings.
+3. Follow the attack in the figure. A red line is a step that is not blocked, and a shield marks the step where the attack is blocked.
+4. In the step cards below the figure, check the settings that block each step and their current state. Click a setting to open the item details.
+5. Click **Today** and **After stage 1 actions** to **After stage 4 actions** above the figure to compare the result for each remediation stage.
+6. The **Checks by step** tab lists the blocking settings and their state for each of the seven attack steps.
+
+![Attack simulation](img/m-en/sim.png)
+
+| Result | Meaning |
+|---|---|
+| Reaches the goal | No step has a blocking setting that is compliant |
+| May progress | Some steps are only partly compliant or not confirmed |
+| Blocked | At least one step has all of its blocking settings compliant |
+
+The same content is in "Attack simulation results" on the Overview, chapter 5 of the PDF report, and the "Attack simulation" sheet of the Excel file.
+
+![Checks by step](img/m-en/path.png)
 
 ### 6-6. By asset
 1. Click a host or VM to see all of its advisories and settings. Use this to divide the work between owners.
@@ -424,6 +441,12 @@ After fixing the findings, review the recommended configurations that make an at
 3. On **Recommended**, select a configuration and review the figure and the capability table. Numbers in the figure are the capability numbers in the table, and their colour shows the adoption state in this environment.
 4. Select a capability row to see the evidence found in this environment, supported versions, licensing, and the official documentation.
 5. On **Roadmap**, review the measures by period, and select a row to see prerequisites and steps.
+
+On **Product proposals**, select a product to see the evidence found in this environment, a figure of the defence for each attack stage before and after adoption, the adoption journey (proof of concept, build, rollout, and checking the result), the screens and metrics that show the result, and the prerequisites. On **PQC readiness**, check the TLS profiles of vCenter and ESX, the key exchange groups and certificate algorithms of Avi virtual services, the readiness state, and what to do now.
+
+![Product proposals](img/m-en/boost-sol.png)
+
+![PQC readiness](img/m-en/boost-pqc.png)
 
 ![Security enhancement proposal overview](img/m-en/boost.png)
 

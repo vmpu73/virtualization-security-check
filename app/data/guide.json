@@ -77,12 +77,16 @@
 "x": "어플라이언스는 점검을 실행할 때만 장비에 접속합니다. 예약 실행이나 자동 접속은 없습니다.\n- 보호 방식: 인증서 지문 고정, 내용: 환경을 등록할 때 확인한 SHA-256 지문과 다르면 암호를 보내지 않고 점검을 중지\n- 보호 방식: 웹 접속, 내용: HTTPS만 사용. 암호와 2단계 인증 코드로 로그인. 5회 틀리면 잠금, 사용하지 않으면 30분 뒤 로그아웃\n- 보호 방식: 저장 파일, 내용: 서비스 계정만 읽을 수 있는 권한으로 저장\n- 보호 방식: 감사 기록, 내용: 로그인, 환경 변경, 점검, 보고서 다운로드를 시각과 접속 주소로 기록"
 },
 {
+"t": "소개 > VCF Operations의 보안 기능과 함께 쓰는 방법",
+"x": "VCF Operations 9.1은 Security Operations 화면과 Security Posture Management로 보안 상태를 상시 확인합니다. 이 제품은 한 시점의 환경을 넓게 점검해 보고서로 전달하는 용도이며, 두 가지를 함께 쓰면 범위가 겹치지 않는 부분을 서로 채웁니다. 아래 표의 VCF Operations 열은 2026년 12월 기준 Broadcom 공개 문서에서 확인한 내용입니다.\n- 구분: 용도, VCF Operations 9.1: 운영 중인 환경의 상시 확인, 이 제품: 한 시점의 점검과 고객 제출 보고서\n- 구분: 필요한 구성, VCF Operations 9.1: Security Posture Management는 Advanced Cyber Compliance 추가 기능, Salt, VCF services runtime 필요, 이 제품: OVA 1개. 점검 대상에 설치하는 것 없음. 인터넷 연결 없이 사용\n- 구분: 점검 대상 버전, VCF Operations 9.1: VCF 9.1 중심, 이 제품: vSphere 8.x, VCF 5.x, VCF 9.x가 섞인 환경\n- 구분: 기준, VCF Operations 9.1: Security Configuration Guide, PCI DSS v4.0.1, VCF 9 General Controls, 이 제품: Security Configuration Guide 9.1과 8, 보안 권고(VMSA), CISA의 실제 악용 목록(KEV), 국내 기준(KISA), 금융위원회 점검 구분\n- 구분: 보안 권고, VCF Operations 9.1: 권고 위젯과 진단 결과, 이 제품: 빌드 번호로 판정, 실제 악용 여부, 수정 버전을 한 줄로 표시\n- 구분: 공격 관점, VCF Operations 9.1: 공개 문서에서 확인하지 못함, 이 제품: 공격 7단계별 방어 상태, 시나리오 9가지의 시뮬레이션\n- 구분: 점검 대상 제품, VCF Operations 9.1: Security Posture Management의 지원 구성요소 목록에 Protection and Recovery, vSphere Replication, Supervisor, Operations for Logs 없음, 이 제품: vSphere Replication, Site Recovery, Supervisor(VKS), Avi Load Balancer, Operations for Logs 포함\n- 구분: 양자내성암호, VCF Operations 9.1: 공개 문서에서 확인하지 못함, 이 제품: TLS 프로파일, 키 교환 그룹, 인증서 알고리즘 목록과 전환 준비 상태\n- 구분: 지원 종료 일정, VCF Operations 9.1: 공개 문서에서 확인하지 못함, 이 제품: 일반 지원 종료 여부와 남은 기간\n- 구분: 설정 교정, VCF Operations 9.1: 지원 규칙은 화면에서 교정, 이 제품: 교정하지 않음. 조치 방법과 공식 명령을 안내\n- 구분: 보고서, VCF Operations 9.1: CSV, PDF 내보내기, 이 제품: 한국어와 영문 PDF 보고서, 조치 목록 Excel, 통합 보고서\n설정을 상시 감시하고 화면에서 교정하는 기능은 VCF Operations에 있고 이 제품에는 없습니다. 이 제품으로 전체 상태와 우선순위를 정한 뒤, VCF Operations로 설정이 기준에서 벗어나지 않게 유지하는 방법을 권장합니다."
+},
+{
 "t": "소개 > 제한 사항",
 "x": "- 설정값과 버전으로 판정합니다. 모의 해킹이나 악성코드 검사는 하지 않습니다.\n- VM 안의 운영체제와 업무 프로그램, 서버, 스토리지, 네트워크 장비의 취약점은 범위에 포함되지 않습니다.\n- 조치를 자동으로 실행하지 않습니다.\n- 관리자 역할 계정으로 확인했습니다. 권한이 부족해 읽지 못한 항목은 충족으로 세지 않고 미수집으로 표시합니다.\n- 점검 기준 자료는 제품 버전에 포함된 날짜의 판입니다. 이후 발표된 보안 권고는 새 버전에서 반영합니다.\n- 관리 제품은 API로 읽을 수 있는 값만 직접 판정합니다. 공식 통제 가운데 API가 값을 제공하지 않는 항목은 고객 확인으로 표시합니다.\n- VCF 5.x와 vSphere 7.x는 실제 장비에서 확인하지 못했습니다.\n- vSAN은 VCF 9.1.1의 ESA 클러스터에서 확인했으며 OSA는 확인하지 못했습니다."
 },
 {
 "t": "점검 기준 > 점검 기준의 구성",
-"x": "공개된 원문과 비교하여 판정합니다. 공식 기준값이 없는 20개 항목은 자체 점검으로 구분합니다.\n- 기준: 보안 권고(VMSA), 발행: Broadcom, 확인하는 내용: 설치된 버전에 남아 있는 보안 취약점, 수: 141건, 사용한 판: 2026-12-21 수집\n- 기준: 실제 악용 목록(KEV), 발행: 미국 CISA, 확인하는 내용: 실제 공격과 랜섬웨어에 쓰인 취약점인지, 수: 24건 해당, 사용한 판: 2026.12.18판\n- 기준: VCF Security Configuration Guide, 발행: Broadcom, 확인하는 내용: 공식 권장 보안 설정. vSphere 9.x, NSX, vSAN, 관리 제품에 적용, 수: 260개, 사용한 판: 9.1\n- 기준: vSphere Security Configuration Guide 8, 발행: Broadcom, 확인하는 내용: vSphere 8.x의 공식 권장 보안 설정, 수: 156개, 사용한 판: 803-20260612-01\n- 기준: 주요정보통신기반시설 기술적 취약점 분석·평가 방법 상세가이드, 발행: 한국인터넷진흥원(KISA), 확인하는 내용: 국내 기준의 가상화 장비 항목(HV-01~HV-25), 수: 25개, 사용한 판: 2026판\n- 기준: 자체 점검, 발행: 점검 도구, 확인하는 내용: 침해 흔적, 백업, 분산 방화벽 등 공식 기준값이 없는 항목, 수: 20개, 사용한 판: 1.1.0"
+"x": "공개된 원문과 비교하여 판정합니다. 공식 기준값이 없는 27개 항목은 자체 점검으로 구분합니다.\n- 기준: 보안 권고(VMSA), 발행: Broadcom, 확인하는 내용: 설치된 버전에 남아 있는 보안 취약점, 수: 141건, 사용한 판: 2026-12-21 수집\n- 기준: 실제 악용 목록(KEV), 발행: 미국 CISA, 확인하는 내용: 실제 공격과 랜섬웨어에 쓰인 취약점인지, 수: 24건 해당, 사용한 판: 2026.12.18판\n- 기준: VCF Security Configuration Guide, 발행: Broadcom, 확인하는 내용: 공식 권장 보안 설정. vSphere 9.x, NSX, vSAN, 관리 제품에 적용, 수: 260개, 사용한 판: 9.1\n- 기준: vSphere Security Configuration Guide 8, 발행: Broadcom, 확인하는 내용: vSphere 8.x의 공식 권장 보안 설정, 수: 156개, 사용한 판: 803-20260612-01\n- 기준: 주요정보통신기반시설 기술적 취약점 분석·평가 방법 상세가이드, 발행: 한국인터넷진흥원(KISA), 확인하는 내용: 국내 기준의 가상화 장비 항목(HV-01~HV-25), 수: 25개, 사용한 판: 2026판\n- 기준: 자체 점검, 발행: 점검 도구, 확인하는 내용: 침해 흔적, 백업, 분산 방화벽 등 공식 기준값이 없는 항목, 수: 27개, 사용한 판: 1.2.0"
 },
 {
 "t": "점검 기준 > 점검 기준의 구성 > 버전에 따라 적용하는 기준",
@@ -106,7 +110,7 @@
 },
 {
 "t": "점검 기준 > 보안 설정 > 영역별 구성",
-"x": "두 공식 기준을 합친 통제 279개와 자체 점검 20개를 공격을 막는 목적에 따라 13개 영역으로 나눴습니다.\n- 영역: 관리 접근 차단, 막으려는 위협과 주요 항목: 공격자가 vCenter와 ESX에 로그인하거나 명령을 실행하지 못하게 함. Lockdown Mode, SSH, 방화벽 허용 대역, 암호 정책, 세션 종료 시간, 암호화 통신, 수: 75개\n- 영역: 무단 실행 차단, 막으려는 위협과 주요 항목: 호스트에서 서명되지 않은 프로그램이 실행되지 않게 함. execInstalledOnly, Secure Boot, 설치 패키지 허용 수준, TPM, 수: 16개\n- 영역: 흔적 보존 · 탐지, 막으려는 위협과 주요 항목: 침해가 발생했을 때 원인을 찾을 기록을 남김. 원격 로그, 감사 기록, 시간 동기화, 수: 19개\n- 영역: 위협 흔적 조사, 막으려는 위협과 주요 항목: 이미 침해되었을 가능성을 보여 주는 흔적. 목록에 없는 실행 VM, 오래된 스냅샷, 복제 후 삭제 기록, 수: 3개\n- 영역: 네트워크 · 저장소, 막으려는 위협과 주요 항목: 가상 스위치 위조와 도청, 저장소 통신 노출을 막음, 수: 24개\n- 영역: 권한 · 가용성, 막으려는 위협과 주요 항목: 불필요한 관리자 권한을 줄이고 장애와 패치에 대비, 수: 12개\n- 영역: VM 보호, 막으려는 위협과 주요 항목: VM의 부팅 보호, 콘솔 제한, 불필요한 장치 제거, vMotion 암호화, 수: 27개\n- 영역: 백업, 막으려는 위협과 주요 항목: vCenter와 NSX 구성을 복구할 수 있게 함, 수: 4개\n- 영역: 확산 차단(NSX), 막으려는 위협과 주요 항목: 감염된 VM에서 다른 서버로 번지지 않게 함. 분산 방화벽, 격리 정책, 침입 탐지, NSX 관리 보안, 수: 32개\n- 영역: VCF 관리 제품, 막으려는 위협과 주요 항목: VCF Operations, SDDC Manager, Automation 등 관리 제품의 계정, 로그, 인증서, 수: 42개\n- 영역: 서버 하드웨어, 막으려는 위협과 주요 항목: TPM, 서버 관리 보드(BMC), 부팅 장치, CPU 보안 기능, 수: 14개\n- 영역: VM 안의 VMware Tools, 막으려는 위협과 주요 항목: VMware Tools의 버전과 게스트 작업 허용 범위, 수: 14개\n- 영역: vSAN, 막으려는 위협과 주요 항목: 저장 데이터와 통신 암호화, 파일 서비스 접근 제한, 수: 17개"
+"x": "두 공식 기준을 합친 통제 279개와 자체 점검 27개를 공격을 막는 목적에 따라 13개 영역으로 나눴습니다.\n- 영역: 관리 접근 차단, 막으려는 위협과 주요 항목: 공격자가 vCenter와 ESX에 로그인하거나 명령을 실행하지 못하게 함. Lockdown Mode, SSH, 방화벽 허용 대역, 암호 정책, 세션 종료 시간, 암호화 통신, 수: 76개\n- 영역: 무단 실행 차단, 막으려는 위협과 주요 항목: 호스트에서 서명되지 않은 프로그램이 실행되지 않게 함. execInstalledOnly, Secure Boot, 설치 패키지 허용 수준, TPM, 수: 16개\n- 영역: 흔적 보존 · 탐지, 막으려는 위협과 주요 항목: 침해가 발생했을 때 원인을 찾을 기록을 남김. 원격 로그, 감사 기록, 시간 동기화, 수: 19개\n- 영역: 위협 흔적 조사, 막으려는 위협과 주요 항목: 이미 침해되었을 가능성을 보여 주는 흔적. 목록에 없는 실행 VM, 오래된 스냅샷, 복제 후 삭제 기록, 수: 3개\n- 영역: 네트워크 · 저장소, 막으려는 위협과 주요 항목: 가상 스위치 위조와 도청, 저장소 통신 노출을 막음, 수: 24개\n- 영역: 권한 · 가용성, 막으려는 위협과 주요 항목: 불필요한 관리자 권한을 줄이고 장애와 패치에 대비, 수: 15개\n- 영역: VM 보호, 막으려는 위협과 주요 항목: VM의 부팅 보호, 콘솔 제한, 불필요한 장치 제거, vMotion 암호화, 수: 27개\n- 영역: 백업, 막으려는 위협과 주요 항목: vCenter와 NSX 구성을 복구할 수 있게 함, 수: 4개\n- 영역: 확산 차단(NSX), 막으려는 위협과 주요 항목: 감염된 VM에서 다른 서버로 번지지 않게 함. 분산 방화벽, 격리 정책, 침입 탐지, NSX 관리 보안, 수: 32개\n- 영역: VCF 관리 제품, 막으려는 위협과 주요 항목: VCF Operations, SDDC Manager, Automation 등 관리 제품의 계정, 로그, 인증서, 수: 45개\n- 영역: 서버 하드웨어, 막으려는 위협과 주요 항목: TPM, 서버 관리 보드(BMC), 부팅 장치, CPU 보안 기능, 수: 14개\n- 영역: VM 안의 VMware Tools, 막으려는 위협과 주요 항목: VMware Tools의 버전과 게스트 작업 허용 범위, 수: 14개\n- 영역: vSAN, 막으려는 위협과 주요 항목: 저장 데이터와 통신 암호화, 파일 서비스 접근 제한, 수: 17개"
 },
 {
 "t": "점검 기준 > 보안 설정 > 중요도",
@@ -114,11 +118,11 @@
 },
 {
 "t": "점검 기준 > 보안 설정 > 자체 점검",
-"x": "공식 기준값은 없지만 침해 사례에서 피해를 키운 항목입니다. 결과 화면과 보고서에서 공식 통제와 구분합니다.\n- 점검 항목: 목록에 없는 실행 VM, 확인하는 이유: 호스트에서는 실행 중인데 vCenter 목록에는 없는 VM입니다. BRICKSTORM 침해 사례에서 쓰인 은닉 방법입니다., 조치할 때 확인할 점: 나오면 끄지 말고 보존한 채 조사합니다.\n- 점검 항목: 72시간 넘은 스냅샷, 확인하는 이유: 성능을 떨어뜨리고, 공격자가 데이터를 빼내려고 만든 것일 수도 있습니다. 72시간은 자체 판정선입니다., 조치할 때 확인할 점: 만든 사람과 용도를 확인한 뒤 정리합니다.\n- 점검 항목: 복제한 뒤 삭제한 VM (30일), 확인하는 이유: 도메인 컨트롤러를 복제해 암호 정보를 빼내고 지우는 수법의 흔적입니다., 조치할 때 확인할 점: 작업 이력과 대조합니다. 정상 작업이어도 나올 수 있습니다.\n- 점검 항목: vCenter 관리자 권한 보유자, 확인하는 이유: 관리자 권한이 직접 부여된 대상이 많을수록 뚫릴 곳이 많습니다. 서비스 계정도 포함됩니다., 조치할 때 확인할 점: 쓰지 않는 계정을 회수합니다. 제품이 만든 서비스 계정은 두고 확인만 합니다.\n- 점검 항목: vCenter 정기 백업, 확인하는 이유: vCenter가 파괴되면 이 백업이 없을 때 전체 구성을 다시 만들어야 합니다., 조치할 때 확인할 점: 백업 서버가 필요합니다. 쓰기 권한은 백업 계정에만 줍니다(VMSA-2026-0012 권고).\n- 점검 항목: 분산 방화벽 기본 규칙, 확인하는 이유: 모두 허용이면 감염된 VM 한 대가 옆 VM으로 바로 번집니다. 차단이 목표입니다., 조치할 때 확인할 점: 허용할 통신을 먼저 파악한 뒤 바꿉니다. 바로 차단하면 업무가 멈춥니다.\n- 점검 항목: 감염 VM 격리 정책, 확인하는 이유: 감염된 VM에 태그 하나를 붙여 바로 끊을 수 있어야 합니다. 정책 이름으로 찾은 결과입니다., 조치할 때 확인할 점: 태그를 붙이기 전에는 영향이 없습니다.\n- 점검 항목: 방화벽 제외 목록, 확인하는 이유: 이 목록의 VM은 분산 방화벽이 보호하지 않습니다., 조치할 때 확인할 점: 꼭 필요한 대상만 남깁니다.\n- 점검 항목: 알려진 악성 IP 차단, 확인하는 이유: 공격자 서버와의 통신을 막는 기본 제공 규칙입니다., 조치할 때 확인할 점: IP 목록 자동 갱신이 되는지도 확인합니다.\n- 점검 항목: 침입 탐지 · 차단(IDS/IPS), 확인하는 이유: 패치가 늦은 서버로 들어오는 공격을 잡습니다. 별도 라이선스가 필요합니다., 조치할 때 확인할 점: 탐지로 먼저 돌려 False Positive를 확인한 뒤 차단으로 바꿉니다.\n- 점검 항목: NSX 원격 로그, 확인하는 이유: 방화벽 변경 기록을 장비 밖에 남깁니다., 조치할 때 확인할 점: 로그 서버 주소가 필요합니다.\n- 점검 항목: SDDC Manager 백업, 확인하는 이유: VCF 구성 정보와 관리 계정을 되살릴 수단입니다. 없으면 장애 뒤 VCF를 다시 구성해야 합니다., 조치할 때 확인할 점: 외부 SFTP 서버를 등록하고 정기 일정을 만듭니다.\n- 점검 항목: VCF 인증서 만료일, 확인하는 이유: 인증서가 만료되면 제품 사이 연결과 로그인이 끊깁니다. 60일은 자체 판정선입니다., 조치할 때 확인할 점: 만료 전에 교체 일정을 잡습니다.\n- 점검 항목: SDDC Manager 시간 서버, 확인하는 이유: 시간이 어긋나면 인증과 작업이 실패하고 사건 순서를 맞출 수 없습니다. 2대 이상은 자체 기준입니다., 조치할 때 확인할 점: 업무 영향이 없습니다.\n- 점검 항목: Avi Controller 정기 백업, 확인하는 이유: 가상 서비스, 인증서, 정책을 되살릴 수단입니다. 컨트롤러 안에만 두면 컨트롤러와 함께 잃습니다., 조치할 때 확인할 점: 원격 백업 서버(SCP 또는 SFTP)를 등록하고 정기 일정을 켭니다.\n- 점검 항목: Avi Controller 원격 로그, 확인하는 이유: 설정 변경과 로그인 기록을 장비 밖에 남깁니다., 조치할 때 확인할 점: 로그 서버 주소가 필요합니다.\n- 점검 항목: Avi Controller 시간 서버, 확인하는 이유: 시간이 어긋나면 인증이 실패하고 사건 순서를 맞출 수 없습니다. 2대 이상은 자체 기준입니다., 조치할 때 확인할 점: 업무 영향이 없습니다.\n- 점검 항목: Avi Controller API 기본 인증, 확인하는 이유: 기본 인증을 켜면 요청마다 암호가 실려 가고 세션 제한을 받지 않습니다., 조치할 때 확인할 점: 기본 인증을 쓰는 자동화가 있으면 세션 인증으로 바꿉니다.\n- 점검 항목: Avi Controller 관리 화면 암호화, 확인하는 이유: 암호화하지 않은 접속으로 관리자 암호가 노출될 수 있습니다., 조치할 때 확인할 점: 업무 영향이 없습니다.\n- 점검 항목: Avi Controll"
+"x": "공식 기준값은 없지만 침해 사례에서 피해를 키운 항목입니다. 결과 화면과 보고서에서 공식 통제와 구분합니다.\n- 점검 항목: 목록에 없는 실행 VM, 확인하는 이유: 호스트에서는 실행 중인데 vCenter 목록에는 없는 VM입니다. BRICKSTORM 침해 사례에서 쓰인 은닉 방법입니다., 조치할 때 확인할 점: 나오면 끄지 말고 보존한 채 조사합니다.\n- 점검 항목: 72시간 넘은 스냅샷, 확인하는 이유: 성능을 떨어뜨리고, 공격자가 데이터를 빼내려고 만든 것일 수도 있습니다. 72시간은 자체 판정선입니다., 조치할 때 확인할 점: 만든 사람과 용도를 확인한 뒤 정리합니다.\n- 점검 항목: 복제한 뒤 삭제한 VM (30일), 확인하는 이유: 도메인 컨트롤러를 복제해 암호 정보를 빼내고 지우는 수법의 흔적입니다., 조치할 때 확인할 점: 작업 이력과 대조합니다. 정상 작업이어도 나올 수 있습니다.\n- 점검 항목: vCenter 관리자 권한 보유자, 확인하는 이유: 관리자 권한이 직접 부여된 대상이 많을수록 뚫릴 곳이 많습니다. 서비스 계정도 포함됩니다., 조치할 때 확인할 점: 쓰지 않는 계정을 회수합니다. 제품이 만든 서비스 계정은 두고 확인만 합니다.\n- 점검 항목: vCenter 정기 백업, 확인하는 이유: vCenter가 파괴되면 이 백업이 없을 때 전체 구성을 다시 만들어야 합니다., 조치할 때 확인할 점: 백업 서버가 필요합니다. 쓰기 권한은 백업 계정에만 줍니다(VMSA-2026-0012 권고).\n- 점검 항목: 분산 방화벽 기본 규칙, 확인하는 이유: 모두 허용이면 감염된 VM 한 대가 옆 VM으로 바로 번집니다. 차단이 목표입니다., 조치할 때 확인할 점: 허용할 통신을 먼저 파악한 뒤 바꿉니다. 바로 차단하면 업무가 멈춥니다.\n- 점검 항목: 감염 VM 격리 정책, 확인하는 이유: 감염된 VM에 태그 하나를 붙여 바로 끊을 수 있어야 합니다. 정책 이름으로 찾은 결과입니다., 조치할 때 확인할 점: 태그를 붙이기 전에는 영향이 없습니다.\n- 점검 항목: 방화벽 제외 목록, 확인하는 이유: 이 목록의 VM은 분산 방화벽이 보호하지 않습니다., 조치할 때 확인할 점: 꼭 필요한 대상만 남깁니다.\n- 점검 항목: 알려진 악성 IP 차단, 확인하는 이유: 공격자 서버와의 통신을 막는 기본 제공 규칙입니다., 조치할 때 확인할 점: NSX Manager의 Security > Distributed Firewall > Settings > Malicious IP Feeds에서 Auto Update를 On으로 설정합니다(NSX 4.1 문서 기준 경로이며 버전에 따라 메뉴 위치가 다를 수 있습니다). vDefend Firewall 라이선스가 필요합니다.\n- 점검 항목: 침입 탐지 · 차단(IDS/IPS), 확인하는 이유: 패치가 늦은 서버로 들어오는 공격을 잡습니다. 별도 라이선스가 필요합니다., 조치할 때 확인할 점: 탐지로 먼저 돌려 False Positive를 확인한 뒤 차단으로 바꿉니다.\n- 점검 항목: NSX 원격 로그, 확인하는 이유: 방화벽 변경 기록을 장비 밖에 남깁니다., 조치할 때 확인할 점: 로그 서버 주소가 필요합니다.\n- 점검 항목: SDDC Manager 백업, 확인하는 이유: VCF 구성 정보와 관리 계정을 되살릴 수단입니다. 없으면 장애 뒤 VCF를 다시 구성해야 합니다., 조치할 때 확인할 점: 외부 SFTP 서버를 등록하고 정기 일정을 만듭니다.\n- 점검 항목: VCF 인증서 만료일, 확인하는 이유: 인증서가 만료되면 제품 사이 연결과 로그인이 끊깁니다. 60일은 자체 판정선입니다., 조치할 때 확인할 점: 만료 전에 교체 일정을 잡습니다.\n- 점검 항목: SDDC Manager 시간 서버, 확인하는 이유: 시간이 어긋나면 인증과 작업이 실패하고 사건 순서를 맞출 수 없습니다. 2대 이상은 자체 기준입니다., 조치할 때 확인할 점: 업무 영향이 없습니다.\n- 점검 항목: Supervisor 상태, 확인하는 이유: Supervisor의 제어 영역이 비정상이면 그 위의 Kubernetes 클러스터와 서비스를 관리할 수 없고, 업데이트와 인증서 갱신도 멈춥니다., 조치할 때 확인할 점: vSphere Client의 Workload Management에서 해당 Supervisor의 상태 메시지를 확인하고 원인을 해결합니다.\n- 점검 항목: Supervisor 업데이트, 확인하는 이유: Supervisor의 Kubernetes 버전에는 지원 기간이 있습니다. 새 버전을 적용하지 않으면 보안 수정이 빠지고, 지원 범위를 벗어나면 한 번에 업데이트할 수 없습니다., 조치할 때 확인할 점: vSphere Client의 Workload Management에서 Updates를 열어 Supervisor를 업데이트합니다. 업데이트 전에 VKS 클러스터의 Kubernetes 버전 호환성을 확인합니다.\n- 점"
 },
 {
 "t": "점검 기준 > 국내 기준(KISA)",
-"x": "가상화 장비 25개 항목을 모두 판정합니다. Broadcom 공식 기준과 권장값이 다른 항목은 두 결과를 따로 표시합니다.\n- 코드: HV-01, 분류: 계정 관리, 점검 항목: 계정 로그오프 · 세션 관리, 중요도: 상, 양호 기준: 웹 콘솔과 Shell 세션을 600초 안에 종료, 참고: 공식 권장값은 900초입니다. 600초로 맞추면 두 기준을 모두 충족합니다.\n- 코드: HV-02, 분류: 계정 관리, 점검 항목: 가상화 장비 외부접속 차단, 중요도: 상, 양호 기준: 허용한 IP에서만 관리 콘솔과 원격 접속 가능, 참고: -\n- 코드: HV-03, 분류: 계정 관리, 점검 항목: 가상화 장비 루트 계정 관리, 중요도: 상, 양호 기준: 별도 관리자 계정을 만들어 관리, 참고: -\n- 코드: HV-04, 분류: 계정 관리, 점검 항목: 가상화 장비 계정 관리, 중요도: 상, 양호 기준: 불필요한 공용 계정과 퇴사자 계정이 없음, 참고: -\n- 코드: HV-05, 분류: 계정 관리, 점검 항목: 계정별 권한 관리, 중요도: 상, 양호 기준: 계정에 불필요한 권한이 없음, 참고: -\n- 코드: HV-06, 분류: 계정 관리, 점검 항목: 비밀번호 관리정책, 중요도: 상, 양호 기준: 2종 조합 10자 이상 또는 3종 조합 8자 이상, 90일 이내 변경, 참고: Broadcom 공식 가이드는 정기 변경을 강제하지 말라고 권고합니다. 국내 기준을 따를지 기관 정책으로 정하고, 한쪽은 예외로 기록합니다.\n- 코드: HV-07, 분류: 계정 관리, 점검 항목: 계정 잠금 임계값, 중요도: 상, 양호 기준: 5회 이하 실패 시 잠금, 600초 이상 유지, 참고: 공식 권장값은 vCenter 잠금 유지 300초 이상입니다. KISA는 600초 이상을 예로 듭니다.\n- 코드: HV-08, 분류: 시스템 서비스 관리, 점검 항목: 시스템 사용 주의사항 출력, 중요도: 중, 양호 기준: 주의사항을 출력하고 버전 정보를 노출하지 않음, 참고: -\n- 코드: HV-09, 분류: 시스템 서비스 관리, 점검 항목: NTP와 시각 동기화, 중요도: 중, 양호 기준: NTP 서버와 시간 동기화, 참고: -\n- 코드: HV-10, 분류: 시스템 서비스 관리, 점검 항목: SNMP Community String 복잡성, 중요도: 중, 양호 기준: 추측하기 어려운 문자열 사용, 참고: -\n- 코드: HV-11, 분류: 시스템 서비스 관리, 점검 항목: MOB 서비스 비활성화, 중요도: 상, 양호 기준: ESX와 vCenter의 MOB 비활성화, 참고: -\n- 코드: HV-12, 분류: 시스템 서비스 관리, 점검 항목: ESX Shell · SSH 비활성화, 중요도: 상, 양호 기준: TSM · TSM-SSH 서비스 중지, 참고: -\n- 코드: HV-13, 분류: 시스템 서비스 관리, 점검 항목: ESX Shell 세션 종료 시간, 중요도: 상, 양호 기준: 1~600초, 참고: -\n- 코드: HV-14, 분류: 시스템 서비스 관리, 점검 항목: 원격 로그 서버 이용, 중요도: 중, 양호 기준: 원격 로그 서버로 전송, 참고: -\n- 코드: HV-15, 분류: 시스템 서비스 관리, 점검 항목: 시스템 주요 이벤트 로그, 중요도: 상, 양호 기준: 내부 정책에 맞는 로그 수준, 참고: 양호 여부는 기관의 내부 로그 정책으로 최종 판단합니다.\n- 코드: HV-16, 분류: 시스템 서비스 관리, 점검 항목: 비휘발성 경로에 로그 저장, 중요도: 상, 양호 기준: 재부팅해도 지워지지 않는 경로, 참고: -\n- 코드: HV-17, 분류: 가상 머신 관리, 점검 항목: 코어 덤프 수집, 중요도: 상, 양호 기준: 코어 덤프 수집 활성화, 참고: KISA는 네트워크 덤프를 예로 들지만, 덤프 파일과 파티션도 수집 기능으로 봤습니다.\n- 코드: HV-18, 분류: 가상 머신 관리, 점검 항목: 가상 머신 장치 변경 제한, 중요도: 상, 양호 기준: 장치 변경 방지 설정이 TRUE, 참고: 값이 없어도 vSphere 기본값은 제한입니다. KISA는 설정이 없으면 취약으로 판정합니다. 그래서 공식 기준에서는 충족인 VM도 여기서는 미충족입니다.\n- 코드: HV-19, 분류: 가상 머신 관리, 점검 항목: 가상 머신의 불필요한 장치 제거, 중요도: 상, 양호 기준: USB · CD/DVD · 플로피 · 병렬 · 직렬 장치 미연결, 참고: -\n- 코드: HV-20, 분류: 가상 머신 관리, 점검 항목: 콘솔 복사 · 붙여넣기 비활성화, 중요도: 상, 양호 기준: 복사 · 붙여넣기 비활성화 또는 제한, 참고: 값이 없으면 vSphere 기본값은 비활성화입니다. 기관이 값을 직접 넣도록 요구하는지 확인합니다.\n- 코드: HV-21, 분류: 가상 머신 관리, 점검 항목: 콘솔 드래그 앤 드롭 비활성화, 중요도: 상, 양호 기준: 드래그 앤 드롭 비활성화 또는 제한, 참고:"
+"x": "가상화 장비 25개 항목을 모두 판정합니다. Broadcom 공식 기준과 권장값이 다른 항목은 두 결과를 따로 표시합니다.\n- 코드: HV-01, 분류: 계정 관리, 점검 항목: 계정 로그오프 · 세션 관리, 중요도: 상, 양호 기준: 웹 콘솔과 Shell 세션을 600초 안에 종료, 참고: 공식 권장값은 900초입니다. 600초로 맞추면 두 기준을 모두 충족합니다.\n- 코드: HV-02, 분류: 계정 관리, 점검 항목: 가상화 장비 외부접속 차단, 중요도: 상, 양호 기준: 허용한 IP에서만 관리 콘솔과 원격 접속 가능, 참고: -\n- 코드: HV-03, 분류: 계정 관리, 점검 항목: 가상화 장비 루트 계정 관리, 중요도: 상, 양호 기준: 별도 관리자 계정을 만들어 관리, 참고: -\n- 코드: HV-04, 분류: 계정 관리, 점검 항목: 가상화 장비 계정 관리, 중요도: 상, 양호 기준: 불필요한 공용 계정과 퇴사자 계정이 없음, 참고: -\n- 코드: HV-05, 분류: 계정 관리, 점검 항목: 계정별 권한 관리, 중요도: 상, 양호 기준: 계정에 불필요한 권한이 없음, 참고: -\n- 코드: HV-06, 분류: 계정 관리, 점검 항목: 비밀번호 관리정책, 중요도: 상, 양호 기준: 2종 조합 10자 이상 또는 3종 조합 8자 이상, 90일 이내 변경, 참고: Broadcom 공식 가이드는 정기 변경을 강제하지 말라고 권고합니다. 국내 기준을 따를지 기관 정책으로 정하고, 한쪽은 예외로 기록합니다.\n- 코드: HV-07, 분류: 계정 관리, 점검 항목: 계정 잠금 임계값, 중요도: 상, 양호 기준: 5회 이하 실패 시 잠금, 600초 이상 유지, 참고: 공식 권장값은 VCF 9.1 기준 vCenter 잠금 유지 300초, vSphere 8.0 기준 0(자동 해제 없음)입니다. KISA는 600초 이상을 예로 듭니다. 600초 이상 또는 0으로 설정하면 KISA 기준을 충족합니다.\n- 코드: HV-08, 분류: 시스템 서비스 관리, 점검 항목: 시스템 사용 주의사항 출력, 중요도: 중, 양호 기준: 주의사항을 출력하고 버전 정보를 노출하지 않음, 참고: -\n- 코드: HV-09, 분류: 시스템 서비스 관리, 점검 항목: NTP와 시각 동기화, 중요도: 중, 양호 기준: NTP 서버와 시간 동기화, 참고: -\n- 코드: HV-10, 분류: 시스템 서비스 관리, 점검 항목: SNMP Community String 복잡성, 중요도: 중, 양호 기준: 추측하기 어려운 문자열 사용, 참고: -\n- 코드: HV-11, 분류: 시스템 서비스 관리, 점검 항목: MOB 서비스 비활성화, 중요도: 상, 양호 기준: ESX와 vCenter의 MOB 비활성화, 참고: -\n- 코드: HV-12, 분류: 시스템 서비스 관리, 점검 항목: ESX Shell · SSH 비활성화, 중요도: 상, 양호 기준: TSM · TSM-SSH 서비스 중지, 참고: -\n- 코드: HV-13, 분류: 시스템 서비스 관리, 점검 항목: ESX Shell 세션 종료 시간, 중요도: 상, 양호 기준: 1~600초, 참고: -\n- 코드: HV-14, 분류: 시스템 서비스 관리, 점검 항목: 원격 로그 서버 이용, 중요도: 중, 양호 기준: 원격 로그 서버로 전송, 참고: -\n- 코드: HV-15, 분류: 시스템 서비스 관리, 점검 항목: 시스템 주요 이벤트 로그, 중요도: 상, 양호 기준: 내부 정책에 맞는 로그 수준, 참고: 양호 여부는 기관의 내부 로그 정책으로 최종 판단합니다.\n- 코드: HV-16, 분류: 시스템 서비스 관리, 점검 항목: 비휘발성 경로에 로그 저장, 중요도: 상, 양호 기준: 재부팅해도 지워지지 않는 경로, 참고: -\n- 코드: HV-17, 분류: 가상 머신 관리, 점검 항목: 코어 덤프 수집, 중요도: 상, 양호 기준: 코어 덤프 수집 활성화, 참고: KISA는 네트워크 덤프를 예로 들지만, 덤프 파일과 파티션도 수집 기능으로 봤습니다.\n- 코드: HV-18, 분류: 가상 머신 관리, 점검 항목: 가상 머신 장치 변경 제한, 중요도: 상, 양호 기준: 장치 변경 방지 설정이 TRUE, 참고: 값이 없어도 vSphere 기본값은 제한입니다. KISA는 설정이 없으면 취약으로 판정합니다. 그래서 공식 기준에서는 충족인 VM도 여기서는 미충족입니다.\n- 코드: HV-19, 분류: 가상 머신 관리, 점검 항목: 가상 머신의 불필요한 장치 제거, 중요도: 상, 양호 기준: USB · CD/DVD · 플로피 · 병렬 · 직렬 장치 미연결, 참고: -\n- 코드: HV-20, 분류: 가상 머신 관리, 점검 항목: 콘솔 복사 · 붙여넣기 비활성화, 중요도: 상, 양호 기준: 복사 · 붙여넣기 비활성화 또는 제한, 참고: 값이 없으면 vSphere 기본값은 비활성화입니다. 기관이 값을 직접 넣도록 요구하는지 확인합니다.\n- 코드: HV-21, 분류: 가상"
 },
 {
 "t": "점검 기준 > 공격 시나리오",
@@ -142,7 +146,7 @@
 },
 {
 "t": "점검 기준 > 보안 강화 제안 > 권장 구성 A. 하이퍼바이저 보호 (12개)",
-"x": "ESX 호스트에 닿은 공격자가 암호화 프로그램을 실행하지 못하게 여러 계층으로 막습니다.\n- 번호: A-1, 기능: Lockdown Mode, 하는 일: 호스트 관리를 vCenter를 거친 작업으로 제한합니다. 탈취한 호스트 계정으로 직접 접속할 수 없습니다., 지원 버전: ESX 전 버전, 라이선스: 기본 포함, 공식 문서: [문서](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security.html)\n- 번호: A-2, 기능: SSH와 Shell 평시 차단, 하는 일: SSH와 ESX Shell을 평소에 끄고, 켜면 정해진 시간 뒤 자동으로 종료합니다., 지원 버전: ESX 전 버전, 라이선스: 기본 포함, 공식 문서: [문서](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security.html)\n- 번호: A-3, 기능: HyperArmor SSH 다중 인증, 하는 일: SSH 로그인에 일회용 번호(TOTP)를 한 번 더 요구합니다. 계정 암호만으로는 호스트에 들어올 수 없습니다., 지원 버전: ESX 8.x 이상, 라이선스: 별도 라이선스, 공식 문서: [문서](https://blogs.vmware.com/cloud-foundation/2026/10/13/proactive-hypervisor-defense-introducing-vmware-hyperarmor/)\n- 번호: A-4, 기능: execInstalledOnly, 하는 일: 서명된 설치 패키지에서 온 프로그램만 실행합니다. 호스트에 올린 암호화 프로그램이 실행되지 않습니다., 지원 버전: ESX 8.0부터 기본값, 라이선스: 기본 포함, 공식 문서: [문서](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security.html)\n- 번호: A-5, 기능: HyperArmor Allowlisting, 하는 일: 호스트에서 실행하는 프로그램과 스크립트를 허용 목록으로 통제합니다., 지원 버전: ESX 8.x 이상, 라이선스: 별도 라이선스, 공식 문서: [문서](https://blogs.vmware.com/cloud-foundation/2026/10/13/proactive-hypervisor-defense-introducing-vmware-hyperarmor/)\n- 번호: A-6, 기능: HyperArmor Virtual Patching, 하는 일: 패치를 적용하기 전에도 알려진 취약점의 악용을 호스트에서 차단합니다. 재부팅하지 않습니다., 지원 버전: ESX 8.x 이상, 라이선스: 별도 라이선스, 공식 문서: [문서](https://blogs.vmware.com/cloud-foundation/2026/10/13/proactive-hypervisor-defense-introducing-vmware-hyperarmor/)\n- 번호: A-7, 기능: User-Level Monitor, 하는 일: VM을 실행하는 코드를 커널 권한 밖에서 돌려, VM 탈출 취약점이 호스트 장악으로 이어지기 어렵게 합니다., 지원 버전: VCF 9.1의 기본값, 라이선스: 기본 포함, 공식 문서: [문서](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/release-notes/vmware-cloud-foundation-9-1-0-0-release-notes/what-s-new/whats-new-vsphere.html)\n- 번호: A-8, 기능: Secure Boot 강제, 하는 일: Secure Boot를 끄면 호스트 설정이 풀리지 않게 TPM에 묶습니다. 방어 설정을 꺼서 우회하는 공격을 막습니다., 지원 버전: ESX 7.0 U2 이상, 라이선스: 기본 포함, 공식 문서: [문서](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security.html)\n- 번호: A-9, 기능: ESX 설정 암호화, 하는 일: 호스트 설정을 암호화하고 그 키를 TPM에 보관합니다. 디스크를 떼어 내도 설정을 읽거나 바꿀 수 없습니다., 지원 버전: ESX 7.0 U2 이상, 라이선스: 기본 포함, 공식 문서: [문서](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security.html)\n- 번호: A-10, 기능: UEFI Secure Boot와 TPM 2.0, 하는 일: 서버가 서명된 소프트웨어만 부팅하고, 부팅 과정을 TPM에 기록해 vCenter가 검증합니다."
+"x": "ESX 호스트에 닿은 공격자가 암호화 프로그램을 실행하지 못하게 여러 계층으로 막습니다.\n- 번호: A-1, 기능: Lockdown Mode, 하는 일: 호스트 관리를 vCenter를 거친 작업으로 제한합니다. 탈취한 호스트 계정으로 직접 접속할 수 없습니다., 지원 버전: ESX 전 버전, 라이선스: 기본 포함, 공식 문서: [문서](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security.html)\n- 번호: A-2, 기능: SSH와 Shell 평시 차단, 하는 일: SSH와 ESX Shell을 평소에 끄고, 켜면 정해진 시간 뒤 자동으로 종료합니다., 지원 버전: ESX 전 버전, 라이선스: 기본 포함, 공식 문서: [문서](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security.html)\n- 번호: A-3, 기능: HyperArmor SSH 다중 인증, 하는 일: SSH 로그인에 일회용 번호(TOTP)를 한 번 더 요구합니다. 계정 암호만으로는 호스트에 들어올 수 없습니다., 지원 버전: ESX 8.0 U3 ~ 9.1.x, 라이선스: 별도 라이선스, 공식 문서: [문서](https://blogs.vmware.com/cloud-foundation/2026/10/13/proactive-hypervisor-defense-introducing-vmware-hyperarmor/)\n- 번호: A-4, 기능: execInstalledOnly, 하는 일: 서명된 설치 패키지에서 온 프로그램만 실행합니다. 호스트에 올린 암호화 프로그램이 실행되지 않습니다., 지원 버전: ESX 8.0부터 기본값, 라이선스: 기본 포함, 공식 문서: [문서](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security.html)\n- 번호: A-5, 기능: HyperArmor Allowlisting, 하는 일: 알려진 정상 프로세스만 실행을 허용하고, 허가되지 않은 실행 파일, 스크립트, 파일 쓰기를 차단합니다. 감시 모드(Monitor)로 먼저 관찰한 뒤 차단 모드(Enforce)로 바꿉니다., 지원 버전: ESX 8.0 U3 ~ 9.1.x, 라이선스: 별도 라이선스, 공식 문서: [문서](https://blogs.vmware.com/cloud-foundation/2026/10/13/proactive-hypervisor-defense-introducing-vmware-hyperarmor/)\n- 번호: A-6, 기능: HyperArmor Virtual Patching, 하는 일: 패치를 적용하기 전에도 알려진 취약점의 악용을 호스트에서 차단합니다. 재부팅하지 않습니다., 지원 버전: ESX 8.0 U3 ~ 9.1.x, 라이선스: 별도 라이선스, 공식 문서: [문서](https://blogs.vmware.com/cloud-foundation/2026/10/13/proactive-hypervisor-defense-introducing-vmware-hyperarmor/)\n- 번호: A-7, 기능: User-Level Monitor, 하는 일: VM을 실행하는 코드를 커널 권한 밖에서 돌려, VM 탈출 취약점이 호스트 장악으로 이어지기 어렵게 합니다., 지원 버전: VCF 9.1의 기본값, 라이선스: 기본 포함, 공식 문서: [문서](https://techdocs.broadcom.com/us/en/vmware-cis/vcf/vcf-9-0-and-later/9-1/release-notes/vmware-cloud-foundation-9-1-0-0-release-notes/what-s-new/whats-new-vsphere.html)\n- 번호: A-8, 기능: Secure Boot 강제, 하는 일: Secure Boot를 끄면 호스트 설정이 풀리지 않게 TPM에 묶습니다. 방어 설정을 꺼서 우회하는 공격을 막습니다., 지원 버전: ESX 7.0 U2 이상, 라이선스: 기본 포함, 공식 문서: [문서](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security.html)\n- 번호: A-9, 기능: ESX 설정 암호화, 하는 일: 호스트 설정을 암호화하고 그 키를 TPM에 보관합니다. 디스크를 떼어 내도 설정을 읽거나 바꿀 수 없습니다., 지원 버전: ESX 7.0 U2 이상, 라이선스: 기본 포함, 공식 문서: [문서](https://techdocs.broadcom.com/us/en/vmware-cis/vsphere/vsphere/8-0/vsphere-security.html)\n- 번호: A-10"
 },
 {
 "t": "점검 기준 > 보안 강화 제안 > 권장 구성 B. 관리 영역 보호 (9개)",
@@ -170,7 +174,7 @@
 },
 {
 "t": "점검 기준 > 보안 점수 > 보안 영역 7개",
-"x": "점검 항목을 통제 번호와 내용에 따라 보안 영역 7개로 나누고, 영역마다 같은 식으로 준수율을 계산합니다.\n- 보안 영역: 노출 최소화, 확인하는 내용: 서비스, 관리 접속 경로, 방화벽, 이 예시의 판정 항목 수: 36\n- 보안 영역: 네트워크 구간 보안, 확인하는 내용: 가상 스위치, VLAN, 라우팅, 이 예시의 판정 항목 수: 28\n- 보안 영역: 인증 · 권한, 확인하는 내용: Lockdown Mode, 암호, 세션, 권한, 이 예시의 판정 항목 수: 34\n- 보안 영역: VM에서 호스트로 가는 경로 통제, 확인하는 내용: VM 설정, VMware Tools, 이 예시의 판정 항목 수: 16\n- 보안 영역: 패치 · 무결성, 확인하는 내용: 보안 권고, 지원 기간, Secure Boot, 이 예시의 판정 항목 수: 29\n- 보안 영역: 로깅 · 탐지, 확인하는 내용: 원격 로그, 감사 기록, 시간 동기화, 이 예시의 판정 항목 수: 27\n- 보안 영역: 암호화 · 데이터 보호, 확인하는 내용: TLS, 암호화, 키 관리, 백업, 이 예시의 판정 항목 수: 14"
+"x": "점검 항목을 통제 번호와 내용에 따라 보안 영역 7개로 나누고, 영역마다 같은 식으로 준수율을 계산합니다.\n- 보안 영역: 노출 최소화, 확인하는 내용: 서비스, 관리 접속 경로, 방화벽, 이 예시의 판정 항목 수: 40\n- 보안 영역: 네트워크 구간 보안, 확인하는 내용: 가상 스위치, VLAN, 라우팅, 이 예시의 판정 항목 수: 28\n- 보안 영역: 인증 · 권한, 확인하는 내용: Lockdown Mode, 암호, 세션, 권한, 이 예시의 판정 항목 수: 35\n- 보안 영역: VM에서 호스트로 가는 경로 통제, 확인하는 내용: VM 설정, VMware Tools, 이 예시의 판정 항목 수: 16\n- 보안 영역: 패치 · 무결성, 확인하는 내용: 보안 권고, 지원 기간, Secure Boot, 이 예시의 판정 항목 수: 29\n- 보안 영역: 로깅 · 탐지, 확인하는 내용: 원격 로그, 감사 기록, 시간 동기화, 이 예시의 판정 항목 수: 27\n- 보안 영역: 암호화 · 데이터 보호, 확인하는 내용: TLS, 암호화, 키 관리, 백업, 이 예시의 판정 항목 수: 14"
 },
 {
 "t": "점검 기준 > 보안 점수 > 금융위원회 혁신방안의 점검 구분 대응",
@@ -294,7 +298,7 @@
 },
 {
 "t": "사용법 > 결과 확인 > 공격 시나리오",
-"x": "1. 단계를 누르면 그 단계를 막는 설정과 현재 상태가 아래에 표시됩니다. 막지 못하는 단계가 이어져 있으면 그 구간부터 보완합니다."
+"x": "공격 시나리오 9가지가 이 환경에서 어디까지 진행되는지 확인합니다. 점검에서 읽은 설정값으로 계산한 결과이며, 장비에는 아무것도 보내지 않습니다.\n1. 왼쪽 메뉴에서 공격 시나리오를 선택합니다. 공격 시뮬레이션 탭이 열립니다.\n2. 시나리오 카드를 선택합니다. 카드의 표시는 현재 설정에서의 결과입니다.\n3. 그림에서 공격이 진행되는 과정을 확인합니다. 빨간 선은 막지 못한 단계, 방패 표시는 차단된 단계입니다.\n4. 그림 아래의 단계 카드에서 단계마다 그 단계를 막는 설정과 현재 상태를 확인합니다. 설정 이름을 누르면 점검 항목의 상세가 열립니다.\n5. 그림 위의 현재, 1단계 조치 뒤부터 4단계 조치 뒤까지를 눌러 조치 단계별로 결과가 어떻게 달라지는지 비교합니다.\n6. 단계별 점검 탭에서는 공격 7단계마다 막는 설정과 현재 상태를 표로 확인합니다.\n- 결과: 끝까지 진행됨, 뜻: 모든 단계에 막는 설정이 없거나 미충족\n- 결과: 진행될 수 있음, 뜻: 일부 단계의 설정이 일부만 충족이거나 확인되지 않음\n- 결과: 중간에 차단됨, 뜻: 한 단계 이상에서 막는 설정이 모두 충족\n같은 내용은 종합 현황의 \"공격 시뮬레이션 결과\", PDF 보고서의 5장, Excel의 \"공격 시뮬레이션\" 시트에 들어갑니다."
 },
 {
 "t": "사용법 > 결과 확인 > 대상별 보기",
@@ -322,7 +326,7 @@
 },
 {
 "t": "사용법 > 조치와 재점검 > 보안 강화 제안",
-"x": "점검에서 나온 문제를 고친 뒤, 공격을 더 어렵게 만드는 권장 구성을 검토합니다. 이 화면의 내용은 점검 결과의 충족, 미충족 개수에 포함되지 않습니다.\n1. 왼쪽 메뉴에서 보안 강화 제안을 선택합니다.\n2. 개요에서 권장 구성 6가지의 적용 상태와 공격 단계별 방어 구성을 확인합니다.\n3. 권장 구성에서 구성을 하나 선택해 그림과 기능 표를 확인합니다. 그림의 번호는 표의 기능 번호이고, 번호의 색은 이 환경의 적용 상태입니다.\n4. 기능 줄을 눌러 이 환경에서 확인된 근거, 지원 버전, 라이선스, 공식 문서를 확인합니다.\n5. 진행 순서에서 시기별 강화 방안을 확인하고, 줄을 눌러 먼저 갖출 조건과 진행 방법을 확인합니다.\n6. 실행 계획에서 도입 검토 절차 6단계와 검증(PoC) 계획을 확인합니다. 검증 계획은 이 환경에서 확인된 미충족 근거가 많은 순서이며, 위의 3개를 우선 과제로 표시합니다.\n7. 검증 계획의 줄을 눌러 목적, 범위, 성공 기준, 고객 준비 사항, 자주 확인하는 사항, 검증 뒤 결정을 확인합니다.\n실행 계획의 기간과 성공 기준은 제안입니다. 결과 설명회와 보안 강화 워크숍에서 고객 환경에 맞게 확정합니다.\n적용 상태는 다음과 같이 읽습니다.\n- 상태: 사용 중, 뜻: 이 환경에서 사용하고 있는 것이 확인된 기능\n- 상태: 일부 사용, 뜻: 일부 대상에만 적용된 기능\n- 상태: 바로 사용 가능, 뜻: 현재 버전과 라이선스로 적용할 수 있는 기능\n- 상태: 준비 필요, 뜻: 버전 업그레이드나 하드웨어 조건을 먼저 갖춰야 하는 기능\n- 상태: 별도 라이선스, 뜻: 추가 제품이나 서비스가 필요한 기능\n- 상태: 확인 필요, 뜻: 점검에서 읽을 수 없어 담당자 확인이 필요한 기능\n같은 내용은 PDF 보고서의 \"9. 보안 강화 제안\" 장과 Excel의 \"보안 기능\", \"강화 방안\", \"검증 계획\", \"도입 절차\" 시트에 들어갑니다. 지원 버전과 라이선스는 2026년 12월 기준 Broadcom 공개 문서를 따른 것이므로 도입 전에 계약 내용과 버전을 다시 확인합니다."
+"x": "점검에서 나온 문제를 고친 뒤, 공격을 더 어렵게 만드는 권장 구성을 검토합니다. 이 화면의 내용은 점검 결과의 충족, 미충족 개수에 포함되지 않습니다.\n1. 왼쪽 메뉴에서 보안 강화 제안을 선택합니다.\n2. 개요에서 권장 구성 6가지의 적용 상태와 공격 단계별 방어 구성을 확인합니다.\n3. 권장 구성에서 구성을 하나 선택해 그림과 기능 표를 확인합니다. 그림의 번호는 표의 기능 번호이고, 번호의 색은 이 환경의 적용 상태입니다.\n4. 기능 줄을 눌러 이 환경에서 확인된 근거, 지원 버전, 라이선스, 공식 문서를 확인합니다.\n5. 진행 순서에서 시기별 강화 방안을 확인하고, 줄을 눌러 먼저 갖출 조건과 진행 방법을 확인합니다.\n6. 실행 계획에서 도입 검토 절차 6단계와 검증(PoC) 계획을 확인합니다. 검증 계획은 이 환경에서 확인된 미충족 근거가 많은 순서이며, 위의 3개를 우선 과제로 표시합니다.\n7. 검증 계획의 줄을 눌러 목적, 범위, 성공 기준, 고객 준비 사항, 자주 확인하는 사항, 검증 뒤 결정을 확인합니다.\n8. 제품별 제안에서 제품을 선택해 이 환경에서 확인된 근거, 도입 전후의 공격 단계별 방어 그림, 도입 과정(검증, 구축, 적용, 결과 확인), 결과를 확인하는 화면과 지표, 전제 조건을 확인합니다.\n9. 양자내성암호 준비에서 vCenter와 ESX의 TLS 프로파일, Avi 가상 서비스의 키 교환 그룹과 인증서 알고리즘, 준비 상태, 지금 할 일을 확인합니다.\n실행 계획의 기간과 성공 기준은 제안입니다. 결과 설명회와 보안 강화 워크숍에서 고객 환경에 맞게 확정합니다.\n적용 상태는 다음과 같이 읽습니다.\n- 상태: 사용 중, 뜻: 이 환경에서 사용하고 있는 것이 확인된 기능\n- 상태: 일부 사용, 뜻: 일부 대상에만 적용된 기능\n- 상태: 바로 사용 가능, 뜻: 현재 버전과 라이선스로 적용할 수 있는 기능\n- 상태: 준비 필요, 뜻: 버전 업그레이드나 하드웨어 조건을 먼저 갖춰야 하는 기능\n- 상태: 별도 라이선스, 뜻: 추가 제품이나 서비스가 필요한 기능\n- 상태: 확인 필요, 뜻: 점검에서 읽을 수 없어 담당자 확인이 필요한 기능\n같은 내용은 PDF 보고서의 \"9. 보안 강화 제안\" 장과 Excel의 \"보안 기능\", \"강화 방안\", \"검증 계획\", \"도입 절차\", \"제품별 제안\", \"양자내성암호\" 시트에 들어갑니다. 지원 버전과 라이선스는 2026년 12월 기준 Broadcom 공개 문서를 따른 것이므로 도입 전에 계약 내용과 버전을 다시 확인합니다."
 },
 {
 "t": "사용법 > 조치와 재점검 > 재점검 비교",
@@ -370,11 +374,11 @@
 },
 {
 "t": "설치 > 사전 준비 > 필요한 파일",
-"x": "- 파일: VMware-Security-Assessment-1.1.0.ova, 용도: 어플라이언스 설치 파일\n- 파일: VMware-Security-Assessment-1.1.0.ova.sha256, 용도: 설치 파일 무결성 확인\n- 파일: VMware-Security-Assessment-1.1.0-Upgrade.vup, 용도: 이미 설치한 1.0.0을 1.1.0으로 올리는 업그레이드 파일. 새로 설치할 때는 필요 없음(사용 설명서 10-4절)\n- 파일: 설치 · 구성 가이드, 사용 설명서, 점검 기준서, 용도: 설치와 점검에 참고"
+"x": "- 파일: VMware-Security-Assessment-1.2.0.ova, 용도: 어플라이언스 설치 파일\n- 파일: VMware-Security-Assessment-1.2.0.ova.sha256, 용도: 설치 파일 무결성 확인\n- 파일: VMware-Security-Assessment-1.2.0-Upgrade.vup, 용도: 이미 설치한 1.0.0 또는 1.1.0을 1.2.0으로 올리는 업그레이드 파일. 새로 설치할 때는 필요 없음(사용 설명서 10-4절)\n- 파일: 설치 · 구성 가이드, 사용 설명서, 점검 기준서, 용도: 설치와 점검에 참고"
 },
 {
 "t": "설치 > 사전 준비 > VM 자원",
-"x": "- 항목: CPU, 값: 2 vCPU, 설명: 점검과 보고서 생성에 사용\n- 항목: 메모리, 값: 4 GB, 설명: ESX 200대, VM 5,000대 크기의 자료로 결과와 보고서를 만들 때 약 0.8 GB 사용\n- 항목: 디스크, 값: 20 GB, Thin Provision, 설명: 점검 결과는 환경마다 최근 20번의 요약을 보관\n- 항목: 네트워크, 값: 1개, 설명: 점검할 장비에 접속할 수 있는 관리망\n내장 AI(Assistant의 모델 팩, 선택 사항)를 쓰려면 권장 모델 기준으로 vCPU 10개, 메모리 14 GB가 필요합니다. 배포한 뒤 VM을 끄고 vCenter에서 늘립니다. 모델 팩(약 5.7 GB)을 바꿀 때 잠시 두 벌이 저장되므로 디스크는 40 GB를 권장합니다."
+"x": "- 항목: CPU, 값: 2 vCPU, 설명: 점검과 보고서 생성에 사용\n- 항목: 메모리, 값: 4 GB, 설명: ESX 200대, VM 5,000대 크기의 자료로 결과와 보고서를 만들 때 약 0.8 GB 사용\n- 항목: 디스크, 값: 40 GB, Thin Provision, 설명: 점검 결과는 환경마다 최근 20번의 요약을 보관\n- 항목: 네트워크, 값: 1개, 설명: 점검할 장비에 접속할 수 있는 관리망\n내장 AI(Assistant의 모델 팩, 선택 사항)를 쓰려면 권장 모델 기준으로 vCPU 10개, 메모리 14 GB가 필요합니다. 배포한 뒤 VM을 끄고 vCenter에서 늘립니다. OVA의 디스크는 40 GB이며, 모델 팩(약 5.7 GB)을 바꿀 때 잠시 두 벌이 저장되어도 늘릴 필요가 없습니다."
 },
 {
 "t": "설치 > 사전 준비 > 방화벽 허용",
@@ -386,15 +390,55 @@
 },
 {
 "t": "설치 > 사전 준비 > 설치 파일 확인",
-"x": ".sha256 파일에 적힌 값과 아래 명령의 결과가 같은지 확인합니다.\nWindows   certutil -hashfile VMware-Security-Assessment-1.1.0.ova SHA256\nLinux     sha256sum VMware-Security-Assessment-1.1.0.ova"
+"x": ".sha256 파일에 적힌 값과 아래 명령의 결과가 같은지 확인합니다.\nWindows   certutil -hashfile VMware-Security-Assessment-1.2.0.ova SHA256\nLinux     sha256sum VMware-Security-Assessment-1.2.0.ova"
 },
 {
 "t": "설치 > OVA 배포",
-"x": "1. vSphere Client에서 배포할 클러스터를 마우스 오른쪽 버튼으로 누르고 Deploy OVF Template을 선택합니다.\n2. Local file을 선택하고 OVA 파일을 지정합니다.\n3. VM 이름, 폴더, 컴퓨트 리소스, 데이터스토어를 선택합니다. 디스크 형식은 Thin Provision을 권장합니다.\n4. Select networks에서 관리망 포트 그룹을 선택합니다.\n5. Customize template에서 아래 표의 값을 입력합니다.\n6. 배포가 끝나면 VM 전원을 시작합니다. 배포 값은 vCenter가 전달하므로 ESX Host Client에서 직접 배포하지 않습니다.\n- 배포 값: IP address/prefix, 입력 내용: IP 주소와 프리픽스. 예: 10.0.0.10/24, 비워 두면: DHCP로 주소를 받음\n- 배포 값: Gateway, 입력 내용: 게이트웨이. IP 주소를 입력했을 때 필수, 비워 두면: DHCP 값 사용\n- 배포 값: DNS servers, 입력 내용: IP 주소. 여러 개는 쉼표로 구분, 비워 두면: 이름으로 장비를 등록할 수 없음\n- 배포 값: NTP servers, 입력 내용: IP 주소나 이름. 여러 개는 쉼표로 구분, 비워 두면: 시각이 맞지 않으면 점검 일시가 틀릴 수 있음\n- 배포 값: Host name, 입력 내용: 어플라이언스 이름, 비워 두면: vmsec 사용\n- 배포 값: Web administrator password, 입력 내용: 아이디 admin의 암호. 10자 이상, 영문과 숫자와 특수문자 포함, 비워 두면: 입력 필수\n- 배포 값: Password of the console and SSH account, 입력 내용: 10자 이상, 콜론(:) 제외. 계정 이름은 secadmin, 비워 두면: 입력 필수. 첫 로그인에서 변경"
+"x": "vSphere Client의 Deploy OVF Template 마법사로 배포합니다. 마법사는 8단계이며 아래 순서대로 진행합니다. 배포 값은 vCenter가 VM에 전달하므로 ESX Host Client에서 직접 배포하지 않습니다."
+},
+{
+"t": "설치 > OVA 배포 > 마법사 시작",
+"x": "1. vSphere Client에서 배포할 클러스터를 마우스 오른쪽 버튼으로 누르고 Deploy OVF Template을 선택합니다."
+},
+{
+"t": "설치 > OVA 배포 > 파일 선택 (Select an OVF template)",
+"x": "1. Local file을 선택합니다.\n2. UPLOAD FILES를 누르고 OVA 파일을 지정합니다.\n3. NEXT를 누릅니다."
+},
+{
+"t": "설치 > OVA 배포 > 이름과 폴더 (Select a name and folder)",
+"x": "1. VM 이름을 입력합니다. 같은 폴더에 같은 이름이 있으면 다음 단계로 넘어가지 않습니다.\n2. VM을 둘 데이터센터나 폴더를 선택합니다.\n3. NEXT를 누릅니다."
+},
+{
+"t": "설치 > OVA 배포 > 컴퓨트 리소스 (Select a compute resource)",
+"x": "1. VM을 실행할 클러스터나 호스트를 선택합니다.\n2. Compatibility에 Compatibility checks succeeded가 표시되는지 확인합니다.\n3. NEXT를 누릅니다."
+},
+{
+"t": "설치 > OVA 배포 > 내용 확인 (Review details)",
+"x": "1. Product가 VMware Virtualization Security Assessment이고 Version이 설치하려는 버전인지 확인합니다. Publisher는 No certificate present로 표시됩니다. 파일이 바뀌지 않았는지는 1-5절의 SHA-256 값으로 확인합니다.\n2. NEXT를 누릅니다."
+},
+{
+"t": "설치 > OVA 배포 > 스토리지 (Select storage)",
+"x": "1. Select virtual disk format에서 Thin Provision을 선택합니다. 디스크는 40 GB이며 Thin Provision이면 실제 사용량만큼만 차지합니다.\n2. 데이터스토어를 선택합니다.\n3. NEXT를 누릅니다."
+},
+{
+"t": "설치 > OVA 배포 > 네트워크 (Select networks)",
+"x": "1. Destination Network에서 관리망 포트 그룹을 선택합니다. 이 망에서 점검 대상 장비에 1-3절의 포트로 접속할 수 있어야 합니다.\n2. NEXT를 누릅니다."
+},
+{
+"t": "설치 > OVA 배포 > 배포 값 입력 (Customize template)",
+"x": "1. Network 항목에 주소, 게이트웨이, DNS, NTP, 호스트 이름을 입력합니다. 값의 형식은 아래 표와 같습니다.\n2. 화면을 아래로 내려 Passwords 항목에 웹 관리자 암호와 확인 값을 입력합니다.\n3. 콘솔과 SSH 계정 암호와 확인 값을 입력합니다.\n4. NEXT를 누릅니다.\n- 배포 값: IP address/prefix, 입력 내용: IP 주소와 프리픽스. 예: 10.0.0.10/24, 비워 두면: DHCP로 주소를 받음\n- 배포 값: Gateway, 입력 내용: 게이트웨이. IP 주소를 입력했을 때 필수, 비워 두면: DHCP 값 사용\n- 배포 값: DNS servers, 입력 내용: IP 주소. 여러 개는 쉼표로 구분, 비워 두면: 이름으로 장비를 등록할 수 없음\n- 배포 값: NTP servers, 입력 내용: IP 주소나 이름. 여러 개는 쉼표로 구분, 비워 두면: 시각이 맞지 않으면 점검 일시가 틀릴 수 있음\n- 배포 값: Host name, 입력 내용: 어플라이언스 이름, 비워 두면: vmsec 사용\n- 배포 값: Web administrator password, 입력 내용: 아이디 admin의 암호. 10자 이상, 영문과 숫자와 특수문자 포함, 비워 두면: 입력 필수\n- 배포 값: Password of the console and SSH account, 입력 내용: 10자 이상, 콜론(:) 제외. 계정 이름은 secadmin, 비워 두면: 입력 필수. 첫 로그인에서 변경"
+},
+{
+"t": "설치 > OVA 배포 > 확인과 배포 (Ready to complete)",
+"x": "1. 입력한 값을 확인하고 FINISH를 누릅니다.\n2. 화면 아래 Recent Tasks에서 Deploy OVF template 작업이 Completed로 바뀔 때까지 기다립니다.\n3. 배포한 VM을 선택하고 전원을 시작합니다."
 },
 {
 "t": "설치 > 최초 접속",
-"x": "1. VM 콘솔에 표시된 접속 주소와 인증서 지문을 확인합니다. 전원을 켠 뒤 1분 안에 아래 그림과 같이 표시됩니다.\n2. 브라우저에서 https://어플라이언스 주소로 접속합니다.\n3. 자체 서명 인증서이므로 경고가 표시됩니다. 브라우저의 인증서 정보에서 SHA-256 지문이 콘솔에 표시된 값과 같은지 확인한 뒤 계속합니다.\n4. 아이디 admin과 배포할 때 정한 웹 관리자 암호로 로그인합니다.\n화면은 영문으로 시작합니다. 한국어로 보려면 그림의 1번 언어 목록에서 한국어를 선택합니다. 처음 로그인하면 2단계 인증 등록 화면이 표시됩니다. 휴대폰 인증 앱으로 QR 코드를 읽고 6자리 인증 코드를 입력해야 다음 화면으로 넘어갑니다. 등록 방법은 사용 설명서 2-2절, 관리자 암호 변경은 2-3절, 점검 담당자 계정 추가는 2-4절에 있습니다.\n콘솔과 SSH 계정 secadmin은 첫 로그인에서 현재 암호를 한 번 더 입력하고 새 암호를 정해야 합니다. 배포할 때 입력한 암호는 vCenter의 VM 설정에 남기 때문입니다."
+"x": "1. VM 콘솔에 표시된 접속 주소와 인증서 지문을 확인합니다. 전원을 켠 뒤 1분 안에 아래 그림과 같이 표시됩니다.\n2. 브라우저에서 https://어플라이언스 주소로 접속합니다.\n3. 자체 서명 인증서이므로 경고가 표시됩니다. 브라우저의 인증서 정보에서 SHA-256 지문이 콘솔에 표시된 값과 같은지 확인한 뒤 계속합니다.\n4. 아이디 admin과 배포할 때 정한 웹 관리자 암호로 로그인합니다.\n화면은 영문으로 시작합니다. 한국어로 보려면 그림의 1번 언어 목록에서 한국어를 선택합니다."
+},
+{
+"t": "설치 > 최초 접속 > 2단계 인증 등록",
+"x": "모든 계정은 암호와 함께 휴대폰 인증 앱의 6자리 코드로 로그인합니다. 처음 로그인하면 등록 화면이 표시되며, 등록을 마치기 전에는 다른 화면을 사용할 수 없습니다.\n1. 휴대폰에 인증 앱(Google Authenticator, Microsoft Authenticator 등)을 준비합니다.\n2. 인증 앱으로 화면의 QR 코드를 스캔합니다. 스캔할 수 없으면 QR 코드 아래의 키를 앱에 직접 입력합니다. 형식은 시간 기준, 6자리, 30초입니다.\n3. 앱에 표시된 6자리 코드를 입력하고 등록을 누릅니다.\n정상 결과: 시작하기 화면이나 종합 현황이 표시됩니다. 다음 로그인부터는 암호를 입력한 뒤 인증 코드를 묻습니다.\n유의 사항:\n- 코드가 맞지 않으면 휴대폰의 시간이 자동으로 맞춰져 있는지 확인합니다. 어플라이언스의 시간도 NTP로 맞아야 합니다.\n- 한 번 사용한 코드는 다시 사용할 수 없습니다. 다음 코드가 표시되면 입력합니다.\n- 휴대폰을 바꿀 때는 오른쪽 위 계정 메뉴의 2단계 인증 다시 등록에서 현재 코드를 입력하고 새 키를 등록합니다.\n관리자 암호 변경은 사용 설명서 2-3절, 점검 담당자 계정 추가는 2-4절에 있습니다.\n콘솔과 SSH 계정 secadmin은 첫 로그인에서 현재 암호를 한 번 더 입력하고 새 암호를 정해야 합니다. 배포할 때 입력한 암호는 vCenter의 VM 설정에 남기 때문입니다."
 },
 {
 "t": "설치 > 다음 작업",
@@ -402,7 +446,7 @@
 },
 {
 "t": "설치 > 설치 확인",
-"x": "- 확인 항목: 웹 접속, 정상 결과: 로그인 화면 아래에 버전 1.1.0 표시\n- 확인 항목: 환경 등록, 정상 결과: 점검 환경 목록에 표시되고 마지막 점검은 점검 전으로 표시\n- 확인 항목: 점검 실행, 정상 결과: 모든 단계가 끝나고 종합 현황에 결과 표시\n- 확인 항목: 감사 기록, 정상 결과: 로그인, 환경 저장, 점검 시작, 점검 완료 기록 표시"
+"x": "- 확인 항목: 웹 접속, 정상 결과: 로그인 화면 아래에 버전 1.2.0 표시\n- 확인 항목: 환경 등록, 정상 결과: 점검 환경 목록에 표시되고 마지막 점검은 점검 전으로 표시\n- 확인 항목: 점검 실행, 정상 결과: 모든 단계가 끝나고 종합 현황에 결과 표시\n- 확인 항목: 감사 기록, 정상 결과: 로그인, 환경 저장, 점검 시작, 점검 완료 기록 표시"
 },
 {
 "t": "설치 > 문제 해결",
@@ -564,7 +608,7 @@
 },
 {
 "t": "User guide > Review the results > Attack scenario",
-"x": "1. Click a step to see the settings that block it and their current state. If several steps in a row are not blocked, start there."
+"x": "Check how far each of nine attack scenarios would progress in this environment. The result is calculated from the settings read during the assessment. Nothing is sent to the devices.\n1. Select Attack scenario in the left menu. The Attack simulation tab opens.\n2. Select a scenario card. The mark on the card is the result with the current settings.\n3. Follow the attack in the figure. A red line is a step that is not blocked, and a shield marks the step where the attack is blocked.\n4. In the step cards below the figure, check the settings that block each step and their current state. Click a setting to open the item details.\n5. Click Today and After stage 1 actions to After stage 4 actions above the figure to compare the result for each remediation stage.\n6. The Checks by step tab lists the blocking settings and their state for each of the seven attack steps.\n- Result: Reaches the goal, Meaning: No step has a blocking setting that is compliant\n- Result: May progress, Meaning: Some steps are only partly compliant or not confirmed\n- Result: Blocked, Meaning: At least one step has all of its blocking settings compliant\nThe same content is in \"Attack simulation results\" on the Overview, chapter 5 of the PDF report, and the \"Attack simulation\" sheet of the Excel file."
 },
 {
 "t": "User guide > Review the results > By asset",
@@ -592,7 +636,7 @@
 },
 {
 "t": "User guide > Remediate and reassess > Security enhancement proposal",
-"x": "After fixing the findings, review the recommended configurations that make an attack harder. Nothing on this page is included in the pass and fail counts.\n1. Select Security enhancement proposal in the left menu.\n2. On Overview, check the adoption state of the six recommended configurations and the defence for each attack stage.\n3. On Recommended, select a configuration and review the figure and the capability table. Numbers in the figure are the capability numbers in the table, and their colour shows the adoption state in this environment.\n4. Select a capability row to see the evidence found in this environment, supported versions, licensing, and the official documentation.\n5. On Roadmap, review the measures by period, and select a row to see prerequisites and steps.\nRead the adoption states as follows.\n- State: In use, Meaning: A capability confirmed to be in use in this environment\n- State: Partly in use, Meaning: A capability applied to only some targets\n- State: Ready to use, Meaning: A capability that works with the current version and licence\n- State: Preparation needed, Meaning: A version upgrade or a hardware prerequisite comes first\n- State: Separate license, Meaning: An additional product or service is needed\n- State: Needs review, Meaning: The assessment could not read it, so an owner must confirm\nThe Action plan tab shows the six-step adoption review process and the proof-of-concept (PoC) plans, ordered by the number of failed findings in this environment; the first three are marked as priority. Click a row to see the purpose, scope, success criteria, customer preparation, common questions, and the decision after the PoC. Durations and success criteria are proposals and are fixed for the customer environment in the result briefing and the workshop.\nThe same content is in chapter \"9. Security enhancement proposal\" of the PDF report and in the Excel sheets for capabilities, measures, PoC plans, and the adoption process. Supported versions and licensing follow Broadcom public documentation as of December 2026, so confirm your contract and version before adoption."
+"x": "After fixing the findings, review the recommended configurations that make an attack harder. Nothing on this page is included in the pass and fail counts.\n1. Select Security enhancement proposal in the left menu.\n2. On Overview, check the adoption state of the six recommended configurations and the defence for each attack stage.\n3. On Recommended, select a configuration and review the figure and the capability table. Numbers in the figure are the capability numbers in the table, and their colour shows the adoption state in this environment.\n4. Select a capability row to see the evidence found in this environment, supported versions, licensing, and the official documentation.\n5. On Roadmap, review the measures by period, and select a row to see prerequisites and steps.\nOn Product proposals, select a product to see the evidence found in this environment, a figure of the defence for each attack stage before and after adoption, the adoption journey (proof of concept, build, rollout, and checking the result), the screens and metrics that show the result, and the prerequisites. On PQC readiness, check the TLS profiles of vCenter and ESX, the key exchange groups and certificate algorithms of Avi virtual services, the readiness state, and what to do now.\nRead the adoption states as follows.\n- State: In use, Meaning: A capability confirmed to be in use in this environment\n- State: Partly in use, Meaning: A capability applied to only some targets\n- State: Ready to use, Meaning: A capability that works with the current version and licence\n- State: Preparation needed, Meaning: A version upgrade or a hardware prerequisite comes first\n- State: Separate license, Meaning: An additional product or service is needed\n- State: Needs review, Meaning: The assessment could not read it, so an owner must confirm\nThe Action plan tab shows the six-step adoption review process and the proof-of-concept (PoC) plans, ordered by the number of failed findings in this environment; the first three are marked as priority. Click a row to see the purpose, scope, success criteria, customer preparation, common questions, and the decision after the PoC. Durations and success criteria are proposals and are fixed for the customer environment in the result briefing and the workshop.\nThe same content is in chapter \"9. Security enhancement proposal\" of the PDF report and in the Excel sheets for capabili"
 },
 {
 "t": "User guide > Remediate and reassess > Compare after reassessment",
@@ -640,11 +684,11 @@
 },
 {
 "t": "Installation > Prepare > Files",
-"x": "- File: VMware-Security-Assessment-1.1.0.ova, Purpose: Appliance image\n- File: VMware-Security-Assessment-1.1.0.ova.sha256, Purpose: Integrity check of the image\n- File: VMware-Security-Assessment-1.1.0-Upgrade.vup, Purpose: Upgrade file that brings an installed 1.0.0 to 1.1.0. Not needed for a new installation (User Guide, section 10-4)\n- File: Installation Guide, User Guide, Purpose: Installation and assessment procedures"
+"x": "- File: VMware-Security-Assessment-1.2.0.ova, Purpose: Appliance image\n- File: VMware-Security-Assessment-1.2.0.ova.sha256, Purpose: Integrity check of the image\n- File: VMware-Security-Assessment-1.2.0-Upgrade.vup, Purpose: Upgrade file that brings an installed 1.0.0 or 1.1.0 to 1.2.0. Not needed for a new installation (User Guide, section 10-4)\n- File: Installation Guide, User Guide, Purpose: Installation and assessment procedures"
 },
 {
 "t": "Installation > Prepare > VM resources",
-"x": "- Item: CPU, Value: 2 vCPU, Notes: Used for assessments and reports\n- Item: Memory, Value: 4 GB, Notes: About 0.8 GB is used to process data for 200 ESX hosts and 5,000 VMs\n- Item: Disk, Value: 20 GB, thin provisioned, Notes: Summaries of the latest 20 assessments are kept for each environment\n- Item: Network, Value: 1, Notes: A management network that can reach the devices to assess\nThe built-in AI (the model pack of the Assistant, optional) needs 10 vCPU and 14 GB of memory for the recommended model. Power off the VM after deployment and increase them in vCenter. Because two copies are stored for a moment when the model pack (about 5.7 GB) is replaced, a 40 GB disk is recommended."
+"x": "- Item: CPU, Value: 2 vCPU, Notes: Used for assessments and reports\n- Item: Memory, Value: 4 GB, Notes: About 0.8 GB is used to process data for 200 ESX hosts and 5,000 VMs\n- Item: Disk, Value: 40 GB, thin provisioned, Notes: Summaries of the latest 20 assessments are kept for each environment\n- Item: Network, Value: 1, Notes: A management network that can reach the devices to assess\nThe built-in AI (the model pack of the Assistant, optional) needs 10 vCPU and 14 GB of memory for the recommended model. Power off the VM after deployment and increase them in vCenter. The disk of the OVA is 40 GB, so it does not need to be extended even though two copies are stored for a moment when the model pack (about 5.7 GB) is replaced."
 },
 {
 "t": "Installation > Prepare > Firewall",
@@ -656,15 +700,55 @@
 },
 {
 "t": "Installation > Prepare > Verify the image",
-"x": "Check that the result of the command matches the value in the .sha256 file.\nWindows   certutil -hashfile VMware-Security-Assessment-1.1.0.ova SHA256\nLinux     sha256sum VMware-Security-Assessment-1.1.0.ova"
+"x": "Check that the result of the command matches the value in the .sha256 file.\nWindows   certutil -hashfile VMware-Security-Assessment-1.2.0.ova SHA256\nLinux     sha256sum VMware-Security-Assessment-1.2.0.ova"
 },
 {
 "t": "Installation > Deploy the OVA",
-"x": "1. In the vSphere Client, right-click the target cluster and select Deploy OVF Template.\n2. Select Local file and choose the OVA file.\n3. Select the VM name, folder, compute resource, and datastore. Thin Provision is recommended.\n4. In Select networks, select the management port group.\n5. In Customize template, enter the values in the table below.\n6. When the deployment is complete, power on the VM. vCenter passes these values to the VM, so do not deploy directly from the ESX Host Client.\n- Property: IP address/prefix, Value: Example: 10.0.0.10/24, If left blank: DHCP is used\n- Property: Gateway, Value: Required if an IP address is entered, If left blank: The DHCP value is used\n- Property: DNS servers, Value: IP addresses separated by commas, If left blank: Devices cannot be registered by name\n- Property: NTP servers, Value: IP addresses or names separated by commas, If left blank: The assessment time can be wrong\n- Property: Host name, Value: Name of the appliance, If left blank: vmsec\n- Property: Web administrator password, Value: Password of the user admin. 10 or more characters with letters, numbers, and special characters, If left blank: Required\n- Property: Password of the console and SSH account, Value: 10 or more characters without a colon (:). The account name is secadmin, If left blank: Required. You must change it at the first login"
+"x": "Deploy the appliance with the Deploy OVF Template wizard of the vSphere Client. The wizard has eight steps. vCenter passes the deployment values to the VM, so do not deploy directly from the ESX Host Client."
+},
+{
+"t": "Installation > Deploy the OVA > Start the wizard",
+"x": "1. In the vSphere Client, right-click the target cluster and select Deploy OVF Template."
+},
+{
+"t": "Installation > Deploy the OVA > Select an OVF template",
+"x": "1. Select Local file.\n2. Click UPLOAD FILES and choose the OVA file.\n3. Click NEXT."
+},
+{
+"t": "Installation > Deploy the OVA > Select a name and folder",
+"x": "1. Enter the VM name. The wizard does not continue if the folder already has a VM with the same name.\n2. Select the data center or folder for the VM.\n3. Click NEXT."
+},
+{
+"t": "Installation > Deploy the OVA > Select a compute resource",
+"x": "1. Select the cluster or host that runs the VM.\n2. Check that Compatibility shows Compatibility checks succeeded.\n3. Click NEXT."
+},
+{
+"t": "Installation > Deploy the OVA > Review details",
+"x": "1. Check that Product is VMware Virtualization Security Assessment and that Version is the version you want to install. Publisher shows No certificate present. Use the SHA-256 value in section 1-5 to confirm that the file is unchanged.\n2. Click NEXT."
+},
+{
+"t": "Installation > Deploy the OVA > Select storage",
+"x": "1. In Select virtual disk format, select Thin Provision. The disk is 40 GB, and with Thin Provision it uses only the space that is written.\n2. Select a datastore.\n3. Click NEXT."
+},
+{
+"t": "Installation > Deploy the OVA > Select networks",
+"x": "1. In Destination Network, select the management port group. The appliance must reach the target devices from this network on the ports in section 1-3.\n2. Click NEXT."
+},
+{
+"t": "Installation > Deploy the OVA > Customize template",
+"x": "1. Under Network, enter the address, gateway, DNS, NTP, and host name. The table below shows the format of each value.\n2. Scroll down and, under Passwords, enter and confirm the web administrator password.\n3. Enter and confirm the password of the console and SSH account.\n4. Click NEXT.\n- Property: IP address/prefix, Value: Example: 10.0.0.10/24, If left blank: DHCP is used\n- Property: Gateway, Value: Required if an IP address is entered, If left blank: The DHCP value is used\n- Property: DNS servers, Value: IP addresses separated by commas, If left blank: Devices cannot be registered by name\n- Property: NTP servers, Value: IP addresses or names separated by commas, If left blank: The assessment time can be wrong\n- Property: Host name, Value: Name of the appliance, If left blank: vmsec\n- Property: Web administrator password, Value: Password of the user admin. 10 or more characters with letters, numbers, and special characters, If left blank: Required\n- Property: Password of the console and SSH account, Value: 10 or more characters without a colon (:). The account name is secadmin, If left blank: Required. You must change it at the first login"
+},
+{
+"t": "Installation > Deploy the OVA > Ready to complete",
+"x": "1. Review the values and click FINISH.\n2. Wait until the Deploy OVF template task in Recent Tasks shows Completed.\n3. Select the deployed VM and power it on."
 },
 {
 "t": "Installation > First login",
-"x": "1. Check the address and the certificate fingerprint on the VM console. They appear within one minute after the VM is powered on.\n2. Open https://appliance-address in a browser.\n3. The certificate is self-signed, so the browser shows a warning. Check in the certificate details that the SHA-256 fingerprint matches the value on the console, and then continue.\n4. Log in as admin with the web administrator password that you set during deployment.\nTo use Korean, select 한국어 in the language list (number 1 in the figure). At the first login, the two-step verification setup page opens. Scan the QR code with an authenticator app on your phone and enter the 6-digit code to continue. See the User Guide: section 2-2 for the setup, section 2-3 for changing the administrator password, and section 2-4 for adding assessor accounts.\nAt the first login, the console and SSH account secadmin must enter the current password again and set a new one, because the password that you entered during deployment remains in the VM settings in vCenter."
+"x": "1. Check the address and the certificate fingerprint on the VM console. They appear within one minute after the VM is powered on.\n2. Open https://appliance-address in a browser.\n3. The certificate is self-signed, so the browser shows a warning. Check in the certificate details that the SHA-256 fingerprint matches the value on the console, and then continue.\n4. Log in as admin with the web administrator password that you set during deployment.\nTo use Korean, select 한국어 in the language list (number 1 in the figure)."
+},
+{
+"t": "Installation > First login > Set up two-step verification",
+"x": "Every account logs in with a password and a 6-digit code from an authenticator app on a phone. The setup page appears at the first login, and no other page can be used until setup is complete.\n1. Prepare an authenticator app on your phone (Google Authenticator, Microsoft Authenticator, or similar).\n2. Scan the QR code with the app. If the app cannot scan, enter the key under the QR code manually. Type: time based, 6 digits, 30 seconds.\n3. Enter the 6-digit code the app shows and click Register.\nExpected result: the Get started page or the Overview page appears. From the next login, the tool asks for the verification code after the password.\nCautions:\n- If the code is rejected, check that the phone sets its time automatically. The appliance time must also be synchronized by NTP.\n- A code can be used only once. Wait for the next code and enter it.\n- When you change phones, open the account menu in the upper right corner, select Register two-step verification again, enter the current code, and register the new key.\nSee the User Guide: section 2-3 for changing the administrator password and section 2-4 for adding assessor accounts.\nAt the first login, the console and SSH account secadmin must enter the current password again and set a new one, because the password that you entered during deployment remains in the VM settings in vCenter."
 },
 {
 "t": "Installation > Next steps",
@@ -672,7 +756,7 @@
 },
 {
 "t": "Installation > Verify the installation",
-"x": "- Check: Web access, Expected result: Version 1.1.0 is shown at the bottom of the login page\n- Check: Environment registration, Expected result: The environment is listed and shows Not assessed\n- Check: Assessment, Expected result: All phases complete and the Overview page shows results\n- Check: Audit log, Expected result: Login, environment changes, and assessments are recorded"
+"x": "- Check: Web access, Expected result: Version 1.2.0 is shown at the bottom of the login page\n- Check: Environment registration, Expected result: The environment is listed and shows Not assessed\n- Check: Assessment, Expected result: All phases complete and the Overview page shows results\n- Check: Audit log, Expected result: Login, environment changes, and assessments are recorded"
 },
 {
 "t": "Installation > Troubleshooting",

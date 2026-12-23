@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VMware 가상화 보안점검">
-<defs><linearGradient id="a" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5aa9e6"/><stop offset="1" stop-color="#2b63b8"/></linearGradient></defs>
-<path d="M32 5 54 13v17c0 14.500-9 24-22 29C19 54 10 44.500 10 30V13Z" fill="url(#a)"/><path d="M32 5v54C19 54 10 44.500 10 30V13Z" fill="#fff" fill-opacity=".12"/>
-<g fill="none" stroke="#fff" stroke-width="3.200" stroke-linejoin="round"><rect x="19" y="18" width="26" height="8" rx="1.500"/><rect x="19" y="30" width="26" height="8" rx="1.500"/></g>
-<circle cx="24.500" cy="22" r="1.700" fill="#fff"/><circle cx="24.500" cy="34" r="1.700" fill="#fff"/><path d="m24 44 6 6 11-10" fill="none" stroke="#9be7c4" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round"/></svg>
+<defs><clipPath id="s"><path d="M32 3.500 56 12.500V30c0 15-9.500 25.500-24 30.500C17.500 55.500 8 45 8 30V12.500Z"/></clipPath>
+<linearGradient id="a" x1="8" y1="4" x2="56" y2="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8fd0ff"/><stop offset="1" stop-color="#4a9bea"/></linearGradient></defs>
+<g clip-path="url(#s)"><path d="M0 0H64V20L32 31 0 20Z" fill="url(#a)"/><path d="M0 24.500 32 35.500 64 24.500V35L32 46 0 35Z" fill="#2f7fd6"/><path d="M0 39.500 32 50.500 64 39.500V64H0Z" fill="#1c5cb0"/></g>
+<path d="m23 16.500 6 6 12-12.500" fill="none" stroke="#fff" stroke-width="3.800" stroke-linecap="round" stroke-linejoin="round"/></svg>

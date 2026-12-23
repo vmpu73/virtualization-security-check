@@ -30,12 +30,19 @@ def tr(s, deep=True):
     t = s.strip()
     if t != s: i = s.index(t); return s[:i] + tr(t, deep) + s[i + len(t):]
     if t in EN: return EN[t]
+    if '\n' in t and deep: return '\n'.join(tr(x) for x in t.split('\n'))      # 여러 줄은 줄마다 옮긴다
+    g = re.fullmatch(r'(\d+\) )(.+)', t) if deep else None
+    if g: return g[1] + tr(g[2])      # '1) 문장'처럼 번호를 붙인 줄
     for r, k in TPL:
         m = r.fullmatch(t)
         if m and (deep or not any(H.search(x) and '%' not in k for x in m.groups())): return _fill(EN[k], [tr(x, deep) if deep else EN.get(x, x) for x in m.groups()])
     if not deep:      # 감사 기록: '환경 저장: 이름'처럼 앞부분만 바꾼다
         a, q, b = t.partition(': '); return EN.get(a, a) + q + b if q else s
     g = re.fullmatch(r'(.*?)(\s*)\(([^()]*)\)', t, re.S)
+    if g:
+        x, y = tr(g[1]) if g[1] else '', tr(g[3])
+        if not H.search(x + y): return x + g[2] + '(' + y + ')'
+    g = re.fullmatch(r'([^()]*?)(\s*)\((.*\(.*\).*)\)', t, re.S)      # 괄호 안에 괄호가 있는 값
     if g:
         x, y = tr(g[1]) if g[1] else '', tr(g[3])
         if not H.search(x + y): return x + g[2] + '(' + y + ')'

@@ -26,7 +26,8 @@ class Cv:
     def L(s, t): return s.T(t) if s.T and isinstance(t, str) else t
     def add(s, t, y=0): s.o.append(t); s.H = max(s.H, y)
     def rect(s, x, y, w, h, fill='#fff', stroke=LINE, sw=1.2, rx=3, dash=None, op=None):
-        s.add('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s/>' % (x, y, w, h, rx, fill, stroke, sw, ' stroke-dasharray="%s"' % dash if dash else '', ' opacity="%s"' % op if op else ''), y + h)
+        sh = ' filter="url(#fsh)"' if str(fill).lower() in ('#fff', '#ffffff') and not dash and not op and w >= 90 and h >= 30 and stroke not in ('none', None) else ''      # 흰 카드에는 옅은 그림자
+        s.add('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="%s" fill="%s" stroke="%s" stroke-width="%s"%s%s%s/>' % (x, y, w, h, rx, fill, stroke, sw, ' stroke-dasharray="%s"' % dash if dash else '', ' opacity="%s"' % op if op else '', sh), y + h)
     def line(s, x1, y1, x2, y2, c=MUT, w=1.4, dash=None):
         s.add('<line x1="%.1f" y1="%.1f" x2="%.1f" y2="%.1f" stroke="%s" stroke-width="%s"%s stroke-linecap="round"/>' % (x1, y1, x2, y2, c, w, ' stroke-dasharray="%s"' % dash if dash else ''), max(y1, y2))
     def circle(s, cx, cy, r, fill='#fff', stroke=LINE, sw=1.2, dash=None):
@@ -122,7 +123,7 @@ class Cv:
         return x
     def svg(s, pad=6):
         h = math.ceil(s.H + pad)
-        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" font-family="%s" class="fig">%s</svg>' % (s.W, h, s.W, h, FONT, ''.join(s.o))
+        return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" font-family="%s" class="fig"><defs><filter id="fsh" x="-5%%" y="-10%%" width="110%%" height="130%%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.6" flood-color="#1B3A5C" flood-opacity=".13"/></filter></defs>%s</svg>' % (s.W, h, s.W, h, FONT, ''.join(s.o))
 GRN, RED, BLU, AMB = '#2F7A5C', '#B5362E', '#1B6EA8', '#B26A00'
 def card(c, x, y, w, h, title, sub=None, hl=False):
     c.rect(x, y, w, h, '#fff', '#7F9AB5' if hl else LINE, 1.3, 3)
@@ -357,9 +358,39 @@ def roadmap(R, T=None):
     for k in ('base', 'add', 'ops'):
         n_, fg, bg = LC[k]; c.rect(x, y, 14, 14, fg, fg, 0, 2); t = c.L(n_); c.text(x + 20, y + 12, t, 13.5, 500, SUB, tr=False); x += 20 + tw(t, 13.5) + 22
     return c
+SK = dict(ha='1', dfw='2', atp='3', avi='4', rec='5')      # 제품별 제안의 그림 기호
+def effect(R, T=None):
+    """제품별 제안: 공격 단계마다 지금의 방어 상태와 이 제품을 도입한 뒤 더해지는 방어 기능"""
+    c = Cv(1000, T); P = R['path']; S = R['sol']; n = len(P); w = (984 - (n - 1) * 8) / n
+    c.text(8, 22, '공격 단계', 14, 700, NAVY, maxw=300)
+    for i, p in enumerate(P):
+        x = 8 + i * (w + 8); c.path(('M%.1f 34 h%.1f l12 45 l-12 45 h-%.1f l12 -45 z' if i else 'M%.1f 34 h%.1f l12 45 l-12 45 h-%.1f z') % (x, w - 6, w - 6), '#EEF1F4', '#8A99A8', 1.2)
+        c.add('<text x="%.1f" y="54" font-size="14" font-weight="800" fill="%s" text-anchor="middle">%d</text>' % (x + w / 2 + 3, NAVY, i + 1))
+        nm = KS[i] if len(P) == len(KS) else p['t']; L = c.wrap(nm, 13.5, w - 22, 700)[:4]
+        for j, t in enumerate(L): c.text(x + w / 2 + 3, 70 + j * 14.5 + (4 - len(L)) * 7, t, 13.5, 700, INK, 'middle', maxw=w - 14, tr=False)
+    c.text(8, 156, '도입 전', 14, 700, NAVY, maxw=200)
+    for i, p in enumerate(P):
+        x = 8 + i * (w + 8); t, fg, bg = PS.get(p['s'], PS['na']); c.rect(x, 166, w, 34, bg, fg, 1.3, 3, '3 2.4' if p['s'] in ('na', 'ask') else None); c.text(x + w / 2, 188, t, 14, 700, fg, 'middle', maxw=w - 10)
+        c.text(x + w / 2, 220, c.L('사용 중인 방어 기능 %d개' % S['stage'][i]['now']), 12, 500, SUB, 'middle', maxw=w - 4, tr=False)
+    c.text(8, 258, '도입 뒤 더해지는 방어 기능', 14, 700, NAVY, maxw=500); rows = max([min(len(q['add']), 4) for q in S['stage']] + [1]); h = 46 + rows * 34
+    for i, q in enumerate(S['stage']):
+        x = 8 + i * (w + 8)
+        if not q['add']:
+            c.rect(x, 268, w, h, '#F7F8FA', '#B8C2CC', 1.1, 3, '3 2.4'); c.text(x + w / 2, 268 + h / 2 + 5, '변화 없음', 13, 500, MUT, 'middle', maxw=w - 10); continue
+        c.rect(x, 268, w, h, '#F6F2FA', HA, 1.6, 3); c.rect(x, 268, w, 30, HA, HA, 0, 3)
+        c.text(x + w / 2, 288, c.L('방어 기능 %d개 → %d개' % (q['now'], q['after'])), 12.5, 700, '#fff', 'middle', maxw=w - 6, tr=False)
+        A = q['add'][:4] if len(q['add']) <= 4 else q['add'][:3]; y = 318
+        for t in A:
+            W2 = c.wrap(t, 12, w - 14, 600)[:2]
+            for k, u in enumerate(W2): c.text(x + 8, y + k * 14, u, 12, 600, INK, maxw=w - 12, tr=False)
+            y += 34
+        if len(q['add']) > len(A): c.text(x + 8, y, c.L('외 %d개' % (len(q['add']) - len(A))), 12, 500, SUB, maxw=w - 12, tr=False)
+    c.H = max(c.H, 268 + h)
+    c.text(8, c.H + 26, '도입 전 상태와 기능 수는 이 점검의 판정에서 온 것입니다. 도입 뒤의 수는 이 제품의 기능을 모두 적용했을 때의 값입니다.', 13, 400, SUB, maxw=984); return c
 FIG = dict(A=hypervisor, B=manage, C=lateral, D=edge, E=recover, F=operate)
 def build(r, T=None):
     """그림 전체. svg: 이름 → SVG, cv: 검사용. O 전체 구성, K 공격 단계, R 진행 순서, A~F 권장 구성"""
     bo = r.get('boost') or {}; S = {c['id']: c['s'] for c in bo.get('caps', [])}; cv = {k: f(S, T) for k, f in FIG.items()}
     if bo: cv['O'] = overview(dict(bps=bo['bps']), T); cv['K'] = chain(dict(path=r['path'], bps=bo['bps']), T); cv['R'] = roadmap(dict(propose=r['propose']), T)
+    for x in r.get('offer') or []: cv[SK[x['k']]] = effect(dict(path=r['path'], sol=x), T)
     return dict(svg={k: v.svg() for k, v in cv.items()}, cv=cv)

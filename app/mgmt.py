@@ -59,12 +59,28 @@ def _avi(c, u, p):
     c.h.update({'Cookie': '; '.join('%s=%s' % x for x in ck.items()), 'X-Avi-Version': ver.get('Version') or '20.1.1', 'Accept': 'application/json'})
     try:
         a = c.get('/api/cluster/version') or ver; s = c.get('/api/systemconfiguration'); po = (s or {}).get('portal_configuration'); L = lambda q: (lambda x: None if x is None else x.get('results') or [])(c.get(q))
+        def LL(q, n=40):      # 여러 쪽에 걸친 목록(쪽당 200개)을 끝까지 읽는다. 읽지 못하면 None
+            o, i = [], 1
+            while i <= n:
+                x = c.get('%s%spage_size=200&page=%d' % (q, '&' if '?' in q else '?', i))
+                if x is None: return None if i == 1 else o
+                o += x.get('results') or []
+                if not x.get('next'): break
+                i += 1
+            return o
+        uid = lambda u: str(u or '').split('#')[0].rstrip('/').rsplit('/', 1)[-1]
+        sp = LL('/api/sslprofile'); vs = LL('/api/virtualservice?fields=name,enabled,ssl_profile_ref,waf_policy_ref,services,ssl_key_and_certificate_refs'); ce = LL('/api/sslkeyandcertificate?fields=name,type,key_params,certificate')
+        tls = None if sp is None or vs is None else dict(
+            prof={x.get('uuid'): dict(name=x.get('name'), ver=[str(v.get('type') or '').replace('SSL_VERSION_', '').replace('TLS1_', 'TLS 1.').replace('TLS1', 'TLS 1.0').replace('_', '.') for v in x.get('accepted_versions') or []], curve=x.get('ec_named_curve') or '') for x in sp},
+            vs=[dict(name=x.get('name'), on=x.get('enabled') is not False, ssl=any(y.get('enable_ssl') for y in x.get('services') or []), prof=uid(x.get('ssl_profile_ref')), waf=bool(x.get('waf_policy_ref')), cert=[uid(y) for y in x.get('ssl_key_and_certificate_refs') or []]) for x in vs],
+            cert=[dict(id=x.get('uuid'), name=x.get('name'), kind=str(x.get('type') or ''), alg=str((x.get('key_params') or {}).get('algorithm') or '').replace('SSL_KEY_ALGORITHM_', ''), end=str((x.get('certificate') or {}).get('not_after') or '')[:10]) for x in ce or []])
         up = L('/api/useraccountprofile'); bk = L('/api/backupconfiguration'); sc = L('/api/scheduler'); sy = L('/api/alertsyslogconfig'); d = next((x for x in up or [] if x.get('name') == 'Default-User-Account-Profile'), (up or [None])[0])
         return (a.get('Version') or '') + ('-' + a['Patch'] if a.get('Patch') else ''), dict(
             basic=po and bool(po.get('allow_basic_authentication')), http=po and bool(po.get('enable_http')) and not po.get('redirect_to_https'),
             ntp=None if s is None else [str(((x.get('server') or {}).get('addr')) or '') for x in (s.get('ntp_configuration') or {}).get('ntp_servers') or []],
             lock=None if up is None else ((d or {}).get('lockout_constraint') or {}).get('lockout_max_auth_failures', (d or {}).get('max_login_failure_count', 0)),
             backup=None if sc is None or bk is None else dict(on=any(x.get('enabled') and x.get('scheduler_action') == 'SCHEDULER_ACTION_BACKUP' for x in sc), remote=[str(x.get('remote_hostname') or '') for x in bk if x.get('upload_to_remote_host')]),
+            tls=tls,
             syslog=None if sy is None else ['%s:%s' % (z.get('syslog_server'), z.get('syslog_server_port')) for x in sy for z in x.get('syslog_servers') or []])
     finally: _bye(c, '/logout', 'POST', '') if not ck.get('csrftoken') else _bye2(c, ck)
 def _bye2(c, ck):

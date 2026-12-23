@@ -5,6 +5,7 @@ import json, os, re
 import mgmt
 from advisories import tup
 from ko import HOW
+import ko
 TITLES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'data', 'titles.json'), encoding='utf-8'))
 P, F, N, R, Q, U = 'pass', 'fail', 'na', 'review', 'ask', 'unread'
 A, B, C, D, G, NS, ST = '관리 접근 차단', '무단 실행 차단', '흔적 보존 · 탐지', 'VM 보호', '권한 · 가용성', '확산 차단(NSX)', '네트워크 · 저장소'
@@ -233,7 +234,7 @@ def result(i, d, SCG, vuln, S):
         if k in ('t0-ipv6-hop-limit', 't1-ipv6-hop-limit') and n.get('hop') is None or k == 'log-level' and not n.get('svc'): return miss
         if k in ('t0-ipv6-hop-limit', 't1-ipv6-hop-limit'): x = ['%s — %s' % (a.rsplit('/', 1)[-1], v) for a, v in (n.get('hop') or {}).items() if v is not None and v < 32]; return (F, '32 미만 프로필 %d개' % len(x), x) if x else (P, '모두 32 이상', [])
         if k == 'log-level': x = ['%s — %s' % z for z in (n.get('svc') or {}).items() if z[1] and z[1].upper() != 'INFO']; return (F, 'INFO가 아닌 서비스 %d개' % len(x), x) if x else (P, 'INFO', [])
-        if k == 't1-inactive-interfaces': x = [t['name'] for t in T1 if not t['linked']]; return (R, '외부 게이트웨이에 연결되지 않은 T1 %d개' % len(x), x) if x else (P, '모두 연결됨', [])
+        if k == 't1-inactive-interfaces': return Q, '사용하지 않는 Linked Segment 또는 Service Interface가 있는지 NSX 화면에서 확인 필요', []
         if k == 'service-resilience' and n.get('nodes') == 1: return N, '노드 1대 구성', []
         return ask
     if c == 'guest':
@@ -274,5 +275,5 @@ def complete(d, SCG, S, vuln):
         a, t, w = title(i)
         try: st, v, rows = result(i, d, SCG, vuln, S)
         except Exception: st, v, rows = U, '값을 판정하지 못함', []      # 한 통제의 예상 못 한 값 때문에 전체가 멈추지 않게 한다
-        o.append((a, i, t, w, MAN if st in (Q, U, N, R) or a == HW else PART, '확인 위치: ' + s['setting_location'] if st == Q and s['setting_location'] not in ('', 'N/A') else HOW.get(i, '적용하기 전에 쓰는 곳이 있는지 확인합니다.'), st, v, rows))
+        o.append((a, i, t, w, MAN if st in (Q, U, N, R) or a == HW else PART, ko.FIXHOW.get(i) or HOW.get(i) or ('확인 위치: ' + s['setting_location'] if s['setting_location'] not in ('', 'N/A') else '공식 기준의 설명과 설정 위치를 확인한 뒤 적용합니다.'), st, v, rows))
     return o

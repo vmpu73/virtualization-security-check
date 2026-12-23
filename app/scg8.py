@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """vSphere 8.x 환경에는 vSphere 8.0 공식 기준(SCG 8.0)을 적용한다. 판정은 9.1 통제로 한 번 하고, 8.0 기준과 권장값이 다른 항목만 다시 판정한다."""
-import json, os
+import json, os, re
 P, F, N, R, U = 'pass', 'fail', 'na', 'review', 'unread'
 VER = '803-20260612-01'
 URL = 'https://github.com/vmware/vcf-security-and-compliance-guidelines/tree/main/security-configuration-hardening-guide/vsphere/8.0'
@@ -45,6 +45,14 @@ def rejudge(i, hosts, d):
     if k == 'esx-9.api-soap-timeout': each(lambda h: h['adv'].get('Config.HostAgent.vmacore.soap.sessionTimeout'), lambda v: v.strip() == '10'); i['want'] = '10'
     if k == 'esx-9.password-max-age': each(lambda h: h['adv'].get('Security.PasswordMaxDays'), lambda v: v.isdigit() and int(v) >= 9999); i['want'] = '9999'
     if k == 'esx-9.tls-ciphers': each(lambda h: h.get('tls'), lambda v: v.startswith('NIST_2024')); i['want'] = 'NIST_2024 이상'
+    if k == 'esx-9.api-soap-timeout': i['want'] = '10분'
+    if k == 'esx-9.password-complexity':
+        W8 = 'similar=deny retry=3 min=disabled,disabled,disabled,disabled,15 max=64'; each(lambda h: h['adv'].get('Security.PasswordQualityControl'), lambda v: set(v.strip('"').split()) == set(W8.split())); i['want'] = '8.0 기준 권장 문자열 (공식 조치 명령 참고)'
+        i['how'] = 'ESXi Advanced System Settings에서 Security.PasswordQualityControl을 권장값으로 설정합니다. 다음 암호 변경부터 적용됩니다.'
+    if k == 'vcenter-9.account-lockout-duration':
+        i['want'] = '0 (자동 잠금 해제 없음)'; m = re.match(r'(\d+)초', i.get('value') or '')
+        if m: i['status'] = P if int(m[1]) == 0 else F
+        i['how'] = 'vCenter SSO 구성의 Lockout Policy에서 Unlock time을 0으로 설정합니다. 0으로 설정하면 잠긴 계정이 자동으로 풀리지 않으므로 administrator@vsphere.local 계정 정보가 유효한지 먼저 확인합니다. VCF 9.1 기준의 권장값은 300초입니다.'
     if k == 'vcenter-9.tls-ciphers':
         t = ((d.get('rest') or {}).get('tls') or {}).get('profile'); i['want'] = 'NIST_2024 이상'
         if t: i.update(status=P if t.startswith('NIST_2024') else F, value=t)

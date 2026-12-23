@@ -38,7 +38,7 @@ def build(d, r):
     tpm = sum(h.get('tpm') == 'True' for h in H); h8 = ge(8, 0, 0); h83 = ge(8, 0, 3); h9 = ge(9, 0, 0); h91 = ge(9, 1, 0)
     def hyper():      # HyperArmor: 도입 여부는 장비에서 읽지 못한다
         if cl('CL-09') == P: return ('on', '고객 답변: 적용함')
-        return ('lic', 'ESX 8.x 이상에 추가하는 제품. 도입 여부는 고객 확인') if h8 else ('prep', 'ESX 8.x 이상이 필요')
+        return ('lic', 'ESX에 추가하는 제품(Management Console과 호스트 에이전트). 도입 여부는 고객 확인') if h83 else ('prep', 'ESX 8.0 U3 이상이 필요')
     def tp(item, t):      # TPM이 있어야 하는 설정
         s, e = by(item)
         if s in ('on', 'part'): return (s, e)
@@ -94,10 +94,10 @@ def build(d, r):
     X = [
      ('a1', 1, 'A', 'Lockdown Mode', '호스트 관리를 vCenter를 거친 작업으로 제한합니다. 탈취한 호스트 계정으로 직접 접속할 수 없습니다.', [3], 'ESX 전 버전', 'base', by('esx-9.lockdown-mode'), 'sec8', 'base'),
      ('a2', 2, 'A', 'SSH와 Shell 평시 차단', 'SSH와 ESX Shell을 평소에 끄고, 켜면 정해진 시간 뒤 자동으로 종료합니다.', [3], 'ESX 전 버전', 'base', by('esx-9.ssh', 'esx-9.deactivate-shell', 'esx-9.shell-timeout'), 'sec8', 'base'),
-     ('a3', 3, 'A', 'HyperArmor SSH 다중 인증', 'SSH 로그인에 일회용 번호(TOTP)를 한 번 더 요구합니다. 계정 암호만으로는 호스트에 들어올 수 없습니다.', [3], 'ESX 8.x 이상', 'add', hyper(), 'ha', 'hyper'),
+     ('a3', 3, 'A', 'HyperArmor SSH 다중 인증', 'SSH 로그인에 일회용 번호(TOTP)를 한 번 더 요구합니다. 계정 암호만으로는 호스트에 들어올 수 없습니다.', [3], 'ESX 8.0 U3 ~ 9.1.x', 'add', hyper(), 'ha', 'hyper'),
      ('a4', 4, 'A', 'execInstalledOnly', '서명된 설치 패키지에서 온 프로그램만 실행합니다. 호스트에 올린 암호화 프로그램이 실행되지 않습니다.', [6], 'ESX 8.0부터 기본값', 'base', by('esx-9.vib-trusted-binaries'), 'sec8', 'base'),
-     ('a5', 5, 'A', 'HyperArmor Allowlisting', '호스트에서 실행하는 프로그램과 스크립트를 허용 목록으로 통제합니다.', [6], 'ESX 8.x 이상', 'add', hyper(), 'ha', 'hyper'),
-     ('a6', 6, 'A', 'HyperArmor Virtual Patching', '패치를 적용하기 전에도 알려진 취약점의 악용을 호스트에서 차단합니다. 재부팅하지 않습니다.', [3, 6], 'ESX 8.x 이상', 'add', hyper(), 'ha', 'hyper'),
+     ('a5', 5, 'A', 'HyperArmor Allowlisting', '알려진 정상 프로세스만 실행을 허용하고, 허가되지 않은 실행 파일, 스크립트, 파일 쓰기를 차단합니다. 감시 모드(Monitor)로 먼저 관찰한 뒤 차단 모드(Enforce)로 바꿉니다.', [6], 'ESX 8.0 U3 ~ 9.1.x', 'add', hyper(), 'ha', 'hyper'),
+     ('a6', 6, 'A', 'HyperArmor Virtual Patching', '패치를 적용하기 전에도 알려진 취약점의 악용을 호스트에서 차단합니다. 재부팅하지 않습니다.', [3, 6], 'ESX 8.0 U3 ~ 9.1.x', 'add', hyper(), 'ha', 'hyper'),
      ('a7', 7, 'A', 'User-Level Monitor', 'VM을 실행하는 코드를 커널 권한 밖에서 돌려, VM 탈출 취약점이 호스트 장악으로 이어지기 어렵게 합니다.', [3], 'VCF 9.1의 기본값', 'base', vo(h91, 'VCF 9.1의 기본 모니터', 'VCF 9.1에서 기본 적용'), 'wn91', 'up'),
      ('a8', 8, 'A', 'Secure Boot 강제', 'Secure Boot를 끄면 호스트 설정이 풀리지 않게 TPM에 묶습니다. 방어 설정을 꺼서 우회하는 공격을 막습니다.', [6], 'ESX 7.0 U2 이상', 'base', tp('esx-9.secureboot-enforcement', '서버 교체 때 반영'), 'sec8', 'base'),
      ('a9', 9, 'A', 'ESX 설정 암호화', '호스트 설정을 암호화하고 그 키를 TPM에 보관합니다. 디스크를 떼어 내도 설정을 읽거나 바꿀 수 없습니다.', [6], 'ESX 7.0 U2 이상', 'base', tp('esx-9.tpm-configuration', '서버 교체 때 반영'), 'sec8', 'base'),
